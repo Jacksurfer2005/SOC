@@ -1,0 +1,119 @@
+\section{Kiến trúc CPU RISC-V Single-cycle và giao tiếp MMIO.}
+% \subsection{Nguyên lý hoạt động và cơ chế truy xuất bộ nhớ dữ liệu của CPU RISC-V Single-cycle.}
+\subsection{Sơ đồ kiến trúc tổng thể.}
+
+Milestone 1 sử dụng một bộ xử lý RISC-V kiểu single-cycle làm nền tảng chung cho cả ba phương án phân chia Phần cứng/Phần mềm. Chương trình chạy trên CPU được viết bằng hợp ngữ RISC-V, điểm khác biệt giữa Implementation A, B và C nằm ở phạm vi tính toán được chuyển sang các ngoại vi phần cứng, không phải ở việc thay đổi nguyên lý thực thi lệnh của CPU.
+
+\textbf{Nguyên lý thực thi lệnh trong một chu kỳ}: Trong kiến trúc single-cycle, mỗi lệnh được CPU Core hỗ trợ hoàn thành về mặt kiến trúc trong một chu kỳ clock. Các thao tác lấy lệnh, giải mã, đọc toán hạng, thực hiện phép toán, truy xuất dữ liệu khi cần và lựa chọn kết quả ghi về được tổ chức trên đường tổ hợp của cùng chu kỳ, không có những thanh ghi pipeline giữa những đoạn này. Thanh ghi trạng thái như Program Counter (PC) và các thanh ghi đích được cập nhật tại cạnh clock tương ứng. Đây là các giai đoạn function của datapath, không phải 5 chu kỳ liên tiếp như trong CPU pipeline.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} X}
+        \toprule
+        \textbf{Giai đoạn logic} & \textbf{Chức năng} \\
+        \midrule
+        Instruction Fetch (IF) & PC cung cấp địa chỉ cho Instruction Memory, lệnh 32bit được đưa tới bộ giải mã. Đồng thời mạch tạo $\text{PC}+4$ chuẩn bị địa chỉ tuần tự. \\
+        \addlinespace[4pt]
+        Instruction Decoder/Register Read (ID) & Control Unit giải mã \texttt{opcode}/\texttt{funct3}/\texttt{funct7}. Register File cung cấp \texttt{rs1}, \texttt{rs2}, bộ tạo immediate mở rộng constant theo định dạng lệnh. \\
+        \addlinespace[4pt]
+        Execute (EX) & ALU thực hiện cộng, trừ logic hoặc tính địa chỉ sử dụng, logic so sánh cho branch, khối chọn PC xác định địa chỉ lệnh kế tiếp. \\
+        \addlinespace[4pt]
+        Memory Access (MEM) & Đối với load/store, địa chỉ ALU và dữ liệu ghi (nếu có) đi vào Load Store Unit, chọn Data Memory hoặc thanh ghi MMIO. \\
+        \addlinespace[4pt]
+        Write Back (WB) & Dữ liệu được chọn (ALU, load data, hoặc giá trị theo lệnh nhảy nếu được hỗ trợ) ghi về Register File khi tín hiệu cho phép ghi được kích hoạt. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Các giai đoạn chức năng trên datapath CPU single-cycle.}
+    \label{tab:single_cycle_stages}
+\end{table}
+
+Trình tự logic trên chỉ mang ý nghĩa tổ chức và giải thích Datapath. Trong mô hình single-cycle, các lệnh tính toán thông thường và lệnh load/store đều phải thỏa điều kiện thời gian của cùng một chu kỳ CPU. Vì vậy, chu kỳ clock được giới hạn bởi đường tổ hợp dài nhất (Critical path) của các lệnh được hỗ trợ. Không được đồng nhất một chu kỳ thực thi lệnh CPU với thời gian hoàn thành một tác vụ của ngoại vi: phần cứng nhân hoặc bộ tăng tốc tích chập có thể hoạt động qua nhiều chu kỳ trong khi phần mềm tiếp tục sử dụng load/store để điều khiển và kiểm tra trạng thái.
+
+\textbf{Cơ chế truy xuất bộ nhớ dữ liệu:}
+
+CPU sử dụng mô hình địa chỉ theo byte. Đối với một lệnh load/store, ALU tạo địa chỉ theo EA = R[rs1] + sign\_extend(immediate). Load Store Unit nhận địa chỉ EA, xác định loại truy cập và kích thước dữ liệu từ tín hiệu điều khiển tương ứng, đồng thời cung cấp dữ liệu ghi và tín hiệu write enable tương ứng đối với lệnh store. Kết quả đọc được chọn để ghi về thanh ghi đích ở cuối chu kỳ lệnh load.
+
+Các lệnh LB, LBU đọc một byte nhưng khác nhau ở cách mở rộng dữ liệu lên độ rộng thanh ghi: LB mở rộng có dấu, còn LBU mở rộng bằng các bit 0. Lệnh LW đọc một word 32-bit, các lệnh SW/SB lần lượt ghi Word/Byte. Lệnh LW/SW thông thường yêu cầu địa chỉ word được căn chỉnh 4 byte, còn nếu xử lý địa chỉ không theo căn chỉnh nhất định thì phụ thuộc vào thiết kế CPU cụ thể và cần được xác nhận theo RTL hoặc testbench.
+
+Trong Milestone 1, cùng đường tạo địa chỉ và dữ liệu của lệnh load/store được sử dụng cho cả 2 mục đích: Data Memory thông thường và các thanh ghi ngoại vi ở không gian MMIO. Adress Decoder chỉ quyết định thao tác hiện tại thuộc vùng nào. Nếu địa chỉ thuộc RAM, thì dữ liệu được định tuyến tới Data Memory, nếu địa chỉ khớp với thanh ghi I/O/IP, dữ liệu được định tuyến tới ngoại vi tương ứng theo bảng quy ước. Dữ liệu đọc từ source được chọn quay trở lại load-data của CPU. Như vậy thì CPU không cần một tập lệnh I/O riêng.
+
+\textbf{Vai trò của CPU trong 3 Implementation:}
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm} X X}
+        \toprule
+        \textbf{Phương án} & \textbf{Nhiệm vụ của CPU} & \textbf{Hỗ trợ phần cứng} \\
+        \midrule
+        A -- Software Only & Thực hiện toàn bộ vòng lặp, tính địa chỉ, thực hiện phép nhân, cộng dồn kết quả và ghi output bằng assembly. & Không có bộ nhân tùy biến phục vụ convolution, dùng CPU và MMIO GPIO/LED. \\
+        \addlinespace[4pt]
+        B -- One Multiplier & Giữ vòng lặp, tính địa chỉ và cộng dồn, gửi từng cặp toán hạng đến ngoại vi nhân rồi đọc output. & Một Hardware Multiplier IP qua MMIO. \\
+        \addlinespace[4pt]
+        C -- Convolution Accelerator & Nạp ảnh/kernel, cấu hình, phát START, kiểm tra DONE và đọc ma trận kết quả. & Một Convolution Accelerator tự điều khiển vòng lặp, đọc dữ liệu và cộng dồn, baseline vẫn dùng một bộ nhân. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Phân chia nhiệm vụ của CPU và phần cứng hỗ trợ giữa ba phương án triển khai.}
+    \label{tab:three_implementations_overview}
+\end{table}
+
+\subsection{Chi tiết MMIO và mô tả hoạt động bộ giải mã địa chỉ.}
+Memory-Mapped I/O (MMIO) là phương pháp ánh xạ các thanh ghi ngoại vi vào cùng không gian địa chỉ mà CPU sử dụng để truy xuất dữ liệu. Theo yêu cầu của Milestone 1, CPU điều khiển GPIO/LED, bộ nhân phần cứng và bộ tăng tốc tích chập bằng các lệnh load/store RISC-V thông qua bộ giải mã địa chỉ tự thiết kế. Các giao thức bus tiểu chuẩn như AXI, APB và TileLink không được sử dụng trong milestone này.
+
+CPU/Load Store Unit cung cấp địa chỉ 32-bit, dữ liệu ghi 32-bit và thông tin loại truy cập (RW/RO). Bộ giải mã địa chỉ tạo tín hiệu chọn Data Memory hoặc một ngoại vi, đường ghi chỉ tác động lên đích được chọn, còn dữ liệu đọc từ output hợp lệ được đưa qua read-data muliplexer trở về CPU. Từng ngoại vi có thể giải mã thêm các địa chỉ thanh ghi bên trong và áp dụng nguyên tắc truy cập RW/RO, START, BUSY hoặc DONE.
+
+Theo Milestone 1, ta có được 17 thanh ghi 32-bit, được chia thành ba nhóm. Đây là sơ đồ chung áp dụng cho toàn milestone, mỗi Implementation chỉ sử dụng các ngoại vi cần thiết với vai trò của mình. 
+
+% Đối với mỗi truy cập load/store, bộ giải mã so sánh địa chỉ hiệu dụng với các địa chỉ MMIO đã định nghĩa. Có thể thực hiện bằng các mạch so sánh bằng hoặc tách bit địa chỉ thành phần nhận dạng ngoại vi và phần chọn thanh ghi. Ở mức chức năng, các tín hiệu lựa chọn phải loại trừ nhau với những địa chỉ hợp lệ trong bảng, tránh đồng thời kích hoạt hai ngoại vi.
+
+% Khi CPU thực hiện store, dữ liệu ghi chỉ được chốt nếu tín hiệu store hợp lệ, địa chỉ chọn đúng một thanh ghi và quyền truy cập cho phép ghi. Với load, read-data multiplexer chọn đầu ra từ thanh ghi ngoại vi được địa chỉ chỉ định; nếu là địa chỉ thuộc Data Memory, dữ liệu được lấy từ RAM. 
+
+% Một thực thi với GPIO/LED: CPU dùng lệnh LW để đọc dữ liệu từ GPIO\_IN tại 0x4000\_0000, dữ liệu đi qua MUX và đọc về Register File. Sau đó CPU sẽ dùng lệnh SW ghi giá trị cần hiển thị vào LED\_OUT tại 0x4000\_0004. Bài test Switch/button => CPU => LED là bắt buộc trước khi tích hợp Accelerator, nhằm xác nhận CPU, load/store, địa chỉ MMIO và giao tiếp I/O hoạt động đúng.
+
+Trong Implementation A, phép tích chập được thực thi bằng phần mềm và sử dụng GPIO/LED để biểu thị trạng thái. Trong Implementation B, mỗi phép nhân là một thực thi: CPU ghi Mul\_A, Mul\_B, phát START tại Mul\_Ctrl, đọc vòng lặp ở Mul\_Status và lấy Mul\_Result trước khi cộng dồn bằng ALU. Còn đối với Implementation C, CPU nạp ảnh/kernel, cấu hình kích thước, phát một yêu cầu START cho toàn tác vụ, kiểm tra Conv\_Status và đọc các output từ Out\_data, việc quét các tap và cộng dồn diễn ra bên trong accelerator.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l l c c >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Địa chỉ} & \textbf{Thanh ghi} & \textbf{Truy cập} & \textbf{Độ rộng} & \textbf{Chức năng} \\
+        \midrule
+        \texttt{0x4000\_0000} & \texttt{GPIO\_IN} & RO & 32 & Đọc trạng thái các công tắc/nút nhấn (switches/buttons) hoặc các tín hiệu ngõ vào khác trên FPGA. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0004} & \texttt{LED\_OUT} & RW & 32 & Thanh ghi ngõ ra hiển thị với CPU được kết nối tới các đèn LED trên board. Chỉ các bit LED được triển khai mới cần gán chân vật lý. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0100} & \texttt{MUL\_A} & RW & 32 & Toán hạng A của bộ nhân. Độ rộng toán hạng hợp lệ và quy tắc mở rộng dấu (sign-extension) phải được ghi rõ trong tài liệu. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0104} & \texttt{MUL\_B} & RW & 32 & Toán hạng B của bộ nhân. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0108} & \texttt{MUL\_CTRL} & RW & 32 & Bit 0: START. Ghi giá trị 1 để kích hoạt một phép nhân. Các bit khác được dự phòng (reserved). \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_010C} & \texttt{MUL\_STATUS} & RO & 32 & Bit 0: BUSY; Bit 1: DONE. Các bit khác được dự phòng (reserved). \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0110} & \texttt{MUL\_RESULT} & RO & 32 & Kết quả phép nhân. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0200} & \texttt{CONV\_CTRL} & RW & 32 & Bit 0: START. Ghi giá trị 1 để bắt đầu một tác vụ tích chập hoàn chỉnh. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0204} & \texttt{CONV\_STATUS} & RO & 32 & Bit 0: BUSY; Bit 1: DONE. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0208} & \texttt{IMG\_WIDTH} & RW & 32 & Chiều rộng ảnh đầu vào. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_020C} & \texttt{IMG\_HEIGHT} & RW & 32 & Chiều cao ảnh đầu vào. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0210} & \texttt{IMG\_ADDR} & RW & 32 & Địa chỉ/chỉ số dùng để truy xuất bộ nhớ lưu trữ ảnh đầu vào của bộ tăng tốc. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0214} & \texttt{IMG\_DATA} & RW & 32 & Cổng dữ liệu ảnh. Các bit thấp được triển khai chứa giá trị điểm ảnh (pixel). \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0218} & \texttt{KER\_ADDR} & RW & 32 & Chỉ số hệ số kernel từ 0--8. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_021C} & \texttt{KER\_DATA} & RW & 32 & Dữ liệu hệ số kernel. Các bit thấp được triển khai chứa giá trị hệ số có dấu. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0220} & \texttt{OUT\_ADDR} & RW & 32 & Địa chỉ/chỉ số dùng để đọc bộ nhớ lưu trữ kết quả đầu ra của bộ tăng tốc. \\
+        \addlinespace[4pt]
+        \texttt{0x4000\_0224} & \texttt{OUT\_DATA} & RO & 32 & Giá trị đầu ra tích chập có dấu tương ứng với \texttt{OUT\_ADDR}. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Bản đồ thanh ghi MMIO yêu cầu cho Milestone 1.}
+    \label{tab:mmio_register_map}
+\end{table}

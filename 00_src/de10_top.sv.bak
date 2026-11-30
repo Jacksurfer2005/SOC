@@ -1,0 +1,31 @@
+module de10_top (
+    input  logic       CLOCK_50,   // Xung clock 50MHz trên board DE10-Standard
+    input  logic [3:0] KEY,        // Nút nhấn (tích cực mức thấp: nhấn = 0, thả = 1)
+    input  logic [9:0] SW,         // 10 công tắc gạt (lên = 1, xuống = 0)
+    output logic [9:0] LEDR        // 10 đèn LED đỏ trên board
+);
+
+    logic [31:0] gpio_in_32;
+    logic [31:0] led_out_32;
+    logic [31:0] pc_debug_unused;
+    logic        insn_vld_unused;
+
+    // Nối 10 Switch vào 10 bit thấp của GPIO_IN (0x4000_0000)
+    assign gpio_in_32 = {22'b0, SW[9:0]};
+
+    // Lấy 10 bit thấp của LED_OUT (0x4000_0004) đưa ra 10 LED đỏ
+    assign LEDR[9:0] = led_out_32[9:0];
+
+    // Instantiate SoC Single-Cycle
+    // Lưu ý: KEY[0] trên DE10-Standard mặc định là mức 1 khi thả, mức 0 khi nhấn
+    // -> Khớp trực tiếp với i_reset (active-low) của CPU!
+    single_cycle u_soc (
+        .i_clk      (CLOCK_50),
+        .i_reset    (KEY[0]),
+        .i_gpio_in  (gpio_in_32),
+        .o_led_out  (led_out_32),
+        .o_pc_debug (pc_debug_unused),
+        .o_insn_vld (insn_vld_unused)
+    );
+
+endmodule

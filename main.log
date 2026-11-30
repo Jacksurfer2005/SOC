@@ -1,0 +1,3309 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.7.3)  25 NOV 2026 22:44
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**d:/BACHKHOA/261/TKHTTC/milestone1/main.tex
+(d:/BACHKHOA/261/TKHTTC/milestone1/main.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-06-18>
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\size12.clo
+File: size12.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen150
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\vietnam.sty
+Package: vietnam 2009/07/12 v1.3 support for Vietnamese
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.def
+File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
+Now handling font encoding T5 ...
+... processing UTF-8 mapping file for font encoding T5
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.dfu
+File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+0102 (decimal 258)
+   defining Unicode char U+0103 (decimal 259)
+   defining Unicode char U+0110 (decimal 272)
+   defining Unicode char U+0111 (decimal 273)
+   defining Unicode char U+0128 (decimal 296)
+   defining Unicode char U+0129 (decimal 297)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0168 (decimal 360)
+   defining Unicode char U+0169 (decimal 361)
+   defining Unicode char U+01A0 (decimal 416)
+   defining Unicode char U+01A1 (decimal 417)
+   defining Unicode char U+01AF (decimal 431)
+   defining Unicode char U+01B0 (decimal 432)
+   defining Unicode char U+1EA0 (decimal 7840)
+   defining Unicode char U+1EA1 (decimal 7841)
+   defining Unicode char U+1EA2 (decimal 7842)
+   defining Unicode char U+1EA3 (decimal 7843)
+   defining Unicode char U+1EA4 (decimal 7844)
+   defining Unicode char U+1EA5 (decimal 7845)
+   defining Unicode char U+1EA6 (decimal 7846)
+   defining Unicode char U+1EA7 (decimal 7847)
+   defining Unicode char U+1EA8 (decimal 7848)
+   defining Unicode char U+1EA9 (decimal 7849)
+   defining Unicode char U+1EAA (decimal 7850)
+   defining Unicode char U+1EAB (decimal 7851)
+   defining Unicode char U+1EAC (decimal 7852)
+   defining Unicode char U+1EAD (decimal 7853)
+   defining Unicode char U+1EAE (decimal 7854)
+   defining Unicode char U+1EAF (decimal 7855)
+   defining Unicode char U+1EB0 (decimal 7856)
+   defining Unicode char U+1EB1 (decimal 7857)
+   defining Unicode char U+1EB2 (decimal 7858)
+   defining Unicode char U+1EB3 (decimal 7859)
+   defining Unicode char U+1EB4 (decimal 7860)
+   defining Unicode char U+1EB5 (decimal 7861)
+   defining Unicode char U+1EB6 (decimal 7862)
+   defining Unicode char U+1EB7 (decimal 7863)
+   defining Unicode char U+1EB8 (decimal 7864)
+   defining Unicode char U+1EB9 (decimal 7865)
+   defining Unicode char U+1EBA (decimal 7866)
+   defining Unicode char U+1EBB (decimal 7867)
+   defining Unicode char U+1EBC (decimal 7868)
+   defining Unicode char U+1EBD (decimal 7869)
+   defining Unicode char U+1EBE (decimal 7870)
+   defining Unicode char U+1EBF (decimal 7871)
+   defining Unicode char U+1EC0 (decimal 7872)
+   defining Unicode char U+1EC1 (decimal 7873)
+   defining Unicode char U+1EC2 (decimal 7874)
+   defining Unicode char U+1EC3 (decimal 7875)
+   defining Unicode char U+1EC4 (decimal 7876)
+   defining Unicode char U+1EC5 (decimal 7877)
+   defining Unicode char U+1EC6 (decimal 7878)
+   defining Unicode char U+1EC7 (decimal 7879)
+   defining Unicode char U+1EC8 (decimal 7880)
+   defining Unicode char U+1EC9 (decimal 7881)
+   defining Unicode char U+1ECA (decimal 7882)
+   defining Unicode char U+1ECB (decimal 7883)
+   defining Unicode char U+1ECC (decimal 7884)
+   defining Unicode char U+1ECD (decimal 7885)
+   defining Unicode char U+1ECE (decimal 7886)
+   defining Unicode char U+1ECF (decimal 7887)
+   defining Unicode char U+1ED0 (decimal 7888)
+   defining Unicode char U+1ED1 (decimal 7889)
+   defining Unicode char U+1ED2 (decimal 7890)
+   defining Unicode char U+1ED3 (decimal 7891)
+   defining Unicode char U+1ED4 (decimal 7892)
+   defining Unicode char U+1ED5 (decimal 7893)
+   defining Unicode char U+1ED6 (decimal 7894)
+   defining Unicode char U+1ED7 (decimal 7895)
+   defining Unicode char U+1ED8 (decimal 7896)
+   defining Unicode char U+1ED9 (decimal 7897)
+   defining Unicode char U+1EDA (decimal 7898)
+   defining Unicode char U+1EDB (decimal 7899)
+   defining Unicode char U+1EDC (decimal 7900)
+   defining Unicode char U+1EDD (decimal 7901)
+   defining Unicode char U+1EDE (decimal 7902)
+   defining Unicode char U+1EDF (decimal 7903)
+   defining Unicode char U+1EE0 (decimal 7904)
+   defining Unicode char U+1EE1 (decimal 7905)
+   defining Unicode char U+1EE2 (decimal 7906)
+   defining Unicode char U+1EE3 (decimal 7907)
+   defining Unicode char U+1EE4 (decimal 7908)
+   defining Unicode char U+1EE5 (decimal 7909)
+   defining Unicode char U+1EE6 (decimal 7910)
+   defining Unicode char U+1EE7 (decimal 7911)
+   defining Unicode char U+1EE8 (decimal 7912)
+   defining Unicode char U+1EE9 (decimal 7913)
+   defining Unicode char U+1EEA (decimal 7914)
+   defining Unicode char U+1EEB (decimal 7915)
+   defining Unicode char U+1EEC (decimal 7916)
+   defining Unicode char U+1EED (decimal 7917)
+   defining Unicode char U+1EEE (decimal 7918)
+   defining Unicode char U+1EEF (decimal 7919)
+   defining Unicode char U+1EF0 (decimal 7920)
+   defining Unicode char U+1EF1 (decimal 7921)
+   defining Unicode char U+1EF2 (decimal 7922)
+   defining Unicode char U+1EF3 (decimal 7923)
+   defining Unicode char U+1EF4 (decimal 7924)
+   defining Unicode char U+1EF5 (decimal 7925)
+   defining Unicode char U+1EF6 (decimal 7926)
+   defining Unicode char U+1EF7 (decimal 7927)
+   defining Unicode char U+1EF8 (decimal 7928)
+   defining Unicode char U+1EF9 (decimal 7929)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201A (decimal 8218)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2423 (decimal 9251)
+))
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 116.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
+File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\vncaps.tex
+File: vncaps.tex 2006/06/07 v1.1 Captions in Vietnamese
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count284
+\Gm@cntv=\count285
+\c@Gm@tempcnt=\count286
+\Gm@bindingoffset=\dimen151
+\Gm@wd@mp=\dimen152
+\Gm@odd@mp=\dimen153
+\Gm@even@mp=\dimen154
+\Gm@layoutwidth=\dimen155
+\Gm@layoutheight=\dimen156
+\Gm@layouthoffset=\dimen157
+\Gm@layoutvoffset=\dimen158
+\Gm@dimlist=\toks20
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2026/05/19 v2.18d AMS math features
+\@mathmargin=\skip51
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen159
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen160
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count287
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count288
+\leftroot@=\count289
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count290
+\DOTSCASE@=\count291
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box53
+\strutbox@=\box54
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen161
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count292
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count293
+\dotsspace@=\muskip17
+\c@parentequation=\count294
+\dspbrk@lvl=\count295
+\tag@help=\toks22
+\row@=\count296
+\column@=\count297
+\maxfields@=\count298
+\andhelp@=\toks23
+\eqnshift@=\dimen162
+\alignsep@=\dimen163
+\tagshift@=\dimen164
+\tagwidth@=\dimen165
+\totwidth@=\dimen166
+\lineht@=\dimen167
+\@envbody=\toks24
+\multlinegap=\skip52
+\multlinetaggap=\skip53
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2965.
+LaTeX Info: Redefining \] on input line 2966.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\indentfirst.sty
+Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip54
+\enit@outerparindent=\dimen168
+\enit@toks=\toks26
+\enit@inbox=\box55
+\enit@count@id=\count299
+\enitdp@description=\count300
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen169
+\Gin@req@width=\dimen170
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count301
+\mult@box=\box56
+\multicol@leftmargin=\dimen171
+\c@unbalance=\count302
+\c@collectmore=\count303
+\doublecol@number=\count304
+\multicoltolerance=\count305
+\multicolpretolerance=\count306
+\full@width=\dimen172
+\page@free=\dimen173
+\premulticols=\dimen174
+\postmulticols=\dimen175
+\multicolsep=\skip55
+\multicolbaselineskip=\skip56
+\partial@page=\box57
+\last@line=\box58
+\mc@boxedresult=\box59
+\maxbalancingoverflow=\dimen176
+\mult@rightbox=\box60
+\mult@grightbox=\box61
+\mult@firstbox=\box62
+\mult@gfirstbox=\box63
+\@tempa=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\@tempa=\box97
+\@tempa=\box98
+\@tempa=\box99
+\c@minrows=\count307
+\c@columnbadness=\count308
+\c@finalcolumnbadness=\count309
+\last@try=\dimen177
+\multicolovershoot=\dimen178
+\multicolundershoot=\dimen179
+\mult@nat@firstbox=\box100
+\colbreak@box=\box101
+\mc@col@check@num=\count310
+\g__mc_curr_col_int=\count311
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip57
+\multirow@cntb=\count312
+\multirow@dima=\skip58
+\bigstrutjot=\dimen180
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2026-06-17 v7.01r Hypertext links for LaTeX
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count313
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count314
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen181
+\Hy@linkcounter=\count315
+\Hy@pagecounter=\count316
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2026-06-17 v7.01r Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count317
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2026-06-17 v7.01r Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4199.
+Package hyperref Info: Link nesting OFF on input line 4204.
+Package hyperref Info: Hyper index ON on input line 4207.
+Package hyperref Info: Plain pages OFF on input line 4214.
+Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4466.
+\c@Hy@tempcnt=\count318
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4805.
+\XeTeXLinkMargin=\dimen182
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count319
+\Field@Width=\dimen183
+\Fld@charsize=\dimen184
+Package hyperref Info: Hyper figures OFF on input line 6091.
+Package hyperref Info: Link nesting OFF on input line 6096.
+Package hyperref Info: Hyper index ON on input line 6099.
+Package hyperref Info: backreferencing OFF on input line 6106.
+Package hyperref Info: Link coloring OFF on input line 6111.
+Package hyperref Info: Link coloring with OCG OFF on input line 6116.
+Package hyperref Info: PDF/A mode OFF on input line 6121.
+\Hy@abspage=\count320
+\c@Item=\count321
+\c@Hfootnote=\count322
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2026-06-17 v7.01r Hyperref driver for pdfTeX
+\Fld@listcount=\count323
+\c@bookmark@seq@number=\count324
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip59
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count325
+\lst@gtempboxa=\box102
+\lst@token=\toks27
+\lst@length=\count326
+\lst@currlwidth=\dimen185
+\lst@column=\count327
+\lst@pos=\count328
+\lst@lostspace=\dimen186
+\lst@width=\dimen187
+\lst@newlines=\count329
+\lst@lineno=\count330
+\lst@maxwidth=\dimen188
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count331
+\lst@skipnumbers=\count332
+\lst@framebox=\box103
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen189
+\ar@mcellbox=\box104
+\extrarowheight=\dimen190
+\NC@list=\toks28
+\extratabsurround=\skip60
+\backup@length=\skip61
+\ar@cellbox=\box105
+)
+\TX@col@width=\dimen191
+\TX@old@table=\dimen192
+\TX@old@col=\dimen193
+\TX@target=\dimen194
+\TX@delta=\dimen195
+\TX@cols=\count333
+\TX@ftn=\toks29
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrextend.sty
+Package: scrextend 2026/02/02 v3.49.2 KOMA-Script package (extend other classes with features of KOMA-Script classes)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrkbase.sty
+Package: scrkbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-dependent basics and keyval usage)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrbase.sty
+Package: scrbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-independent basics and keyval usage)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile.sty
+Package: scrlfile 2026/02/02 v3.49.2 KOMA-Script package (file load hooks)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile-hook.sty
+Package: scrlfile-hook 2026/02/02 v3.49.2 KOMA-Script package (using LaTeX hooks)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlogo.sty
+Package: scrlogo 2026/02/02 v3.49.2 KOMA-Script package (logo)
+)))
+Applying: [2021/05/01] Usage of raw or classic option list on input line 254.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line 370.
+))
+
+LaTeX Warning: Command \@footnotemark  has changed.
+               Check if current package is valid.
+
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/comment\comment.sty
+\CommentStream=\write3
+ Excluding comment 'comment') (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul.sty
+Package: soul 2026-03-06 v3.2 Permit use of UTF-8 characters in soul (HO)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/soul\soul-ori.sty
+Package: soul-ori 2026-03-06 v3.2 letterspacing/underlining (mf)
+\SOUL@word=\toks30
+\SOUL@lasttoken=\toks31
+\SOUL@syllable=\toks32
+\SOUL@cmds=\toks33
+\SOUL@buffer=\toks34
+\SOUL@token=\toks35
+\SOUL@syllgoal=\dimen196
+\SOUL@syllwidth=\dimen197
+\SOUL@charkern=\dimen198
+\SOUL@hyphkern=\dimen199
+\SOUL@dimen=\dimen256
+\SOUL@dimeni=\dimen257
+\SOUL@minus=\count334
+\SOUL@comma=\count335
+\SOUL@apo=\count336
+\SOUL@grave=\count337
+\SOUL@spaceskip=\skip62
+\SOUL@ttwidth=\dimen258
+\SOUL@uldp=\dimen259
+\SOUL@ulht=\dimen260
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tipa\tipa.sty
+Package: tipa 2002/08/08 TIPA version 1.1
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tipa\t3enc.def
+File: t3enc.def 2001/12/31 T3 encoding
+Now handling font encoding T3 ...
+... no UTF-8 mapping file for font encoding T3
+LaTeX Font Info:    Trying to load font information for T5+cmss on input line 357.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmss.fd
+File: t5cmss.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)))
+LaTeX Encoding Info:    Redeclaring text command \textdotbreve (encoding ?) on input line 336.
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen261
+\captionmargin=\dimen262
+\caption@leftmargin=\dimen263
+\caption@rightmargin=\dimen264
+\caption@width=\dimen265
+\caption@indent=\dimen266
+\caption@parindent=\dimen267
+\caption@hangindent=\dimen268
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count338
+\c@continuedfloat=\count339
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: scrextend package is loaded.
+\caption@addmargin@hsize=\dimen269
+\caption@addmargin@linewidth=\dimen270
+)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count340
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count341
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen271
+\lightrulewidth=\dimen272
+\cmidrulewidth=\dimen273
+\belowrulesep=\dimen274
+\belowbottomsep=\dimen275
+\aboverulesep=\dimen276
+\abovetopsep=\dimen277
+\cmidrulesep=\dimen278
+\cmidrulekern=\dimen279
+\defaultaddspace=\dimen280
+\@cmidla=\count342
+\@cmidlb=\count343
+\@aboverulesep=\dimen281
+\@belowrulesep=\dimen282
+\@thisruleclass=\count344
+\@lastruleclass=\count345
+\@thisrulewidth=\dimen283
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+\f@nch@headwidth=\skip63
+\f@nch@offset@elh=\skip64
+\f@nch@offset@erh=\skip65
+\f@nch@offset@olh=\skip66
+\f@nch@offset@orh=\skip67
+\f@nch@offset@elf=\skip68
+\f@nch@offset@erf=\skip69
+\f@nch@offset@olf=\skip70
+\f@nch@offset@orf=\skip71
+\f@nch@height=\skip72
+\f@nch@footalignment=\skip73
+\f@nch@widthL=\skip74
+\f@nch@widthC=\skip75
+\f@nch@widthR=\skip76
+\@temptokenb=\toks36
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/algorithm2e\algorithm2e.sty
+Package: algorithm2e 2017/07/18 v5.2 algorithms environments
+\c@AlgoLine=\count346
+\algocf@hangindent=\skip77
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count347
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/relsize\relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\skiptotal=\skip78
+\skiplinenumber=\skip79
+\skiprule=\skip80
+\skiphlne=\skip81
+\skiptext=\skip82
+\skiplength=\skip83
+\algomargin=\skip84
+\skipalgocfslide=\skip85
+\algowidth=\dimen284
+\inoutsize=\dimen285
+\inoutindent=\dimen286
+\interspacetitleruled=\dimen287
+\interspacealgoruled=\dimen288
+\interspacetitleboxruled=\dimen289
+\algocf@ruledwidth=\skip86
+\algocf@inoutbox=\box106
+\algocf@inputbox=\box107
+\AlCapSkip=\skip87
+\AlCapHSkip=\skip88
+\algoskipindent=\skip89
+\algocf@nlbox=\box108
+\algocf@hangingbox=\box109
+\algocf@untilbox=\box110
+\algocf@skipuntil=\skip90
+\algocf@capbox=\box111
+\algocf@lcaptionbox=\skip91
+\algoheightruledefault=\skip92
+\algoheightrule=\skip93
+\algotitleheightruledefault=\skip94
+\algotitleheightrule=\skip95
+\c@algocfline=\count348
+\c@algocfproc=\count349
+\c@algocf=\count350
+\algocf@algoframe=\box112
+\algocf@algobox=\box113
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count351
+\float@exts=\toks37
+\float@box=\box114
+\@float@everytoks=\toks38
+\@floatcapt=\box115
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcolorbox.sty
+Package: tcolorbox 2026/05/28 version 6.10.0 text color boxes
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+\pgfutil@everybye=\toks39
+\pgfutil@tempdima=\dimen290
+\pgfutil@tempdimb=\dimen291
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+\pgfutil@abb=\box116
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks40
+\pgfkeys@temptoks=\toks41
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks42
+))
+\pgf@x=\dimen292
+\pgf@y=\dimen293
+\pgf@xa=\dimen294
+\pgf@ya=\dimen295
+\pgf@xb=\dimen296
+\pgf@yb=\dimen297
+\pgf@xc=\dimen298
+\pgf@yc=\dimen299
+\pgf@xd=\dimen300
+\pgf@yd=\dimen301
+\w@pgf@writea=\write4
+\r@pgf@reada=\read2
+\c@pgf@counta=\count352
+\c@pgf@countb=\count353
+\c@pgf@countc=\count354
+\c@pgf@countd=\count355
+\t@pgf@toka=\toks43
+\t@pgf@tokb=\toks44
+\t@pgf@tokc=\toks45
+\pgf@sys@id@count=\count356
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count357
+\pgfsyssoftpath@bigbuffer@items=\count358
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+\pgfmath@dimen=\dimen302
+\pgfmath@count=\count359
+\pgfmath@box=\box117
+\pgfmath@toks=\toks46
+\pgfmath@stack@operand=\toks47
+\pgfmath@stack@operation=\toks48
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count360
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen303
+\pgf@picmaxx=\dimen304
+\pgf@picminy=\dimen305
+\pgf@picmaxy=\dimen306
+\pgf@pathminx=\dimen307
+\pgf@pathmaxx=\dimen308
+\pgf@pathminy=\dimen309
+\pgf@pathmaxy=\dimen310
+\pgf@xx=\dimen311
+\pgf@xy=\dimen312
+\pgf@yx=\dimen313
+\pgf@yy=\dimen314
+\pgf@zx=\dimen315
+\pgf@zy=\dimen316
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen317
+\pgf@path@lasty=\dimen318
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen319
+\pgf@shorten@start@additional=\dimen320
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box118
+\pgf@hbox=\box119
+\pgf@layerbox@main=\box120
+\pgf@picture@serial@count=\count361
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen321
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen322
+\pgf@pt@y=\dimen323
+\pgf@pt@temp=\dimen324
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen325
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen326
+\pgf@sys@shading@range@num=\count362
+\pgf@shadingcount=\count363
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box121
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box122
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen327
+\pgf@nodesepend=\dimen328
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen329
+\pgffor@skip=\dimen330
+\pgffor@stack=\toks49
+\pgffor@toks=\toks50
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count364
+\pgfplotmarksize=\dimen331
+)
+\tikz@lastx=\dimen332
+\tikz@lasty=\dimen333
+\tikz@lastxsaved=\dimen334
+\tikz@lastysaved=\dimen335
+\tikz@lastmovetox=\dimen336
+\tikz@lastmovetoy=\dimen337
+\tikzleveldistance=\dimen338
+\tikzsiblingdistance=\dimen339
+\tikz@figbox=\box123
+\tikz@figbox@bg=\box124
+\tikz@tempbox=\box125
+\tikz@tempbox@bg=\box126
+\tikztreelevel=\count365
+\tikznumberofchildren=\count366
+\tikznumberofcurrentchild=\count367
+\tikz@fig@count=\count368
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count369
+\pgfmatrixcurrentcolumn=\count370
+\pgf@matrix@numberofcolumns=\count371
+)
+\tikz@expandcount=\count372
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks51
+\verbatim@line=\toks52
+\verbatim@in@stream=\read3
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box127
+\tcb@upperbox=\box128
+\tcb@lowerbox=\box129
+\tcb@phantombox=\box130
+\c@tcbbreakpart=\count373
+\c@tcblayer=\count374
+\c@tcolorbox@number=\count375
+\l__tcobox_tmpa_box=\box131
+\l__tcobox_tmpa_dim=\dimen340
+\tcb@temp=\box132
+\tcb@temp=\box133
+\tcb@temp=\box134
+\tcb@temp=\box135
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.10.0'
+\c@tcbrastercolumn=\count376
+\c@tcbrasterrow=\count377
+\c@tcbrasternum=\count378
+\c@tcbraster=\count379
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.10.0'
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzfill.image.sty
+Package: tikzfill.image 2026/04/23 v1.2.0 Image filling library for TikZ
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tikzfill\tikzlibraryfill.image.code.tex
+File: tikzlibraryfill.image.code.tex 2026/04/23 v1.2.0 Image filling library
+\l__tikzfill_tmpa_dim=\dimen341
+\l__tikzfill_tmpb_dim=\dimen342
+\l__tikzfill_img_box=\box136
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.10.0'
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.10.0'
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pdfcol\pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+)
+Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
+\tcb@testbox=\box137
+\tcb@totalupperbox=\box138
+\tcb@totallowerbox=\box139
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.10.0'
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.10.0'
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.10.0'
+\tcbfitdim=\dimen343
+\tcb@lowerfitdim=\dimen344
+\tcb@upperfitdim=\dimen345
+\tcb@cur@hbadness=\count380
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.10.0'
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.10.0'
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.10.0'
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.10.0'
+)
+\c@tcblisting=\count381
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listingsutf8\listingsutf8.sty
+Package: listingsutf8 2019-12-10 v1.5 Allow UTF-8 in listings input (HO)
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.10.0'
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.10.0'
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.10.0'
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryfadings.code.tex
+File: pgflibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tcolorbox\tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.10.0'
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pdfpages\pdfpages.sty
+Package: pdfpages 2026/03/30 v0.6h Insert pages of external PDF documents (AM)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count382
+\calc@Bcount=\count383
+\calc@Adimen=\dimen346
+\calc@Bdimen=\dimen347
+\calc@Askip=\skip96
+\calc@Bskip=\skip97
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count384
+\calc@Cskip=\skip98
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/eso-pic\eso-pic.sty
+Package: eso-pic 2026/05/31 v3.0e eso-pic (RN)
+\ESO@tempdima=\dimen348
+\ESO@tempdimb=\dimen349
+)
+\AM@pagewidth=\dimen350
+\AM@pageheight=\dimen351
+\AM@fboxrule=\dimen352
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pdfpages\pppdftex.def
+File: pppdftex.def 2026/03/30 v0.6h Pdfpages driver for pdfTeX (AM)
+)
+\pdfpages@includegraphics@status=\count385
+\AM@pagebox=\box140
+\AM@global@opts=\toks53
+\AM@pagecnt=\count386
+\AM@toc@title=\toks54
+\AM@lof@heading=\toks55
+\c@AM@survey=\count387
+\AM@templatesizebox=\box141
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/import\import.sty
+Package: import 2020/04/01  v 6.2
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries/circuits\tikzlibrarycircuits.logic.US.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries/circuits\tikzlibrarycircuits.logic.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries/circuits\tikzlibrarycircuits.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.markings.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen353
+\pgfdecoratedremainingdistance=\dimen354
+\pgfdecoratedinputsegmentcompleteddistance=\dimen355
+\pgfdecoratedinputsegmentremainingdistance=\dimen356
+\pgf@decorate@distancetomove=\dimen357
+\pgf@decorate@repeatstate=\count388
+\pgfdecorationsegmentamplitude=\dimen358
+\pgfdecorationsegmentlength=\dimen359
+)
+\tikz@lib@dec@box=\box142
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.markings.code.tex))
+\tikz@lib@circ@count=\count389
+\tikzcircuitssizeunit=\dimen360
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes/circuits\pgflibraryshapes.gates.logic.US.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes/circuits\pgflibraryshapes.gates.logic.code.tex))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries/circuits\tikzlibrarycircuits.logic.IEC.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes/circuits\pgflibraryshapes.gates.logic.IEC.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen361
+\pgfarrowlength=\dimen362
+\pgfarrowwidth=\dimen363
+\pgfarrowlinewidth=\dimen364
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 49.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.sty (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscore.code.tex
+\t@pgfplots@toka=\toks56
+\t@pgfplots@tokb=\toks57
+\t@pgfplots@tokc=\toks58
+\pgfplots@tmpa=\dimen365
+\c@pgfplots@coordindex=\count390
+\c@pgfplots@scanlineindex=\count391
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfplotssysgeneric.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfplotslibrary.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_loader.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks59
+\t@pgf@tokb=\toks60
+\t@pgf@tokc=\toks61
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcompatib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructure.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsliststructureext.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsarray.code.tex
+\c@pgfplotsarray@tmp=\count392
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsmatrix.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\pgfplotstableshared.code.tex
+\c@pgfplotstable@counta=\count393
+\t@pgfplotstable@a=\toks62
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructure\pgfplotsdeque.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsbinary.data.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotsutil.verb.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgflibrarypgfplots.surfshading.code.tex
+\c@pgfplotslibrarysurf@no=\count394
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgflibrarypgfplots.surfshading.pgfsys-pdftex.def))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotscolormap.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplotscolor.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsstackedplots.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsplothandlers.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplothandler.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmeshplotimage.code.tex))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.scaling.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscoordprocessing.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.errorbars.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.markers.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsticks.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.paths.code.tex) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathmorphing.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathreplacing.code.tex)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlibrarypgfplots.contourlua.code.tex)
+\pgfplots@numplots=\count395
+\pgfplots@xmin@reg=\dimen366
+\pgfplots@xmax@reg=\dimen367
+\pgfplots@ymin@reg=\dimen368
+\pgfplots@ymax@reg=\dimen369
+\pgfplots@zmin@reg=\dimen370
+\pgfplots@zmax@reg=\dimen371
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/jknappen\mathrsfs.sty
+Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
+\symrsfs=\mathgroup6
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.code.tex
+File: pgflibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\arrowsize=\dimen372
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypatterns.code.tex
+File: tikzlibrarypatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrarypatterns.code.tex
+File: pgflibrarypatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count396
+) (main.aux (1_chap/chap1.aux) (1_chap/chap2.aux) (1_chap/chap3.aux) (1_chap/chap4.aux) (1_chap/apendix.aux))
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 265.
+LaTeX Font Info:    ... okay on input line 265.
+LaTeX Font Info:    Checking defaults for T3/cmr/m/n on input line 265.
+LaTeX Font Info:    Trying to load font information for T3+cmr on input line 265.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/tipa\t3cmr.fd
+File: t3cmr.fd 2001/12/31 TIPA font definitions
+)
+LaTeX Font Info:    ... okay on input line 265.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(42.67912pt, 526.376pt, 28.45274pt)
+* v-part:(T,H,B)=(71.13188pt, 702.78308pt, 71.13188pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=526.376pt
+* \textheight=702.78308pt
+* \oddsidemargin=-29.59087pt
+* \evensidemargin=-29.59087pt
+* \topmargin=-38.1381pt
+* \headheight=10.0pt
+* \headsep=25.0pt
+* \topskip=12.0pt
+* \footskip=30.0pt
+* \marginparwidth=35.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.8pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count397
+\scratchdimen=\dimen373
+\scratchbox=\box143
+\nofMPsegments=\count398
+\nofMParguments=\count399
+\everyMPshowfont=\toks63
+\MPscratchCnt=\count400
+\MPscratchDim=\dimen374
+\MPnumerator=\count401
+\makeMPintoPDFobject=\count402
+\everyMPtoPDFconversion=\toks64
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package hyperref Info: Link coloring ON on input line 265.
+ (main.out) (main.out)
+\@outlinefile=\write5
+\openout5 = `main.out'.
+
+\c@lstlisting=\count403
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: End \AtBeginDocument code.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PDF (HO)
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/graphics\lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+Package pgfplots notification 'compat/show suggested version=true': you might benefit from \pgfplotsset{compat=1.18} (current compat level: 1.15).
+
+<2_img/HCMUT.png, id=186, 845.0772pt x 597.6729pt>
+File: 2_img/HCMUT.png Graphic file (type png)
+<use 2_img/HCMUT.png>
+Package pdftex.def Info: 2_img/HCMUT.png  used on input line 299.
+(pdftex.def)             Requested size: 253.52512pt x 179.30325pt.
+LaTeX Font Info:    Calculating math sizes for size <15> on input line 311.
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <15> not available
+(Font)              size <14.4> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <10.49995> not available
+(Font)              size <10.95> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <7.5> not available
+(Font)              size <7> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <15> not available
+(Font)              size <14.4> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <10.49995> not available
+(Font)              size <10.95> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <7.5> not available
+(Font)              size <7> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <15> not available
+(Font)              size <14.4> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <10.49995> not available
+(Font)              size <10.95> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <7.5> not available
+(Font)              size <7> substituted on input line 311.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 311.
+(C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 311.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for U+rsfs on input line 311.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/jknappen\ursfs.fd
+File: ursfs.fd 1998/03/24 rsfs font definition file (jk)
+)
+
+LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <15> not available
+(Font)              size <14.4> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <10.49995> not available
+(Font)              size <10.95> substituted on input line 311.
+
+
+LaTeX Font Warning: Font shape `U/rsfs/m/n' in size <7.5> not available
+(Font)              size <7> substituted on input line 311.
+
+[1
+
+{C:/Users/ASUS/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./2_img/HCMUT.png>] (main.toc)
+\tf@toc=\write6
+\openout6 = `main.toc'.
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.340 \newpage
+               [1] (main.lof
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 34.
+ (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmtt.fd
+File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[2]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[3]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[4])
+\tf@lof=\write7
+\openout7 = `main.lof'.
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[5] (main.lot)
+\tf@lot=\write8
+\openout8 = `main.lot'.
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[6]
+\openout2 = `1_chap/chap1.aux'.
+
+ (1_chap/chap1.tex
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2.
+
+<2_img/1_1.png, id=613, 650.43pt x 258.7266pt>
+File: 2_img/1_1.png Graphic file (type png)
+<use 2_img/1_1.png>
+Package pdftex.def Info: 2_img/1_1.png  used on input line 10.
+(pdftex.def)             Requested size: 473.73518pt x 188.4464pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[7
+
+ <./2_img/1_1.png>]
+<2_img/1_2.png, id=629, 769.6755pt x 750.1626pt>
+File: 2_img/1_2.png Graphic file (type png)
+<use 2_img/1_2.png>
+Package pdftex.def Info: 2_img/1_2.png  used on input line 70.
+(pdftex.def)             Requested size: 368.4616pt x 359.12389pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[8 <./2_img/1_2.png>]
+<2_img/1_3.png, id=636, 740.0448pt x 815.2056pt>
+File: 2_img/1_3.png Graphic file (type png)
+<use 2_img/1_3.png>
+Package pdftex.def Info: 2_img/1_3.png  used on input line 79.
+(pdftex.def)             Requested size: 368.4616pt x 405.88521pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[9
+
+ <./2_img/1_3.png>]
+<2_img/1_4.png, id=643, 634.5306pt x 575.9919pt>
+File: 2_img/1_4.png Graphic file (type png)
+<use 2_img/1_4.png>
+Package pdftex.def Info: 2_img/1_4.png  used on input line 97.
+(pdftex.def)             Requested size: 368.4616pt x 334.47981pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[10
+
+ <./2_img/1_4.png>]
+<2_img/1_5.png, id=650, 739.3221pt x 367.8543pt>
+File: 2_img/1_5.png Graphic file (type png)
+<use 2_img/1_5.png>
+Package pdftex.def Info: 2_img/1_5.png  used on input line 133.
+(pdftex.def)             Requested size: 473.73518pt x 235.71219pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[11
+
+ <./2_img/1_5.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[12]
+Underfull \hbox (badness 1975) in paragraph at lines 191--191
+[]|\T5/cmr/m/n/12 Chuyºn sang cët out-put
+ []
+
+<2_img/1_6.png, id=661, 721.9773pt x 368.577pt>
+File: 2_img/1_6.png Graphic file (type png)
+<use 2_img/1_6.png>
+Package pdftex.def Info: 2_img/1_6.png  used on input line 198.
+(pdftex.def)             Requested size: 473.73518pt x 241.8443pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[13
+
+ <./2_img/1_6.png>]
+<2_img/1_7.png, id=668, 723.4227pt x 370.0224pt>
+File: 2_img/1_7.png Graphic file (type png)
+<use 2_img/1_7.png>
+Package pdftex.def Info: 2_img/1_7.png  used on input line 242.
+(pdftex.def)             Requested size: 342.14119pt x 175.00023pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[14 <./2_img/1_7.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 269--269
+[]|\T5/cmr/m/n/12 Thanh ghi CPU v 
+ []
+
+
+Underfull \hbox (badness 1102) in paragraph at lines 269--269
+[]|\T5/cmr/m/n/12 MMIO cho tøng ph²p
+ []
+
+)
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[15]
+\openout2 = `1_chap/chap2.aux'.
+
+ (1_chap/chap2.tex
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[16
+
+
+
+]
+Underfull \hbox (badness 1184) in paragraph at lines 55--55
+[]|\T5/cmr/m/n/12 Khæng câ bë nh¥n tòy bi¸n phöc
+ []
+
+
+Underfull \hbox (badness 4713) in paragraph at lines 55--55
+[]|\T5/cmr/m/n/12 Mët Hard-ware Mul-ti-plier IP qua
+ []
+
+
+Underfull \hbox (badness 8170) in paragraph at lines 55--55
+[]|\T5/cmr/m/n/12 N¤p £nh/kernel, c§u h¼nh, ph¡t
+ []
+
+)
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[17]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[18]
+\openout2 = `1_chap/chap3.aux'.
+
+ (1_chap/chap3.tex
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 2.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 2.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[19
+
+
+
+]
+<2_img/3_1.png, id=697, 805.8105pt x 857.8449pt>
+File: 2_img/3_1.png Graphic file (type png)
+<use 2_img/3_1.png>
+Package pdftex.def Info: 2_img/3_1.png  used on input line 45.
+(pdftex.def)             Requested size: 473.73518pt x 504.33083pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[20
+
+ <./2_img/3_1.png>]
+<2_img/3_2.png, id=706, 753.0534pt x 471.2004pt>
+File: 2_img/3_2.png Graphic file (type png)
+<use 2_img/3_2.png>
+Package pdftex.def Info: 2_img/3_2.png  used on input line 58.
+(pdftex.def)             Requested size: 421.1024pt x 263.49654pt.
+<2_img/3_3.png, id=707, 731.3724pt x 405.4347pt>
+File: 2_img/3_3.png Graphic file (type png)
+<use 2_img/3_3.png>
+Package pdftex.def Info: 2_img/3_3.png  used on input line 68.
+(pdftex.def)             Requested size: 421.1024pt x 233.44482pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[21
+
+ <./2_img/3_2.png> <./2_img/3_3.png>]
+<2_img/3_4.png, id=715, 572.73975pt x 102.3825pt>
+File: 2_img/3_4.png Graphic file (type png)
+<use 2_img/3_4.png>
+Package pdftex.def Info: 2_img/3_4.png  used on input line 95.
+(pdftex.def)             Requested size: 473.73518pt x 84.68687pt.
+<2_img/3_5.png, id=716, 579.3645pt x 102.3825pt>
+File: 2_img/3_5.png Graphic file (type png)
+<use 2_img/3_5.png>
+Package pdftex.def Info: 2_img/3_5.png  used on input line 102.
+(pdftex.def)             Requested size: 473.73518pt x 83.71829pt.
+<2_img/3_6.png, id=717, 575.14874pt x 108.405pt>
+File: 2_img/3_6.png Graphic file (type png)
+<use 2_img/3_6.png>
+Package pdftex.def Info: 2_img/3_6.png  used on input line 109.
+(pdftex.def)             Requested size: 473.73518pt x 89.29295pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[22 <./2_img/3_4.png> <./2_img/3_5.png>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 113.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 113.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 113.
+
+<2_img/3_7.png, id=728, 753.0534pt x 231.9867pt>
+File: 2_img/3_7.png Graphic file (type png)
+<use 2_img/3_7.png>
+Package pdftex.def Info: 2_img/3_7.png  used on input line 141.
+(pdftex.def)             Requested size: 473.73518pt x 145.93999pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[23 <./2_img/3_6.png> <./2_img/3_7.png>]
+<2_img/3_8.png, id=738, 769.6755pt x 358.4592pt>
+File: 2_img/3_8.png Graphic file (type png)
+<use 2_img/3_8.png>
+Package pdftex.def Info: 2_img/3_8.png  used on input line 158.
+(pdftex.def)             Requested size: 473.73518pt x 220.63432pt.
+<2_img/3_9.png, id=740, 744.381pt x 213.9192pt>
+File: 2_img/3_9.png Graphic file (type png)
+<use 2_img/3_9.png>
+Package pdftex.def Info: 2_img/3_9.png  used on input line 180.
+(pdftex.def)             Requested size: 473.73518pt x 136.14073pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[24
+
+ <./2_img/3_8.png>]
+<2_img/3_10.png, id=748, 744.381pt x 299.9205pt>
+File: 2_img/3_10.png Graphic file (type png)
+<use 2_img/3_10.png>
+Package pdftex.def Info: 2_img/3_10.png  used on input line 196.
+(pdftex.def)             Requested size: 421.1024pt x 169.6659pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[25 <./2_img/3_9.png> <./2_img/3_10.png>]
+<2_img/3_11.png, id=756, 753.0534pt x 420.6114pt>
+File: 2_img/3_11.png Graphic file (type png)
+<use 2_img/3_11.png>
+Package pdftex.def Info: 2_img/3_11.png  used on input line 211.
+(pdftex.def)             Requested size: 526.376pt x 294.02164pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[26
+
+ <./2_img/3_11.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[27]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[28
+
+]
+<2_img/77.png, id=775, 1418.6601pt x 522.5121pt>
+File: 2_img/77.png Graphic file (type png)
+<use 2_img/77.png>
+Package pdftex.def Info: 2_img/77.png  used on input line 299.
+(pdftex.def)             Requested size: 526.376pt x 193.8686pt.
+<2_img/78.png, id=777, 226.008pt x 526.257pt>
+File: 2_img/78.png Graphic file (type png)
+<use 2_img/78.png>
+Package pdftex.def Info: 2_img/78.png  used on input line 327.
+(pdftex.def)             Requested size: 263.188pt x 612.84348pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: Reference `texttt:5' on page 29 undefined on input line 334.
+
+<2_img/79.png, id=780, 957.5775pt x 871.75688pt>
+File: 2_img/79.png Graphic file (type png)
+<use 2_img/79.png>
+Package pdftex.def Info: 2_img/79.png  used on input line 338.
+(pdftex.def)             Requested size: 526.376pt x 479.20174pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[29
+
+ <./2_img/77.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[30 <./2_img/78.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[31 <./2_img/79.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[32
+
+]
+<2_img/80.png, id=801, 928.21782pt x 594.72188pt>
+File: 2_img/80.png Graphic file (type png)
+<use 2_img/80.png>
+Package pdftex.def Info: 2_img/80.png  used on input line 425.
+(pdftex.def)             Requested size: 368.4616pt x 236.07866pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[33
+
+ <./2_img/80.png>]
+<2_img/81.png, id=808, 1316.7594pt x 1085.4954pt>
+File: 2_img/81.png Graphic file (type png)
+<use 2_img/81.png>
+Package pdftex.def Info: 2_img/81.png  used on input line 480.
+(pdftex.def)             Requested size: 473.73518pt x 390.5296pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[34]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[35 <./2_img/81.png>]
+<2_img/82.png, id=825, 626.34pt x 778.40813pt>
+File: 2_img/82.png Graphic file (type png)
+<use 2_img/82.png>
+Package pdftex.def Info: 2_img/82.png  used on input line 514.
+(pdftex.def)             Requested size: 368.4616pt x 457.93842pt.
+
+Overfull \hbox (0.23698pt too wide) in paragraph at lines 518--519
+\T5/cmr/m/n/12 tøng bit k¸t hñp vîi m¤ng AND, t¤o c¡c t½n hi»u COMP_A, COMP_B, COMP_CTRL, COMP_STAT-
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[36
+
+ <./2_img/82.png>]
+<2_img/83.png, id=832, 535.2497pt x 715.92468pt>
+File: 2_img/83.png Graphic file (type png)
+<use 2_img/83.png>
+Package pdftex.def Info: 2_img/83.png  used on input line 522.
+(pdftex.def)             Requested size: 263.188pt x 352.04059pt.
+<2_img/84.png, id=833, 789.70032pt x 331.99031pt>
+File: 2_img/84.png Graphic file (type png)
+<use 2_img/84.png>
+Package pdftex.def Info: 2_img/84.png  used on input line 530.
+(pdftex.def)             Requested size: 526.376pt x 221.28748pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[37
+
+ <./2_img/83.png> <./2_img/84.png>]
+<2_img/85.png, id=840, 998.9822pt x 325.96782pt>
+File: 2_img/85.png Graphic file (type png)
+<use 2_img/85.png>
+Package pdftex.def Info: 2_img/85.png  used on input line 545.
+(pdftex.def)             Requested size: 526.376pt x 171.76236pt.
+<2_img/86.png, id=841, 1093.83656pt x 246.9225pt>
+File: 2_img/86.png Graphic file (type png)
+<use 2_img/86.png>
+Package pdftex.def Info: 2_img/86.png  used on input line 552.
+(pdftex.def)             Requested size: 526.376pt x 118.82286pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[38
+
+ <./2_img/85.png> <./2_img/86.png>]
+<2_img/87.png, id=848, 600.74437pt x 267.24844pt>
+File: 2_img/87.png Graphic file (type png)
+<use 2_img/87.png>
+Package pdftex.def Info: 2_img/87.png  used on input line 565.
+(pdftex.def)             Requested size: 263.188pt x 117.08401pt.
+<2_img/88.png, id=849, 1023.07219pt x 328.22626pt>
+File: 2_img/88.png Graphic file (type png)
+<use 2_img/88.png>
+Package pdftex.def Info: 2_img/88.png  used on input line 571.
+(pdftex.def)             Requested size: 526.376pt x 168.87062pt.
+<2_img/89.png, id=850, 399.74344pt x 310.91156pt>
+File: 2_img/89.png Graphic file (type png)
+<use 2_img/89.png>
+Package pdftex.def Info: 2_img/89.png  used on input line 584.
+(pdftex.def)             Requested size: 210.54718pt x 163.7576pt.
+<2_img/90.png, id=851, 740.0147pt x 642.90187pt>
+File: 2_img/90.png Graphic file (type png)
+<use 2_img/90.png>
+Package pdftex.def Info: 2_img/90.png  used on input line 590.
+(pdftex.def)             Requested size: 326.35054pt x 283.52515pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[39
+
+ <./2_img/87.png> <./2_img/88.png> <./2_img/89.png>]
+<2_img/91.png, id=860, 762.59906pt x 580.41844pt>
+File: 2_img/91.png Graphic file (type png)
+<use 2_img/91.png>
+Package pdftex.def Info: 2_img/91.png  used on input line 600.
+(pdftex.def)             Requested size: 326.35054pt x 248.38829pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[40 <./2_img/90.png> <./2_img/91.png>]
+<2_img/92.png, id=867, 586.44093pt x 268.00125pt>
+File: 2_img/92.png Graphic file (type png)
+<use 2_img/92.png>
+Package pdftex.def Info: 2_img/92.png  used on input line 609.
+(pdftex.def)             Requested size: 526.376pt x 240.54868pt.
+<2_img/93.png, id=868, 727.96968pt x 295.1025pt>
+File: 2_img/93.png Graphic file (type png)
+<use 2_img/93.png>
+Package pdftex.def Info: 2_img/93.png  used on input line 619.
+(pdftex.def)             Requested size: 526.376pt x 213.38771pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[41 <./2_img/92.png> <./2_img/93.png>]
+<2_img/94.png, id=875, 784.43062pt x 263.48438pt>
+File: 2_img/94.png Graphic file (type png)
+<use 2_img/94.png>
+Package pdftex.def Info: 2_img/94.png  used on input line 625.
+(pdftex.def)             Requested size: 526.376pt x 176.81503pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[42
+
+ <./2_img/94.png>]
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 634.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\times' on input line 634.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 634.
+
+LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 655.
+<2_img/95.png, id=883, 333.1647pt x 304.9794pt>
+File: 2_img/95.png Graphic file (type png)
+<use 2_img/95.png>
+Package pdftex.def Info: 2_img/95.png  used on input line 660.
+(pdftex.def)             Requested size: 263.188pt x 240.92642pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[43
+
+]
+Overfull \hbox (13.14781pt too wide) in paragraph at lines 673--674
+[]\T5/cmr/bx/n/12 Quy t­c ^^_ë rëng v  mð rëng d§u: \T5/cmr/m/n/12 Thanh ghi \T5/cmtt/m/n/12 IMG_DATA \T5/cmr/m/n/12 ch¿ tr½ch xu§t 8 bit th§p \T5/cmtt/m/n/12 i_img_data[7:0]
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[44 <./2_img/95.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[45]
+Underfull \hbox (badness 10000) in paragraph at lines 744--744
+[]|\T5/cmr/m/n/10.95 Gi¡ trà k¸t qu£ t½ch chªp 32-bit câ d§u t¤i
+ []
+
+<2_img/96.png, id=907, 657.657pt x 375.804pt>
+File: 2_img/96.png Graphic file (type png)
+<use 2_img/96.png>
+Package pdftex.def Info: 2_img/96.png  used on input line 756.
+(pdftex.def)             Requested size: 368.4616pt x 210.55775pt.
+<2_img/107.png, id=908, 1031.2929pt x 1187.3961pt>
+File: 2_img/107.png Graphic file (type png)
+<use 2_img/107.png>
+Package pdftex.def Info: 2_img/107.png  used on input line 764.
+(pdftex.def)             Requested size: 421.1024pt x 484.84256pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[46 <./2_img/96.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[47 <./2_img/107.png>]
+<2_img/108.png, id=919, 809.424pt x 608.5134pt>
+File: 2_img/108.png Graphic file (type png)
+<use 2_img/108.png>
+Package pdftex.def Info: 2_img/108.png  used on input line 779.
+(pdftex.def)             Requested size: 368.4616pt x 277.00403pt.
+<2_img/109.png, id=920, 861.4584pt x 826.0461pt>
+File: 2_img/109.png Graphic file (type png)
+<use 2_img/109.png>
+Package pdftex.def Info: 2_img/109.png  used on input line 787.
+(pdftex.def)             Requested size: 342.14119pt x 328.08076pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[48 <./2_img/108.png>]
+<2_img/110.png, id=927, 579.6054pt x 320.8788pt>
+File: 2_img/110.png Graphic file (type png)
+<use 2_img/110.png>
+Package pdftex.def Info: 2_img/110.png  used on input line 795.
+(pdftex.def)             Requested size: 368.4616pt x 203.98589pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[49 <./2_img/109.png> <./2_img/110.png>]
+<2_img/111.png, id=934, 809.424pt x 1086.9408pt>
+File: 2_img/111.png Graphic file (type png)
+<use 2_img/111.png>
+Package pdftex.def Info: 2_img/111.png  used on input line 803.
+(pdftex.def)             Requested size: 368.4616pt x 494.79103pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[50
+
+ <./2_img/111.png>]
+<2_img/112.png, id=940, 758.1123pt x 288.3573pt>
+File: 2_img/112.png Graphic file (type png)
+<use 2_img/112.png>
+Package pdftex.def Info: 2_img/112.png  used on input line 811.
+(pdftex.def)             Requested size: 526.376pt x 200.22513pt.
+<2_img/113.png, id=941, 815.2056pt x 203.8014pt>
+File: 2_img/113.png Graphic file (type png)
+<use 2_img/113.png>
+Package pdftex.def Info: 2_img/113.png  used on input line 819.
+(pdftex.def)             Requested size: 526.376pt x 131.59549pt.
+)
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[51 <./2_img/112.png> <./2_img/113.png>]
+\openout2 = `1_chap/chap4.aux'.
+
+ (1_chap/chap4.tex
+<2_img/1.png, id=948, 328.8285pt x 323.40825pt>
+File: 2_img/1.png Graphic file (type png)
+<use 2_img/1.png>
+Package pdftex.def Info: 2_img/1.png  used on input line 6.
+(pdftex.def)             Requested size: 210.54718pt x 207.08418pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[52
+
+
+
+ <./2_img/1.png>]
+<2_img/2.png, id=954, 1125.003pt x 466.74374pt>
+File: 2_img/2.png Graphic file (type png)
+<use 2_img/2.png>
+Package pdftex.def Info: 2_img/2.png  used on input line 37.
+(pdftex.def)             Requested size: 526.376pt x 218.37964pt.
+<2_img/3.png, id=955, 1511.6475pt x 948.54375pt>
+File: 2_img/3.png Graphic file (type png)
+<use 2_img/3.png>
+Package pdftex.def Info: 2_img/3.png  used on input line 48.
+(pdftex.def)             Requested size: 473.73518pt x 297.25865pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[53
+
+ <./2_img/2.png> <./2_img/3.png>]
+<2_img/4.png, id=961, 545.03625pt x 560.0925pt>
+File: 2_img/4.png Graphic file (type png)
+<use 2_img/4.png>
+Package pdftex.def Info: 2_img/4.png  used on input line 58.
+(pdftex.def)             Requested size: 421.1024pt x 432.73398pt.
+<2_img/5.png, id=962, 1132.23pt x 172.2435pt>
+File: 2_img/5.png Graphic file (type png)
+<use 2_img/5.png>
+Package pdftex.def Info: 2_img/5.png  used on input line 64.
+(pdftex.def)             Requested size: 526.376pt x 80.07661pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[54 <./2_img/4.png> <./2_img/5.png>]
+<2_img/6.png, id=970, 1105.12875pt x 173.448pt>
+File: 2_img/6.png Graphic file (type png)
+<use 2_img/6.png>
+Package pdftex.def Info: 2_img/6.png  used on input line 74.
+(pdftex.def)             Requested size: 526.376pt x 82.6136pt.
+<2_img/7.png, id=971, 1129.821pt x 177.66376pt>
+File: 2_img/7.png Graphic file (type png)
+<use 2_img/7.png>
+Package pdftex.def Info: 2_img/7.png  used on input line 84.
+(pdftex.def)             Requested size: 526.376pt x 82.77272pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[55 <./2_img/6.png> <./2_img/7.png>]
+<2_img/8.png, id=978, 575.751pt x 371.4678pt>
+File: 2_img/8.png Graphic file (type png)
+<use 2_img/8.png>
+Package pdftex.def Info: 2_img/8.png  used on input line 102.
+(pdftex.def)             Requested size: 421.1024pt x 271.70204pt.
+<2_img/9.png, id=979, 548.0475pt x 561.297pt>
+File: 2_img/9.png Graphic file (type png)
+<use 2_img/9.png>
+Package pdftex.def Info: 2_img/9.png  used on input line 108.
+(pdftex.def)             Requested size: 315.82881pt x 323.47127pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[56
+
+ <./2_img/8.png> <./2_img/9.png>]
+<2_img/10.png, id=986, 903.8568pt x 142.6128pt>
+File: 2_img/10.png Graphic file (type png)
+<use 2_img/10.png>
+Package pdftex.def Info: 2_img/10.png  used on input line 114.
+(pdftex.def)             Requested size: 526.376pt x 83.05493pt.
+<2_img/11.png, id=987, 903.8568pt x 144.0582pt>
+File: 2_img/11.png Graphic file (type png)
+<use 2_img/11.png>
+Package pdftex.def Info: 2_img/11.png  used on input line 124.
+(pdftex.def)             Requested size: 526.376pt x 83.89671pt.
+<2_img/12.png, id=988, 903.8568pt x 146.4672pt>
+File: 2_img/12.png Graphic file (type png)
+<use 2_img/12.png>
+Package pdftex.def Info: 2_img/12.png  used on input line 134.
+(pdftex.def)             Requested size: 526.376pt x 85.29967pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[57
+
+ <./2_img/10.png> <./2_img/11.png> <./2_img/12.png>]
+<2_img/13.png, id=996, 575.2692pt x 371.4678pt>
+File: 2_img/13.png Graphic file (type png)
+<use 2_img/13.png>
+Package pdftex.def Info: 2_img/13.png  used on input line 145.
+(pdftex.def)             Requested size: 368.4616pt x 237.93129pt.
+<2_img/14.png, id=997, 558.28575pt x 564.30824pt>
+File: 2_img/14.png Graphic file (type png)
+<use 2_img/14.png>
+Package pdftex.def Info: 2_img/14.png  used on input line 151.
+(pdftex.def)             Requested size: 342.14119pt x 345.8291pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[58
+
+ <./2_img/13.png> <./2_img/14.png>]
+<2_img/15.png, id=1004, 1105.12875pt x 172.2435pt>
+File: 2_img/15.png Graphic file (type png)
+<use 2_img/15.png>
+Package pdftex.def Info: 2_img/15.png  used on input line 163.
+(pdftex.def)             Requested size: 526.376pt x 82.0399pt.
+<2_img/16.png, id=1005, 1109.3445pt x 168.63pt>
+File: 2_img/16.png Graphic file (type png)
+<use 2_img/16.png>
+Package pdftex.def Info: 2_img/16.png  used on input line 173.
+(pdftex.def)             Requested size: 526.376pt x 80.01515pt.
+<2_img/17.png, id=1006, 1132.83224pt x 174.6525pt>
+File: 2_img/17.png Graphic file (type png)
+<use 2_img/17.png>
+Package pdftex.def Info: 2_img/17.png  used on input line 183.
+(pdftex.def)             Requested size: 526.376pt x 81.15393pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[59 <./2_img/15.png> <./2_img/16.png> <./2_img/17.png>]
+<2_img/18.png, id=1014, 575.751pt x 371.4678pt>
+File: 2_img/18.png Graphic file (type png)
+<use 2_img/18.png>
+Package pdftex.def Info: 2_img/18.png  used on input line 194.
+(pdftex.def)             Requested size: 368.4616pt x 237.73857pt.
+<2_img/19.png, id=1015, 546.24075pt x 573.342pt>
+File: 2_img/19.png Graphic file (type png)
+<use 2_img/19.png>
+Package pdftex.def Info: 2_img/19.png  used on input line 200.
+(pdftex.def)             Requested size: 342.14119pt x 359.12523pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[60
+
+ <./2_img/18.png> <./2_img/19.png>]
+Overfull \hbox (4.47203pt too wide) in paragraph at lines 206--207
+[]\T5/cmr/m/n/12 K¸t qu£ ^^_èi chi¸u: Y[0,0] = 1248 v  Y[13,13] = 1027. Log ghi PASS_PIXELS = 196, FAIL_PIXELS
+ []
+
+<2_img/20.png, id=1023, 1118.37825pt x 178.266pt>
+File: 2_img/20.png Graphic file (type png)
+<use 2_img/20.png>
+Package pdftex.def Info: 2_img/20.png  used on input line 212.
+(pdftex.def)             Requested size: 526.376pt x 83.90198pt.
+<2_img/21.png, id=1024, 1118.9805pt x 172.84575pt>
+File: 2_img/21.png Graphic file (type png)
+<use 2_img/21.png>
+Package pdftex.def Info: 2_img/21.png  used on input line 222.
+(pdftex.def)             Requested size: 526.376pt x 81.3087pt.
+<2_img/22.png, id=1025, 1123.19624pt x 181.8795pt>
+File: 2_img/22.png Graphic file (type png)
+<use 2_img/22.png>
+Package pdftex.def Info: 2_img/22.png  used on input line 232.
+(pdftex.def)             Requested size: 526.376pt x 85.23637pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[61 <./2_img/20.png> <./2_img/21.png> <./2_img/22.png>]
+<2_img/23.png, id=1033, 575.751pt x 371.4678pt>
+File: 2_img/23.png Graphic file (type png)
+<use 2_img/23.png>
+Package pdftex.def Info: 2_img/23.png  used on input line 244.
+(pdftex.def)             Requested size: 368.4616pt x 237.73857pt.
+<2_img/24.png, id=1034, 554.07pt x 557.6835pt>
+File: 2_img/24.png Graphic file (type png)
+<use 2_img/24.png>
+Package pdftex.def Info: 2_img/24.png  used on input line 250.
+(pdftex.def)             Requested size: 342.14119pt x 344.37314pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[62
+
+ <./2_img/23.png> <./2_img/24.png>]
+<2_img/25.png, id=1041, 1118.9805pt x 175.25475pt>
+File: 2_img/25.png Graphic file (type png)
+<use 2_img/25.png>
+Package pdftex.def Info: 2_img/25.png  used on input line 262.
+(pdftex.def)             Requested size: 526.376pt x 82.44193pt.
+<2_img/26.png, id=1042, 1108.14pt x 176.45924pt>
+File: 2_img/26.png Graphic file (type png)
+<use 2_img/26.png>
+Package pdftex.def Info: 2_img/26.png  used on input line 272.
+(pdftex.def)             Requested size: 526.376pt x 83.819pt.
+<2_img/27.png, id=1043, 1120.78725pt x 180.675pt>
+File: 2_img/27.png Graphic file (type png)
+<use 2_img/27.png>
+Package pdftex.def Info: 2_img/27.png  used on input line 282.
+(pdftex.def)             Requested size: 526.376pt x 84.85384pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[63 <./2_img/25.png> <./2_img/26.png> <./2_img/27.png>]
+<2_img/28.png, id=1051, 575.2692pt x 371.4678pt>
+File: 2_img/28.png Graphic file (type png)
+<use 2_img/28.png>
+Package pdftex.def Info: 2_img/28.png  used on input line 294.
+(pdftex.def)             Requested size: 368.4616pt x 237.93129pt.
+<2_img/29.png, id=1052, 548.64975pt x 543.2295pt>
+File: 2_img/29.png Graphic file (type png)
+<use 2_img/29.png>
+Package pdftex.def Info: 2_img/29.png  used on input line 300.
+(pdftex.def)             Requested size: 342.14119pt x 338.77159pt.
+
+Overfull \hbox (16.21916pt too wide) in paragraph at lines 306--307
+[]\T5/cmr/m/n/12 K¸t qu£ ^^_èi chi¸u: Y[0,0] = 64797 v  Y[13,13] = 58104. Log ghi PASS_PIXELS = 196, FAIL_PIXELS
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[64
+
+ <./2_img/28.png> <./2_img/29.png>]
+<2_img/30.png, id=1059, 1106.9355pt x 177.66376pt>
+File: 2_img/30.png Graphic file (type png)
+<use 2_img/30.png>
+Package pdftex.def Info: 2_img/30.png  used on input line 312.
+(pdftex.def)             Requested size: 526.376pt x 84.48604pt.
+<2_img/31.png, id=1060, 1100.913pt x 202.95825pt>
+File: 2_img/31.png Graphic file (type png)
+<use 2_img/31.png>
+Package pdftex.def Info: 2_img/31.png  used on input line 322.
+(pdftex.def)             Requested size: 526.376pt x 97.04103pt.
+<2_img/32.png, id=1061, 1120.78725pt x 175.857pt>
+File: 2_img/32.png Graphic file (type png)
+<use 2_img/32.png>
+Package pdftex.def Info: 2_img/32.png  used on input line 332.
+(pdftex.def)             Requested size: 526.376pt x 82.59108pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[65 <./2_img/30.png> <./2_img/31.png> <./2_img/32.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[66]
+<2_img/97.png, id=1074, 744.98325pt x 314.3745pt>
+File: 2_img/97.png Graphic file (type png)
+<use 2_img/97.png>
+Package pdftex.def Info: 2_img/97.png  used on input line 382.
+(pdftex.def)             Requested size: 342.14119pt x 144.37897pt.
+<2_img/98.png, id=1075, 1154.51324pt x 566.115pt>
+File: 2_img/98.png Graphic file (type png)
+<use 2_img/98.png>
+Package pdftex.def Info: 2_img/98.png  used on input line 390.
+(pdftex.def)             Requested size: 342.14119pt x 167.76263pt.
+<2_img/99.png, id=1076, 1149.093pt x 558.28575pt>
+File: 2_img/99.png Graphic file (type png)
+<use 2_img/99.png>
+Package pdftex.def Info: 2_img/99.png  used on input line 398.
+(pdftex.def)             Requested size: 342.14119pt x 166.22624pt.
+<2_img/100.png, id=1077, 283.0575pt x 98.16675pt>
+File: 2_img/100.png Graphic file (type png)
+<use 2_img/100.png>
+Package pdftex.def Info: 2_img/100.png  used on input line 406.
+(pdftex.def)             Requested size: 342.14119pt x 118.66678pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[67
+
+ <./2_img/97.png> <./2_img/98.png> <./2_img/99.png>]
+<2_img/101.png, id=1086, 865.43324pt x 470.35725pt>
+File: 2_img/101.png Graphic file (type png)
+<use 2_img/101.png>
+Package pdftex.def Info: 2_img/101.png  used on input line 414.
+(pdftex.def)             Requested size: 342.14119pt x 185.95056pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[68 <./2_img/100.png> <./2_img/101.png>]
+<2_img/102.png, id=1093, 675.12225pt x 516.12825pt>
+File: 2_img/102.png Graphic file (type png)
+<use 2_img/102.png>
+Package pdftex.def Info: 2_img/102.png  used on input line 422.
+(pdftex.def)             Requested size: 342.14119pt x 261.57594pt.
+<2_img/103.png, id=1094, 955.77075pt x 501.072pt>
+File: 2_img/103.png Graphic file (type png)
+<use 2_img/103.png>
+Package pdftex.def Info: 2_img/103.png  used on input line 432.
+(pdftex.def)             Requested size: 342.14119pt x 179.3689pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[69
+
+ <./2_img/102.png> <./2_img/103.png>]
+<2_img/104.png, id=1101, 956.373pt x 501.67426pt>
+File: 2_img/104.png Graphic file (type png)
+<use 2_img/104.png>
+Package pdftex.def Info: 2_img/104.png  used on input line 440.
+(pdftex.def)             Requested size: 315.82881pt x 165.67549pt.
+<2_img/105.png, id=1102, 1151.502pt x 539.01375pt>
+File: 2_img/105.png Graphic file (type png)
+<use 2_img/105.png>
+Package pdftex.def Info: 2_img/105.png  used on input line 448.
+(pdftex.def)             Requested size: 315.82881pt x 147.83856pt.
+<2_img/106.png, id=1103, 1150.2975pt x 561.297pt>
+File: 2_img/106.png Graphic file (type png)
+<use 2_img/106.png>
+Package pdftex.def Info: 2_img/106.png  used on input line 456.
+(pdftex.def)             Requested size: 315.82881pt x 154.10449pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[70
+
+ <./2_img/104.png> <./2_img/105.png> <./2_img/106.png>]
+File: 2_img/102.png Graphic file (type png)
+<use 2_img/102.png>
+Package pdftex.def Info: 2_img/102.png  used on input line 464.
+(pdftex.def)             Requested size: 342.14119pt x 261.57594pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[71]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[72
+
+]
+<2_img/42.png, id=1120, 1053.1847pt x 316.93407pt>
+File: 2_img/42.png Graphic file (type png)
+<use 2_img/42.png>
+Package pdftex.def Info: 2_img/42.png  used on input line 532.
+(pdftex.def)             Requested size: 526.376pt x 158.4086pt.
+<2_img/43.png, id=1121, 842.39719pt x 312.41719pt>
+File: 2_img/43.png Graphic file (type png)
+<use 2_img/43.png>
+Package pdftex.def Info: 2_img/43.png  used on input line 546.
+(pdftex.def)             Requested size: 526.376pt x 195.21735pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[73
+
+ <./2_img/42.png> <./2_img/43.png>]
+<2_img/44.png, id=1128, 1003.49907pt x 309.40594pt>
+File: 2_img/44.png Graphic file (type png)
+<use 2_img/44.png>
+Package pdftex.def Info: 2_img/44.png  used on input line 554.
+(pdftex.def)             Requested size: 526.376pt x 162.30363pt.
+<2_img/45.png, id=1129, 1219.55624pt x 366.61969pt>
+File: 2_img/45.png Graphic file (type png)
+<use 2_img/45.png>
+Package pdftex.def Info: 2_img/45.png  used on input line 562.
+(pdftex.def)             Requested size: 526.376pt x 158.24196pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[74 <./2_img/44.png> <./2_img/45.png>]
+<2_img/46.png, id=1136, 1196.97188pt x 603.75563pt>
+File: 2_img/46.png Graphic file (type png)
+<use 2_img/46.png>
+Package pdftex.def Info: 2_img/46.png  used on input line 572.
+(pdftex.def)             Requested size: 526.376pt x 265.50589pt.
+<2_img/47.png, id=1137, 1112.65688pt x 358.33875pt>
+File: 2_img/47.png Graphic file (type png)
+<use 2_img/47.png>
+Package pdftex.def Info: 2_img/47.png  used on input line 584.
+(pdftex.def)             Requested size: 526.376pt x 169.52373pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[75
+
+ <./2_img/46.png> <./2_img/47.png>]
+<2_img/48.png, id=1144, 1056.94875pt x 207.02344pt>
+File: 2_img/48.png Graphic file (type png)
+<use 2_img/48.png>
+Package pdftex.def Info: 2_img/48.png  used on input line 598.
+(pdftex.def)             Requested size: 526.376pt x 103.1008pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[76 <./2_img/48.png>]
+<2_img/49.png, id=1150, 836.3747pt x 231.86626pt>
+File: 2_img/49.png Graphic file (type png)
+<use 2_img/49.png>
+Package pdftex.def Info: 2_img/49.png  used on input line 611.
+(pdftex.def)             Requested size: 526.376pt x 145.93498pt.
+<2_img/50.png, id=1151, 826.58812pt x 230.36063pt>
+File: 2_img/50.png Graphic file (type png)
+<use 2_img/50.png>
+Package pdftex.def Info: 2_img/50.png  used on input line 619.
+(pdftex.def)             Requested size: 526.376pt x 146.69565pt.
+<2_img/51.png, id=1152, 953.81343pt x 237.88875pt>
+File: 2_img/51.png Graphic file (type png)
+<use 2_img/51.png>
+Package pdftex.def Info: 2_img/51.png  used on input line 627.
+(pdftex.def)             Requested size: 526.376pt x 131.2893pt.
+
+Overfull \hbox (3.14604pt too wide) in paragraph at lines 631--632
+[]\T5/cmr/bx/n/12 T¤i 91.935 ns (cy-cles = 9191): \T5/cmr/m/n/12 CPU thüc hi»n l»nh Store vîi o_instr = 0x0062_A223, i_lsu_wren
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[77
+
+ <./2_img/49.png> <./2_img/50.png> <./2_img/51.png>]
+<2_img/52.png, id=1160, 1206.75844pt x 551.81157pt>
+File: 2_img/52.png Graphic file (type png)
+<use 2_img/52.png>
+Package pdftex.def Info: 2_img/52.png  used on input line 635.
+(pdftex.def)             Requested size: 526.376pt x 240.69286pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[78 <./2_img/52.png>]
+<2_img/53.png, id=1167, 1008.01593pt x 340.27126pt>
+File: 2_img/53.png Graphic file (type png)
+<use 2_img/53.png>
+Package pdftex.def Info: 2_img/53.png  used on input line 647.
+(pdftex.def)             Requested size: 526.376pt x 177.68454pt.
+<2_img/54.png, id=1168, 827.34094pt x 323.70938pt>
+File: 2_img/54.png Graphic file (type png)
+<use 2_img/54.png>
+Package pdftex.def Info: 2_img/54.png  used on input line 661.
+(pdftex.def)             Requested size: 526.376pt x 205.95819pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[79
+
+ <./2_img/53.png> <./2_img/54.png>]
+<2_img/55.png, id=1175, 846.16125pt x 332.74312pt>
+File: 2_img/55.png Graphic file (type png)
+<use 2_img/55.png>
+Package pdftex.def Info: 2_img/55.png  used on input line 671.
+(pdftex.def)             Requested size: 526.376pt x 206.99925pt.
+<2_img/56.png, id=1176, 1057.70157pt x 322.95656pt>
+File: 2_img/56.png Graphic file (type png)
+<use 2_img/56.png>
+Package pdftex.def Info: 2_img/56.png  used on input line 681.
+(pdftex.def)             Requested size: 526.376pt x 160.7239pt.
+
+Overfull \hbox (3.14606pt too wide) in paragraph at lines 685--686
+[]\T5/cmr/bx/n/12 T¤i 91.935 ns (cy-cles = 9191): \T5/cmr/m/n/12 CPU thüc hi»n l»nh Store (o_instr = 0x0062A223), vîi i_lsu_wren
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[80 <./2_img/55.png> <./2_img/56.png>]
+<2_img/57.png, id=1183, 1246.6575pt x 603.75563pt>
+File: 2_img/57.png Graphic file (type png)
+<use 2_img/57.png>
+Package pdftex.def Info: 2_img/57.png  used on input line 691.
+(pdftex.def)             Requested size: 526.376pt x 254.92067pt.
+<2_img/58.png, id=1184, 1012.5328pt x 310.91156pt>
+File: 2_img/58.png Graphic file (type png)
+<use 2_img/58.png>
+Package pdftex.def Info: 2_img/58.png  used on input line 703.
+(pdftex.def)             Requested size: 526.376pt x 161.63223pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[81 <./2_img/57.png> <./2_img/58.png>]
+<2_img/59.png, id=1191, 844.65562pt x 374.14781pt>
+File: 2_img/59.png Graphic file (type png)
+<use 2_img/59.png>
+Package pdftex.def Info: 2_img/59.png  used on input line 717.
+(pdftex.def)             Requested size: 526.376pt x 233.16812pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[82
+
+ <./2_img/59.png>]
+<2_img/60.png, id=1197, 973.38657pt x 314.67563pt>
+File: 2_img/60.png Graphic file (type png)
+<use 2_img/60.png>
+Package pdftex.def Info: 2_img/60.png  used on input line 727.
+(pdftex.def)             Requested size: 526.376pt x 170.16718pt.
+<2_img/61.png, id=1198, 1334.73656pt x 310.91156pt>
+File: 2_img/61.png Graphic file (type png)
+<use 2_img/61.png>
+Package pdftex.def Info: 2_img/61.png  used on input line 737.
+(pdftex.def)             Requested size: 526.376pt x 122.61658pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[83
+
+ <./2_img/60.png> <./2_img/61.png>]
+<2_img/62.png, id=1205, 1254.18562pt x 879.285pt>
+File: 2_img/62.png Graphic file (type png)
+<use 2_img/62.png>
+Package pdftex.def Info: 2_img/62.png  used on input line 747.
+(pdftex.def)             Requested size: 526.376pt x 369.04227pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[84
+
+ <./2_img/62.png>]
+<2_img/63.png, id=1212, 977.15062pt x 346.29375pt>
+File: 2_img/63.png Graphic file (type png)
+<use 2_img/63.png>
+Package pdftex.def Info: 2_img/63.png  used on input line 760.
+(pdftex.def)             Requested size: 526.376pt x 186.54669pt.
+<2_img/64.png, id=1213, 888.31876pt x 327.47343pt>
+File: 2_img/64.png Graphic file (type png)
+<use 2_img/64.png>
+Package pdftex.def Info: 2_img/64.png  used on input line 774.
+(pdftex.def)             Requested size: 526.376pt x 194.04213pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[85
+
+ <./2_img/63.png> <./2_img/64.png>]
+<2_img/65.png, id=1220, 728.7225pt x 204.765pt>
+File: 2_img/65.png Graphic file (type png)
+<use 2_img/65.png>
+Package pdftex.def Info: 2_img/65.png  used on input line 784.
+(pdftex.def)             Requested size: 526.376pt x 147.91183pt.
+<2_img/66.png, id=1221, 1145.02782pt x 295.85532pt>
+File: 2_img/66.png Graphic file (type png)
+<use 2_img/66.png>
+Package pdftex.def Info: 2_img/66.png  used on input line 794.
+(pdftex.def)             Requested size: 526.376pt x 136.00931pt.
+
+Overfull \hbox (2.44902pt too wide) in paragraph at lines 798--799
+\T5/cmr/m/n/12 i_lsu_wren = 1, ghi dú li»u 0x00000001 v o ^^_àa ch¿ MMIO 0x40000004, t÷ìng ùng thanh ghi LED_OUT.
+ []
+
+<2_img/67.png, id=1222, 1282.7925pt x 879.285pt>
+File: 2_img/67.png Graphic file (type png)
+<use 2_img/67.png>
+Package pdftex.def Info: 2_img/67.png  used on input line 804.
+(pdftex.def)             Requested size: 526.376pt x 360.80435pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[86 <./2_img/65.png> <./2_img/66.png>]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[87 <./2_img/67.png>]
+<2_img/68.png, id=1234, 788.19469pt x 347.79938pt>
+File: 2_img/68.png Graphic file (type png)
+<use 2_img/68.png>
+Package pdftex.def Info: 2_img/68.png  used on input line 816.
+(pdftex.def)             Requested size: 473.73518pt x 209.0421pt.
+<2_img/69.png, id=1235, 830.35219pt x 324.46219pt>
+File: 2_img/69.png Graphic file (type png)
+<use 2_img/69.png>
+Package pdftex.def Info: 2_img/69.png  used on input line 830.
+(pdftex.def)             Requested size: 473.73518pt x 185.11368pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[88
+
+ <./2_img/68.png> <./2_img/69.png>]
+<2_img/70.png, id=1242, 928.97063pt x 328.22626pt>
+File: 2_img/70.png Graphic file (type png)
+<use 2_img/70.png>
+Package pdftex.def Info: 2_img/70.png  used on input line 840.
+(pdftex.def)             Requested size: 500.05559pt x 176.68361pt.
+<2_img/71.png, id=1243, 822.82407pt x 326.72063pt>
+File: 2_img/71.png Graphic file (type png)
+<use 2_img/71.png>
+Package pdftex.def Info: 2_img/71.png  used on input line 850.
+(pdftex.def)             Requested size: 500.05559pt x 198.55646pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[89 <./2_img/70.png> <./2_img/71.png>]
+<2_img/72.png, id=1250, 1278.27562pt x 881.54344pt>
+File: 2_img/72.png Graphic file (type png)
+<use 2_img/72.png>
+Package pdftex.def Info: 2_img/72.png  used on input line 860.
+(pdftex.def)             Requested size: 526.376pt x 363.00894pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[90 <./2_img/72.png>]
+<2_img/73.png, id=1257, 707.64375pt x 194.7275pt>
+File: 2_img/73.png Graphic file (type png)
+<use 2_img/73.png>
+Package pdftex.def Info: 2_img/73.png  used on input line 874.
+(pdftex.def)             Requested size: 421.1024pt x 115.87766pt.
+<2_img/74.png, id=1258, 730.22812pt x 194.7275pt>
+File: 2_img/74.png Graphic file (type png)
+<use 2_img/74.png>
+Package pdftex.def Info: 2_img/74.png  used on input line 886.
+(pdftex.def)             Requested size: 421.1024pt x 112.29427pt.
+<2_img/75.png, id=1259, 622.325pt x 590.70688pt>
+File: 2_img/75.png Graphic file (type png)
+<use 2_img/75.png>
+Package pdftex.def Info: 2_img/75.png  used on input line 896.
+(pdftex.def)             Requested size: 221.07695pt x 209.84212pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[91 <./2_img/73.png> <./2_img/74.png>]
+<2_img/76.png, id=1266, 593.21625pt x 609.77812pt>
+File: 2_img/76.png Graphic file (type png)
+<use 2_img/76.png>
+Package pdftex.def Info: 2_img/76.png  used on input line 906.
+(pdftex.def)             Requested size: 221.07695pt x 227.25195pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[92 <./2_img/75.png> <./2_img/76.png>]
+<2_img/115.png, id=1273, 1156.32pt x 263.18324pt>
+File: 2_img/115.png Graphic file (type png)
+<use 2_img/115.png>
+Package pdftex.def Info: 2_img/115.png  used on input line 945.
+(pdftex.def)             Requested size: 526.376pt x 119.80478pt.
+
+Overfull \hbox (5.07555pt too wide) in paragraph at lines 952--953
+[]\T5/cmr/m/n/12 T¤i 65 ns: CPU ghi $\OML/cmm/m/it/12 H \OT1/cmr/m/n/12 = 8$ \T5/cmr/m/n/12 v o \T5/cmtt/m/n/12 IMG_HEIGHT \T5/cmr/m/n/12 t¤i 0x4000_020C. C¡c l»nh \T5/cmtt/m/n/12 LW\T5/cmr/m/n/12 /\T5/cmtt/m/n/12 SW \T5/cmr/m/n/12 tîi vòng 0x4000_xxxx
+ []
+
+<2_img/116.png, id=1274, 1156.32pt x 401.70074pt>
+File: 2_img/116.png Graphic file (type png)
+<use 2_img/116.png>
+Package pdftex.def Info: 2_img/116.png  used on input line 957.
+(pdftex.def)             Requested size: 526.376pt x 182.85992pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[93
+
+ <./2_img/115.png>]
+<2_img/114.png, id=1280, 1156.32pt x 650.43pt>
+File: 2_img/114.png Graphic file (type png)
+<use 2_img/114.png>
+Package pdftex.def Info: 2_img/114.png  used on input line 973.
+(pdftex.def)             Requested size: 315.82881pt x 177.65302pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[94 <./2_img/116.png> <./2_img/114.png>]
+<2_img/118.png, id=1286, 1156.32pt x 253.54726pt>
+File: 2_img/118.png Graphic file (type png)
+<use 2_img/118.png>
+Package pdftex.def Info: 2_img/118.png  used on input line 985.
+(pdftex.def)             Requested size: 526.376pt x 115.41833pt.
+<2_img/119.png, id=1287, 1156.32pt x 395.67825pt>
+File: 2_img/119.png Graphic file (type png)
+<use 2_img/119.png>
+Package pdftex.def Info: 2_img/119.png  used on input line 993.
+(pdftex.def)             Requested size: 526.376pt x 180.11841pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[95 <./2_img/118.png> <./2_img/119.png>]
+<2_img/117.png, id=1294, 1156.32pt x 634.16925pt>
+File: 2_img/117.png Graphic file (type png)
+<use 2_img/117.png>
+Package pdftex.def Info: 2_img/117.png  used on input line 1004.
+(pdftex.def)             Requested size: 368.4616pt x 202.07707pt.
+<2_img/121.png, id=1295, 1156.32pt x 257.763pt>
+File: 2_img/121.png Graphic file (type png)
+<use 2_img/121.png>
+Package pdftex.def Info: 2_img/121.png  used on input line 1014.
+(pdftex.def)             Requested size: 526.376pt x 117.3374pt.
+<2_img/122.png, id=1296, 1156.32pt x 398.08725pt>
+File: 2_img/122.png Graphic file (type png)
+<use 2_img/122.png>
+Package pdftex.def Info: 2_img/122.png  used on input line 1020.
+(pdftex.def)             Requested size: 526.376pt x 181.21501pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[96
+
+ <./2_img/117.png> <./2_img/121.png> <./2_img/122.png>]
+<2_img/120.png, id=1304, 1156.32pt x 634.16925pt>
+File: 2_img/120.png Graphic file (type png)
+<use 2_img/120.png>
+Package pdftex.def Info: 2_img/120.png  used on input line 1031.
+(pdftex.def)             Requested size: 368.4616pt x 202.07707pt.
+<2_img/124.png, id=1305, 1156.32pt x 254.75175pt>
+File: 2_img/124.png Graphic file (type png)
+<use 2_img/124.png>
+Package pdftex.def Info: 2_img/124.png  used on input line 1041.
+(pdftex.def)             Requested size: 526.376pt x 115.96663pt.
+<2_img/125.png, id=1306, 1156.32pt x 399.894pt>
+File: 2_img/125.png Graphic file (type png)
+<use 2_img/125.png>
+Package pdftex.def Info: 2_img/125.png  used on input line 1053.
+(pdftex.def)             Requested size: 526.376pt x 182.03748pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<2_img/123.png, id=1307, 1156.32pt x 634.16925pt>
+File: 2_img/123.png Graphic file (type png)
+<use 2_img/123.png>
+Package pdftex.def Info: 2_img/123.png  used on input line 1060.
+(pdftex.def)             Requested size: 368.4616pt x 202.07707pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[97 <./2_img/120.png> <./2_img/124.png>]
+<2_img/127.png, id=1313, 1156.32pt x 260.77425pt>
+File: 2_img/127.png Graphic file (type png)
+<use 2_img/127.png>
+Package pdftex.def Info: 2_img/127.png  used on input line 1070.
+(pdftex.def)             Requested size: 526.376pt x 118.70816pt.
+<2_img/128.png, id=1314, 1156.32pt x 390.86024pt>
+File: 2_img/128.png Graphic file (type png)
+<use 2_img/128.png>
+Package pdftex.def Info: 2_img/128.png  used on input line 1076.
+(pdftex.def)             Requested size: 526.376pt x 177.92519pt.
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+<2_img/126.png, id=1315, 1156.32pt x 634.16925pt>
+File: 2_img/126.png Graphic file (type png)
+<use 2_img/126.png>
+Package pdftex.def Info: 2_img/126.png  used on input line 1082.
+(pdftex.def)             Requested size: 368.4616pt x 202.07707pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[98 <./2_img/125.png> <./2_img/123.png> <./2_img/127.png>]
+<2_img/130.png, id=1322, 1156.32pt x 249.93375pt>
+File: 2_img/130.png Graphic file (type png)
+<use 2_img/130.png>
+Package pdftex.def Info: 2_img/130.png  used on input line 1092.
+(pdftex.def)             Requested size: 526.376pt x 113.77342pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[99 <./2_img/128.png> <./2_img/126.png> <./2_img/130.png>]
+<2_img/131.png, id=1329, 1156.32pt x 397.485pt>
+File: 2_img/131.png Graphic file (type png)
+<use 2_img/131.png>
+Package pdftex.def Info: 2_img/131.png  used on input line 1098.
+(pdftex.def)             Requested size: 526.376pt x 180.94086pt.
+<2_img/129.png, id=1330, 1156.32pt x 634.16925pt>
+File: 2_img/129.png Graphic file (type png)
+<use 2_img/129.png>
+Package pdftex.def Info: 2_img/129.png  used on input line 1104.
+(pdftex.def)             Requested size: 368.4616pt x 202.07707pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[100
+
+ <./2_img/131.png> <./2_img/129.png>]
+<2_img/132.png, id=1336, 1156.32pt x 634.16925pt>
+File: 2_img/132.png Graphic file (type png)
+<use 2_img/132.png>
+Package pdftex.def Info: 2_img/132.png  used on input line 1114.
+(pdftex.def)             Requested size: 421.1024pt x 230.94247pt.
+<2_img/135.png, id=1337, 1156.32pt x 634.16925pt>
+File: 2_img/135.png Graphic file (type png)
+<use 2_img/135.png>
+Package pdftex.def Info: 2_img/135.png  used on input line 1122.
+(pdftex.def)             Requested size: 421.1024pt x 230.94247pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[101
+
+ <./2_img/132.png> <./2_img/135.png>]
+<2_img/133.png, id=1342, 1156.32pt x 634.16925pt>
+File: 2_img/133.png Graphic file (type png)
+<use 2_img/133.png>
+Package pdftex.def Info: 2_img/133.png  used on input line 1130.
+(pdftex.def)             Requested size: 473.73518pt x 259.80786pt.
+<2_img/136.png, id=1343, 1156.32pt x 634.16925pt>
+File: 2_img/136.png Graphic file (type png)
+<use 2_img/136.png>
+Package pdftex.def Info: 2_img/136.png  used on input line 1138.
+(pdftex.def)             Requested size: 473.73518pt x 259.80786pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[102
+
+ <./2_img/133.png> <./2_img/136.png>]
+<2_img/134.png, id=1349, 1156.32pt x 634.16925pt>
+File: 2_img/134.png Graphic file (type png)
+<use 2_img/134.png>
+Package pdftex.def Info: 2_img/134.png  used on input line 1146.
+(pdftex.def)             Requested size: 473.73518pt x 259.80786pt.
+
+Overfull \hbox (144.0354pt too wide) in paragraph at lines 1150--1151
+[]\T5/cmr/m/n/12 T¤i Fast Cor-ner, ^^_÷íng tîi h¤n ^^_i tø \T5/cmtt/m/n/12 u_datapath_pc_reg[5]/CK \T5/cmr/m/n/12 qua khèi \T5/cmtt/m/n/12 imem \T5/cmr/m/n/12 ^^_¸n \T5/cmtt/m/n/12 register_file_registers_reg[29][13]/D\T5/cmr/m/n/12 ,
+ []
+
+<2_img/137.png, id=1350, 1156.32pt x 634.16925pt>
+File: 2_img/137.png Graphic file (type png)
+<use 2_img/137.png>
+Package pdftex.def Info: 2_img/137.png  used on input line 1154.
+(pdftex.def)             Requested size: 473.73518pt x 259.80786pt.
+
+Overfull \hbox (73.10551pt too wide) in paragraph at lines 1158--1159
+[]\T5/cmr/m/n/12 T¤i Slow Cor-ner, ^^_÷íng tîi h¤n ^^_i tø \T5/cmtt/m/n/12 u_datapath_pc_reg[3]/CK \T5/cmr/m/n/12 ^^_¸n \T5/cmtt/m/n/12 register_file_registers_reg[31][31]/D\T5/cmr/m/n/12 ,
+ []
+
+
+Overfull \hbox (7.18907pt too wide) in paragraph at lines 1162--1185
+ [][] 
+ []
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[103
+
+ <./2_img/134.png> <./2_img/137.png>])
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[104]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[105]
+\openout2 = `1_chap/apendix.aux'.
+
+ (1_chap/apendix.tex (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Users\ASUS\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 2.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[106
+
+
+
+]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[107]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[108])
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 14.93912pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.93912pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-4.93912pt}.
+
+[109] (main.aux (1_chap/chap1.aux) (1_chap/chap2.aux) (1_chap/chap3.aux) (1_chap/chap4.aux) (1_chap/apendix.aux))
+ ***********
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-06-18>
+ ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 0.75pt have occurred.
+
+
+LaTeX Warning: There were undefined references.
+
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 93C455D3B57818F03D5115CA379D9DC6;11421.
+ ) 
+Here is how much of TeX's memory you used:
+ 49187 strings out of 467510
+ 1126402 string characters out of 5409281
+ 2681709 words of memory out of 5000000
+ 77046 multiletter control sequences out of 15000+600000
+ 667313 words of font info for 135 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 108i,14n,108p,1672b,2137s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\ASUS\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1200.pk><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbx10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbx12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbx9.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnitt10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr6.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr8.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr9.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnti10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnti12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt10.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt12.pfb><C:/Users/ASUS/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt9.pfb>
+Output written on main.pdf (110 pages, 20237771 bytes).
+PDF statistics:
+ 1793 PDF objects out of 2073 (max. 8388607)
+ 530 named destinations out of 1000 (max. 500000)
+ 1180 words of extra memory for PDF output out of 10000 (max. 10000000)
+

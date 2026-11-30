@@ -1,0 +1,36 @@
+\contentsline {section}{\numberline {1.}Phân tích thuật toán và phân chia phần cứng/phần mềm.}{7}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Tổng quan thuật toán tích chập $3 \times 3$.}{7}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Luồng dữ liệu và sự phụ thuộc của dữ liệu.}{7}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Phân chia phần cứng/phần mềm cho 3 bộ ứng dụng.}{14}{subsection.1.3}%
+\contentsline {section}{\numberline {2.}Kiến trúc CPU RISC-V Single-cycle và giao tiếp MMIO.}{16}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Sơ đồ kiến trúc tổng thể.}{16}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Chi tiết MMIO và mô tả hoạt động bộ giải mã địa chỉ.}{17}{subsection.2.2}%
+\contentsline {section}{\numberline {3.}Chi tiết thiết kế 3 bộ ứng dụng.}{19}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Implementation A: Chương trình hợp ngữ tính tích chập $3 \times 3$.}{19}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Thuật toán nhân bằng dịch và cộng (shift-add).}{19}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Phép tích chập và phân công thanh ghi.}{20}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Chỉ thị hợp dịch, khởi tạo và bố trí bộ nhớ.}{22}{subsubsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.4}Khối lệnh thực hiện thuật toán tích chập $3\times 3$.}{23}{subsubsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.2}Implementation B: CPU RISC-V kết hợp một bộ nhân phần cứng.}{28}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Phân chia nhiệm vụ HW/SW và lựa chọn kiến trúc.}{28}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Luồng điều khiển và luồng dữ liệu (CFG/DFG).}{29}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Giao tiếp CPU-Multiplier IP thông qua MMIO.}{34}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Kiến trúc tổng thể Hardware Multiplier IP.}{34}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Thiết kế chi tiết Control Path và Datapath.}{36}{subsubsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.3}Implementation C: CPU RISC-V kết hợp bộ tăng tốc tích chập $3 \times 3$.}{43}{subsection.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.1}Phân chia nhiệm vụ HW/SW và lựa chọn kiến trúc.}{43}{subsubsection.3.3.1}%
+\contentsline {subsubsection}{\numberline {3.3.2}Giao tiếp CPU -- Convolution Accelerator thông qua MMIO.}{44}{subsubsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.3}Kiến trúc tổng thể và phân cấp module của Hardware Accelerator IP.}{45}{subsubsection.3.3.3}%
+\contentsline {subsubsection}{\numberline {3.3.4}Thiết kế chi tiết Control Path (FSMD) và Datapath.}{46}{subsubsection.3.3.4}%
+\contentsline {section}{\numberline {4.}Kiểm chứng, tổng hợp phần cứng và so sánh định lượng.}{52}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Implementation A.}{52}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Phương pháp kiểm chứng và dạng sóng mô tả.}{52}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Thống kê kết quả tổng hợp phần cứng.}{66}{subsubsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.2}Implementation B.}{72}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Phương pháp kiểm chứng và dạng sóng mô tả.}{72}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Thống kê kết quả tổng hợp phần cứng.}{91}{subsubsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.3}Implementation C.}{93}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Phương pháp kiểm chứng và dạng sóng mô tả.}{93}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Thống kê kết quả tổng hợp phần cứng.}{101}{subsubsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.4}So sánh kiến trúc và đánh giá định lượng.}{104}{subsection.4.4}%
+\contentsline {section}{\numberline {5.}Mã nguồn hợp ngữ RISC-V.}{106}{section.5}%

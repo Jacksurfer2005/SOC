@@ -1,0 +1,315 @@
+//==============================================================================
+// Module: lsu (Load-Store Unit + MMIO address decoder)
+// Description: RAM 2KiB (0x0000_0000 - 0x0000_07FF) and MMIO registers
+//              (0x4000_0000 - 0x4000_FFFF) for the Milestone 1 SoC.
+//
+// Change log (so voi ban cu cua ban) - tim "[FIX n]" de thay cac cho sua:
+//   [FIX 1] START cua MUL_CTRL / CONV_CTRL thanh XUNG 1 chu ky (tu to hop),
+//           thay cho thanh ghi giu muc. Port o_mul_ctrl/o_conv_ctrl bi thay
+//           bang o_mul_start/o_conv_start.
+//   [FIX 2] Them write strobe o_img_we / o_ker_we de accelerator biet khi nao
+//           CPU vua ghi IMG_DATA / KER_DATA.
+//   [FIX 3] Sua decode RAM: 4KiB -> 2KiB cho khop kich thuoc memory (het alias).
+//   [FIX 4] Doc MUL_CTRL / CONV_CTRL tra ve 0 (START tu xoa, khong con thanh ghi).
+//   [FIX 5] Bo nhanh `if (!i_reset)` thua trong mux doc du lieu.
+//==============================================================================
+
+module lsu (
+    input  logic        i_clk,
+    input  logic        i_reset,
+
+    // Memory interface (CPU Side)
+    input  logic [31:0] i_lsu_addr,
+    input  logic [31:0] i_st_data,
+    input  logic        i_lsu_wren,
+    input  logic [2:0]  i_funct3,
+    output logic [31:0] o_ld_data,
+
+    // =========================================================
+    // MMIO Interfaces (Base: 0x4000_XXXX)
+    // =========================================================
+    // GPIO & LEDs
+    input  logic [31:0] i_gpio_in,         // 0x4000_0000 (RO)
+    output logic [31:0] o_led_out,         // 0x4000_0004 (RW)
+
+    // Multiplier Peripheral (0x4000_01xx)
+    output logic [31:0] o_mul_a,           // 0x4000_0100 (RW)
+    output logic [31:0] o_mul_b,           // 0x4000_0104 (RW)
+    output logic        o_mul_start,       // [FIX 1] xung start, thay cho o_mul_ctrl (0x4000_0108)
+    input  logic [31:0] i_mul_status,      // 0x4000_010C (RO)
+    input  logic [31:0] i_mul_result,      // 0x4000_0110 (RO)
+
+    // Convolution Accelerator (0x4000_02xx)
+    output logic        o_conv_start,      // [FIX 1] xung start, thay cho o_conv_ctrl (0x4000_0200)
+    input  logic [31:0] i_conv_status,     // 0x4000_0204 (RO)
+    output logic [31:0] o_img_width,       // 0x4000_0208 (RW)
+    output logic [31:0] o_img_height,      // 0x4000_020C (RW)
+    output logic [31:0] o_img_addr,        // 0x4000_0210 (RW)
+    output logic [31:0] o_img_data,        // 0x4000_0214 (RW)
+    output logic        o_img_we,          // [FIX 2] xung ghi anh: luu img_data vao img_addr
+    output logic [31:0] o_ker_addr,        // 0x4000_0218 (RW)
+    output logic [31:0] o_ker_data,        // 0x4000_021C (RW)
+    output logic        o_ker_we,          // [FIX 2] xung ghi kernel: luu ker_data vao ker_addr
+    output logic [31:0] o_out_addr,        // 0x4000_0220 (RW)
+    input  logic [31:0] i_out_data         // 0x4000_0224 (RO)
+);
+
+    //=========================================
+    // Memory array: 512 words x 32-bit = 2KiB
+    //=========================================
+    logic [31:0] memory [0:511];
+
+    // Initialized memory
+    initial begin
+        $readmemh("../02_test/mem0.hex", memory);
+    end
+
+    // Word address computation
+    logic [8:0] word_addr;
+    assign word_addr = i_lsu_addr[10:2];
+
+    // Next word address (using 9-bit adder for misaligned access)
+    logic [8:0] next_word_addr;
+    logic       carry_out_unused;
+
+    adder9 u_adder9 (
+        .a        (word_addr),
+        .b        (9'd1),
+        .c_in     (1'b0),
+        .s        (next_word_addr),
+        .c_out    (carry_out_unused)
+    );
+
+    // Misaligned access offset
+    logic [1:0] addr_offset;
+    assign addr_offset = i_lsu_addr[1:0];
+
+    // Read signals
+    logic [31:0] current_word_data;
+    logic [31:0] next_word_data;
+    logic [31:0] aligned_ld_data;
+    logic [31:0] final_ld_data;
+
+    //=========================================
+    // Internal MMIO Output Registers (RW)
+    //=========================================
+    logic [31:0] reg_led_out;
+    logic [31:0] reg_mul_a;
+    logic [31:0] reg_mul_b;
+    // [FIX 1] Da bo reg_mul_ctrl va reg_conv_ctrl (START khong con la thanh ghi giu muc)
+    logic [31:0] reg_img_width;
+    logic [31:0] reg_img_height;
+    logic [31:0] reg_img_addr;
+    logic [31:0] reg_img_data;
+    logic [31:0] reg_ker_addr;
+    logic [31:0] reg_ker_data;
+    logic [31:0] reg_out_addr;
+
+    //=========================================
+    // Address Decoding (Memory vs MMIO)
+    //=========================================
+    logic sel_mem;
+    logic sel_io;
+
+    always_comb begin
+        sel_mem = 1'b0;
+        sel_io  = 1'b0;
+
+        // [FIX 3] Truoc day: ~|i_lsu_addr[31:12] (4KiB) nhung memory chi 2KiB
+        //         -> 0x800-0xFFF bi alias ve 0x000-0x7FF. Nay chi nhan 0x0000_0000-0x0000_07FF.
+        if (~|i_lsu_addr[31:11]) begin
+            // Base Range: 0x0000_0000 -> 0x0000_07FF (RAM 2KiB)
+            sel_mem = 1'b1;
+        end else if (~|(i_lsu_addr[31:16] ^ 16'h4000)) begin
+            // Base Range: 0x4000_0000 -> 0x4000_FFFF (MMIO Registers)
+            sel_io = 1'b1;
+        end
+    end
+
+    //=========================================
+    // [FIX 1][FIX 2] MMIO write strobes / start pulses
+    // Tin hieu TO HOP tu lenh sw o chu ky hien tai:
+    //  - Peripheral se lay mau xung nay o canh clock cuoi chu ky sw,
+    //    nen BUSY=1 / DONE=0 da hop le ngay o chu ky sau (lenh lw STATUS
+    //    ke tiep khong con doc nham DONE cu).
+    //  - START chi tao xung khi ghi gia tri co bit 0 = 1.
+    //=========================================
+    logic io_wr;
+    assign io_wr = i_lsu_wren & sel_io;
+
+    assign o_mul_start  = io_wr & ~|(i_lsu_addr[15:0] ^ 16'h0108) & i_st_data[0]; // MUL_CTRL.START
+    assign o_conv_start = io_wr & ~|(i_lsu_addr[15:0] ^ 16'h0200) & i_st_data[0]; // CONV_CTRL.START
+    assign o_img_we     = io_wr & ~|(i_lsu_addr[15:0] ^ 16'h0214);                // ghi IMG_DATA
+    assign o_ker_we     = io_wr & ~|(i_lsu_addr[15:0] ^ 16'h021C);                // ghi KER_DATA
+
+    //=========================================
+    // Load operation (RAM 2KiB)
+    //=========================================
+    assign current_word_data = memory[word_addr];
+    assign next_word_data    = memory[next_word_addr];
+
+    // Aligned byte shifting
+    always_comb begin
+        case (addr_offset)
+            2'b00:   aligned_ld_data = current_word_data;
+            2'b01:   aligned_ld_data = {next_word_data[7:0],   current_word_data[31:8]};
+            2'b10:   aligned_ld_data = {next_word_data[15:0],  current_word_data[31:16]};
+            2'b11:   aligned_ld_data = {next_word_data[23:0],  current_word_data[31:24]};
+            default: aligned_ld_data = 32'b0;
+        endcase
+    end
+
+    // Format load data based on funct3 (LB, LH, LW, LBU, LHU)
+    always_comb begin
+        case (i_funct3)
+            3'b000:  final_ld_data = {{24{aligned_ld_data[7]}},  aligned_ld_data[7:0]};   // LB
+            3'b001:  final_ld_data = {{16{aligned_ld_data[15]}}, aligned_ld_data[15:0]};  // LH
+            3'b010:  final_ld_data = aligned_ld_data;                                     // LW
+            3'b100:  final_ld_data = {24'b0, aligned_ld_data[7:0]};                       // LBU
+            3'b101:  final_ld_data = {16'b0, aligned_ld_data[15:0]};                      // LHU
+            default: final_ld_data = 32'b0;
+        endcase
+    end
+
+    //=========================================
+    // Store operation to RAM
+    //=========================================
+    always_ff @(posedge i_clk) begin
+        if (i_lsu_wren & sel_mem) begin
+            case (i_funct3)
+                // SB
+                3'b000: begin
+                    case (addr_offset)
+                        2'b00: memory[word_addr][7:0]   <= i_st_data[7:0];
+                        2'b01: memory[word_addr][15:8]  <= i_st_data[7:0];
+                        2'b10: memory[word_addr][23:16] <= i_st_data[7:0];
+                        2'b11: memory[word_addr][31:24] <= i_st_data[7:0];
+                    endcase
+                end
+                // SH
+                3'b001: begin
+                    case (addr_offset)
+                        2'b00: memory[word_addr][15:0]     <= i_st_data[15:0];
+                        2'b01: memory[word_addr][23:8]     <= i_st_data[15:0];
+                        2'b10: memory[word_addr][31:16]    <= i_st_data[15:0];
+                        2'b11: begin
+                            memory[word_addr][31:24]    <= i_st_data[7:0];
+                            memory[next_word_addr][7:0] <= i_st_data[15:8];
+                        end
+                    endcase
+                end
+                // SW
+                3'b010: begin
+                    case (addr_offset)
+                        2'b00: memory[word_addr]              <= i_st_data;
+                        2'b01: begin
+                            memory[word_addr][31:8]       <= i_st_data[23:0];
+                            memory[next_word_addr][7:0]   <= i_st_data[31:24];
+                        end
+                        2'b10: begin
+                            memory[word_addr][31:16]      <= i_st_data[15:0];
+                            memory[next_word_addr][15:0]  <= i_st_data[31:16];
+                        end
+                        2'b11: begin
+                            memory[word_addr][31:24]      <= i_st_data[7:0];
+                            memory[next_word_addr][23:0]  <= i_st_data[31:8];
+                        end
+                    endcase
+                end
+                default: ;
+            endcase
+        end
+    end
+
+    //=========================================
+    // Store operation to MMIO Registers (RW)
+    // Luu y: MMIO chi truy cap theo word (sw/lw).
+    //=========================================
+    always_ff @(posedge i_clk or negedge i_reset) begin
+        if (!i_reset) begin
+            reg_led_out    <= 32'b0;
+            reg_mul_a      <= 32'b0;
+            reg_mul_b      <= 32'b0;
+            // [FIX 1] Da bo reset/ghi reg_mul_ctrl, reg_conv_ctrl
+            reg_img_width  <= 32'b0;
+            reg_img_height <= 32'b0;
+            reg_img_addr   <= 32'b0;
+            reg_img_data   <= 32'b0;
+            reg_ker_addr   <= 32'b0;
+            reg_ker_data   <= 32'b0;
+            reg_out_addr   <= 32'b0;
+        end else if (io_wr) begin
+            case (i_lsu_addr[15:0])
+                16'h0004: reg_led_out    <= i_st_data; // LED_OUT
+                16'h0100: reg_mul_a      <= i_st_data; // MUL_A
+                16'h0104: reg_mul_b      <= i_st_data; // MUL_B
+                // 16'h0108 (MUL_CTRL)  -> xu ly bang xung o_mul_start  [FIX 1]
+                16'h0208: reg_img_width  <= i_st_data; // IMG_WIDTH
+                16'h020C: reg_img_height <= i_st_data; // IMG_HEIGHT
+                16'h0210: reg_img_addr   <= i_st_data; // IMG_ADDR
+                16'h0214: reg_img_data   <= i_st_data; // IMG_DATA (kem o_img_we) [FIX 2]
+                16'h0218: reg_ker_addr   <= i_st_data; // KER_ADDR
+                16'h021C: reg_ker_data   <= i_st_data; // KER_DATA (kem o_ker_we) [FIX 2]
+                16'h0220: reg_out_addr   <= i_st_data; // OUT_ADDR
+                // 16'h0200 (CONV_CTRL) -> xu ly bang xung o_conv_start [FIX 1]
+                default:  ; // Ignore writes to RO registers or undefined addresses
+            endcase
+        end
+    end
+
+    //=========================================
+    // Read Data Multiplexing (Load)
+    //=========================================
+    always_comb begin
+        // [FIX 5] Da bo nhanh `if (!i_reset) o_ld_data = 0` (thua, tao logic reset
+        //         khong can thiet trong khoi to hop).
+        if (sel_mem) begin
+            o_ld_data = final_ld_data;
+        end else if (sel_io) begin
+            case (i_lsu_addr[15:0])
+                // GPIO & LEDs
+                16'h0000: o_ld_data = i_gpio_in;        // RO
+                16'h0004: o_ld_data = reg_led_out;      // RW
+
+                // Multiplier
+                16'h0100: o_ld_data = reg_mul_a;        // RW
+                16'h0104: o_ld_data = reg_mul_b;        // RW
+                16'h0108: o_ld_data = 32'b0;            // [FIX 4] MUL_CTRL: START tu xoa -> doc ve 0
+                16'h010C: o_ld_data = i_mul_status;     // RO
+                16'h0110: o_ld_data = i_mul_result;     // RO
+
+                // Convolution Accelerator
+                16'h0200: o_ld_data = 32'b0;            // [FIX 4] CONV_CTRL: START tu xoa -> doc ve 0
+                16'h0204: o_ld_data = i_conv_status;    // RO
+                16'h0208: o_ld_data = reg_img_width;    // RW
+                16'h020C: o_ld_data = reg_img_height;   // RW
+                16'h0210: o_ld_data = reg_img_addr;     // RW
+                16'h0214: o_ld_data = reg_img_data;     // RW
+                16'h0218: o_ld_data = reg_ker_addr;     // RW
+                16'h021C: o_ld_data = reg_ker_data;     // RW
+                16'h0220: o_ld_data = reg_out_addr;     // RW
+                16'h0224: o_ld_data = i_out_data;       // RO
+
+                default:  o_ld_data = 32'b0;
+            endcase
+        end else begin
+            o_ld_data = 32'b0;
+        end
+    end
+
+    //=========================================
+    // Output assignments to external modules/peripherals
+    //=========================================
+    assign o_led_out    = reg_led_out;
+    assign o_mul_a      = reg_mul_a;
+    assign o_mul_b      = reg_mul_b;
+    // [FIX 1] o_mul_ctrl / o_conv_ctrl da duoc thay bang o_mul_start / o_conv_start (khai bao o tren)
+    assign o_img_width  = reg_img_width;
+    assign o_img_height = reg_img_height;
+    assign o_img_addr   = reg_img_addr;
+    assign o_img_data   = reg_img_data;
+    assign o_ker_addr   = reg_ker_addr;
+    assign o_ker_data   = reg_ker_data;
+    assign o_out_addr   = reg_out_addr;
+
+endmodule

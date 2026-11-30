@@ -1,0 +1,823 @@
+\section[Chi tiết thiết kế 3 bộ ứng dụng.]{Chi tiết thiết kế 3 bộ ứng dụng.}
+\subsection{Implementation A: Chương trình hợp ngữ tính tích chập $3 \times 3$.}
+Implementation A thực hiện phép tích chập trên CPU RISC-V single-cycle bằng các lệnh cơ bản. Chương trình đọc pixel và hệ số bộ lọc, nhân bằng dịch và cộng, cộng dồn chín tích rồi ghi một kết quả 32 bit. Phần này phân tích Assembly được viết cho Implementation A.
+\subsubsection{Thuật toán nhân bằng dịch và cộng (shift-add).}
+Gọi $x$ là pixel không dấu, $0 \le x \le 255$; $k$ là hệ số có dấu, $-128 \le k \le 127$.
+
+Mục tiêu là tính tích có dấu $x \times k$. Trước hết, nhân $x$ với $|k|$, sau đó lấy đối của tích nếu $k$ âm.
+
+Mọi số $|k|$ trong miền trên đều viết được dưới dạng:
+\begin{equation}
+    |k| = b_0 2^0 + b_1 2^1 + \dots + b_7 2^7, \quad \text{với mỗi } b_j \text{ bằng } 0 \text{ hoặc } 1.
+\end{equation}
+
+Vì vậy $x \times |k|$ là tổng các giá trị $x \times 2^j$ ứng với những bit $b_j$ bằng $1$.
+
+Dịch trái $x$ đi $j$ bit tương đương với việc tính $x \times 2^j$, nhờ đó có thể thay phép nhân bằng phép dịch và cộng.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{l X}
+        \toprule
+        \textbf{Biến} & \textbf{Ý nghĩa và giá trị khởi tạo} \\
+        \midrule
+        $M$ & Số bị nhân đang dịch, ban đầu $M = x$ ($x$ là số bị nhân). \\
+        $N$ & Phần hệ số chưa xét bit, ban đầu $N = |k|$ ($k$ là số nhân). \\
+        $P$ & Tích tích lũy, ban đầu $P = 0$. \\
+        \texttt{am} & Cờ nhớ dấu: $\texttt{am} = 1$ nếu $k < 0$, $\texttt{am} = 0$ nếu $k \ge 0$. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Ý nghĩa và giá trị khởi tạo của các biến trong thuật toán nhân dịch và cộng có dấu.}
+    \label{tab:shift_add_vars}
+\end{table}
+
+Ở mỗi lượt, nếu bit thấp nhất của N bằng 1 thì cộng M vào P, nếu bit bằng 0 thì giữ nguyên P. Sau đó dịch M sang trái một bit và dịch logic N sang phải một bit. Lặp lại đến khi N = 0. Cuối cùng, nếu am = 1 thì đặt P = -P và trả về P.
+
+Tính đúng đắn: ở đầu mỗi lượt xét bit và khi thoát vòng, P + M $\times$ N = x $\times$ |k|. Khi N chẵn, không cộng và thay (M, N) bằng (2M, N/2). Khi N lẻ, cộng M rồi thay bằng (2M, (N-1)/2). Cả hai trường hợp đều giữ nguyên tổng trên. Khi N = 0, P chính là tích x $\times$ |k|.
+
+Nếu k = 0, phần xét bit không chạy và tích bằng 0. Nếu k = -128, trị tuyệt đối phải được tính sau khi mở rộng sang 32-bit để biểu diễn được 128. Với miền dữ liệu của ImpA, phần xét bit chạy từ 0 đến 8 lượt, số lượt này không phải số chu kỳ CPU.
+
+Lưu đồ thuật toán shift-add tổng quát, hình \ref{fig:7}. Với x là pixel không dấu, k là hệ số có dấu và P là tích cần tính.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3_1.png}
+    \caption{Thuật toán nhân $x \times k$ bằng dịch và cộng, có xử lý dấu.}
+    \label{fig:7}
+\end{figure}
+
+Khi chuyển sang hợp ngữ: M nằm trong t0, N trong t1, P trong t2 và am trong t3. Thanh ghi t6 giữ bit thấp nhất của N. Các biến trên được tạo lại sau mỗi lần gọi phép nhân.
+\subsubsection{Phép tích chập và phân công thanh ghi.}
+Ảnh $I$ có $H$ hàng, $W$ cột. Bộ lọc $K$ có $3 \times 3$ hệ số. Với bước trượt bằng $1$ và không thêm vùng đệm ở biên, ảnh kết quả $Y$ có $H_{\text{out}} = H - 2$ hàng và $W_{\text{out}} = W - 2$ cột. Mỗi kết quả được tính theo công thức (\ref{eq:1}).
+
+Hai biến $r, c$ xác định cửa sổ đang xét, $kr, kc$ xác định một vị trí trong cửa sổ. Mỗi vị trí ghép một pixel với một hệ số bộ lọc. Chín cặp như vậy tạo chín tích để cộng vào $Y[r, c]$. Bộ lọc được đọc theo đúng thứ tự hàng trong mã nguồn, không đảo chỉ số.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2_img/3_2.png}
+    \caption{Các nhóm thanh ghi được chương trình sử dụng.}
+\end{figure}
+
+Các tên s0, a0, t0… là tên quy ước của thanh ghi x tương ứng. x0 luôn đọc ra 0. PC giữ địa chỉ lệnh đang thực hiện và không thuộc nhóm x0…x31. ra là x1, dùng để giữ địa chỉ trở về sau lời gọi.
+
+Cần phân biệt t2 và s7: t2 tích lũy các bản dịch trong một phép nhân, còn s7 tích lũy chín tích cho một kết quả. t2 được xóa ở mỗi lần gọi mul\_u8s8, s7 chỉ được xóa khi bắt đầu một cửa sổ mới.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2_img/3_3.png}
+    \caption{Các vùng dữ liệu và thanh ghi giữ địa chỉ truy cập.}
+\end{figure}
+
+DMEM có 2 KiB, từ 0x000 đến 0x7FF. Dữ liệu ảnh và hệ số chiếm một byte/phần tử, kết quả chiếm bốn byte/phần tử. LED\_OUT là thanh ghi MMIO tại 0x40000004, nằm ngoài vùng DMEM. expected.hex thuộc testbench, không được chương trình đọc từ DMEM.
+\subsubsection{Chỉ thị hợp dịch, khởi tạo và bố trí bộ nhớ.}
+Cột bên trái các đoạn mã (\ref{code:2}) là PC ở hệ 16, giả sử .text bắt đầu tại 0x000 và mỗi lệnh dài 4 byte. Hai lệnh đầu tiên lw đọc dữ liệu từ địa chỉ 0x000 của H và 0x004 với W, để nạp giá trị của H và W vào s0 và s2, dạng word 32 bit. Ở câu lệnh tại địa chỉ lệnh PC 0x008, 0x00C: s0 được nạp thành H-2, s1 giữ W-2, còn s2 vẫn giữ W để cập nhật địa chỉ. 
+
+Các câu lệnh ở địa chỉ PC: 0x10 đến 0x18 là các câu lệnh addi: 
+\begin{itemize}
+    \item[+] s8 chứa địa chỉ đầu tiên của ảnh tại 0x100. (giá trị nạp vào là 256 là giá trị hệ thập phân, của địa chỉ 0x100).
+    \item[+] s9 chứa địa chỉ đầu tiên của bộ lọc tại 0x200. (giá trị nạp vào là 512 là giá trị hệ thập phân, của địa chỉ 0x200).
+    \item[+] s10 chứa địa chỉ đầu tiên của vùng kết quả tại 0x200. (giá trị nạp vào là 768 là giá trị hệ thập phân, của địa chỉ 0x300).
+\end{itemize}
+
+Các câu lệnh ở địa chỉ PC: từ 0x1C đến 0x28 có ý nghĩa như sau:
+\begin{itemize}
+    \item[+] 0x1C: Chép địa chỉ đầu của ảnh từ s8 vào s11, sau này s11 sẽ là thanh ghi giữ địa chỉ gốc của ảnh, trong khi đó thanh ghi a2 sẽ là địa chỉ trỏ duyệt từng vị trí ô pixel ảnh, cần theo dõi và liên hệ với câu lệnh tại 0x38: addi a2, s11, 0 và 0x54 addi a2, a2, 1.
+    \item[+] 0x20: Đặt chỉ số hàng r = 0: bắt đầu tính từ hàng đầu tiên của ảnh.
+    \item[+] 0x24: Tạo hằng số 3 để cho các vòng lặp biết mỗi cửa sổ đặt vào Image tính là có ba hàng, ba cột. Chỉ số được dùng là 0,1,2... tăng tới 3 thì kết thúc vòng. 
+    \item[+] 0x28: Tạo bước bù để ngắt cột, xuống dòng kế để tính tiếp (khi quét hết 3 cột pixel) t5 = W - 3.
+\end{itemize}
+
+Ví dụ: Với ma trận ảnh 8x8, suy ra t5 = 8 - 3 = 5. Giả sử đọc tới địa chỉ ảnh 0x101, sau đó addi a2, a2, 1 (Câu lệnh nằm trong vòng kc\_loop: địa chỉ PC: 0x038). Sau khi đọc tới địa chỉ ảnh 0x101 các giá trị thanh ghi được cập như sau: 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3_4.png}
+\end{figure}
+
+$\Rightarrow$ s11 = 0x100, s3 = 0, t4 = 3, t5 = 5, a2 = 0x102, (ô đang bị gạch chân là a2 đang trỏ tới pixel đó). Ở bước tiếp theo: 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3_5.png}
+\end{figure}
+
+Đọc 0x102, sau đó addi a2, a2, 1. $\Rightarrow$ s11 = 0x100, s3 = 0, t4 = 3, t5 = 5, a2 = 0x103, chưa đến hàng kế tiếp. Sau đó:
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3_6.png}
+\end{figure}
+
+Thực hiện lệnh tại PC 0x038 add a2, a2, t5. Để bù 5 byte cho con trỏ a2, bước qua hàng tiếp theo a2 chứa địa chỉ 0x108. Đó là ý nghĩa của việc tạo thanh ghi t5 bằng W-3, cơ chế hoạt động tương tự với ma trận ảnh 16x16 thì offset để bù là t5 = 16-3 = 13.
+\subsubsection{Khối lệnh thực hiện thuật toán tích chập $3\times 3$.}
+\textbf{Bắt đầu cửa sổ và nạp một cặp pixel-hệ số}, xem code (\ref{code:3}) dòng 3-12. 
+\begin{itemize}
+    \item[+] row\_loop xóa c ở đầu mỗi hàng kết quả. col\_loop xóa tổng s7, đặt kr = 0, chép góc cửa sổ s11 sang a2 và đưa a3 về đầu bộ lọc. 
+    \item[+] kr\_loop đặt kc = 0 khi bắt đầu một hàng của bộ lọc. 
+    \item[+] kc\_loop nạp hai toán hạng: pixel và hệ số Ker, của phép nhân.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.3cm} X}
+        \toprule
+        \textbf{Phạm vi} & \textbf{Giá trị được đặt lại} \\
+        \midrule
+        Mỗi hàng kết quả & \texttt{c = 0}; \texttt{r} do vòng ngoài quản lý. \\
+        \addlinespace[4pt]
+        Mỗi cửa sổ & \texttt{s7 = 0}; \texttt{kr = 0}; \texttt{a2 = s11}: con trỏ đọc pixel; \texttt{a3 = 0x200}: con trỏ đọc hệ số. \\
+        \addlinespace[4pt]
+        Mỗi hàng trong cửa sổ & \texttt{kc = 0}; không xóa tổng \texttt{s7} và không đặt \texttt{a3} về đầu. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Phạm vi và các biến/thanh ghi được đặt lại theo từng cấp vòng lặp.}
+    \label{tab:scope_reset_values}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3_7.png}
+    \caption{lbu và lb diễn giải khác nhau cùng một mẫu dữ liệu tám bit.}
+\end{figure}
+\clearpage
+\begin{itemize}
+    \item[+] lbu a0, 0(a2) đọc một byte tại địa chỉ a2, điền 0 vào 24 bit cao nên pixel vẫn thuộc miền 0…255. 
+    \item[+] lb a1, 0(a3) sao chép bit dấu b7 vào 24 bit cao nên hệ số âm được giữ đúng khi đưa vào thanh ghi 32 bit. Địa chỉ đọc là giá trị thanh ghi cộng độ lệch 0, không phải chỉ số của thanh ghi. 
+\end{itemize}
+
+Mỗi cửa sổ luôn bắt đầu lại ở hệ số K[0,0]. Con trỏ a3 sẽ lần lượt đi qua đủ chín byte. a2 đi theo ba hàng ảnh và cần bước bù giữa các hàng.
+
+\textbf{Gọi phép nhân, trở về và cộng dồn}, xem code (\ref{code:3}) dòng 13-17.
+
+Lệnh jal ra, mul\_u8s8 đồng thời ghi PC+4 vào ra và chuyển PC đến nhãn mul\_u8s8. Với bố trí đang xét, lời gọi ở 0x04C ghi ra = 0x050 rồi chuyển đến 0x0A4. Chương trình con nhận pixel qua a0, hệ số qua a1 và trả tích qua a0. Vì vậy a0 sau khi trở về không còn giữ pixel ban đầu.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3_8.png}
+    \caption{Địa chỉ PC, thanh ghi ra và đường trở về sau phép nhân.}
+\end{figure}
+
+\begin{itemize}
+    \item[+] Lệnh jalr x0, 0(ra) ở 0x0E8 đưa PC về địa chỉ trong ra. Theo ISA, bit thấp nhất của địa chỉ đích được xóa. Trong chương trình này ra = 0x050 đã thẳng hàng.
+    \item[+] Nên CPU tiếp tục bằng add s7, s7, a0. Các nhảy jal x0 bên trong chương trình con không làm thay đổi ra.
+    \item[+] Sau cộng dồn, a2 và a3 cùng tăng một byte, kc tăng một đơn vị. 
+\end{itemize}
+
+Chương trình con dùng t0, t1, t2, t3, t6 và ghi kết quả vào a0. Nó giữ nguyên s0…s11, a2, a3, t4, t5. Chương trình con không gọi tiếp chương trình con khác và không sửa các thanh ghi s, nên mã hiện tại không cần lưu ra hoặc các thanh ghi s xuống ngăn xếp. Tổng s7 được giữ qua các lần gọi cho đến khi đủ chín tích.
+
+\textbf{Duyệt ba cột và ba hàng của cửa sổ}, xem code (\ref{code:3}) dòng 18-21.
+
+Sau khi kc tăng, blt s6, t4, kc\_loop kiểm tra kc < 3 bằng so sánh có dấu. Nếu đúng, PC trở lại 0x044 để đọc cặp dữ liệu pixel và hệ số ker tiếp theo. Nếu sai, PC đi tiếp đến 0x064. Ba giá trị kc được dùng khi đọc dữ liệu là 0, 1, 2... giá trị 3 dùng để thoát vòng.
+
+Tại thời điểm đọc một cặp, địa chỉ được xác định bởi: a2 = s11 + kr $\times$ W + kc; a3 = 0x200 + 3 $\times$ kr + kc. Chương trình không tính lại các phép nhân chỉ số này ở mỗi lượt, mà giữ con trỏ và cập nhật bằng phép cộng.
+
+Sau ba lần tăng a2 thêm 1, con trỏ đã đi 3 byte. Để đến đầu hàng ảnh tiếp theo phải đi tổng cộng W byte, nên cần cộng thêm W - 3. Vì t5 đã chứa W - 3, lệnh add a2, a2, t5 thực hiện đúng bước bù này.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3_9.png}
+    \caption{Minh họa bước bù W - 3 với W = 8 tại cửa sổ đầu tiên của con trỏ a2.}
+\end{figure}
+
+Sau bước bù, kr tăng một đơn vị. Nếu kr < 3, blt s5, t4, kr\_loop đưa PC về 0x040, lệnh addi tại đó đặt lại kc = 0. Nếu điều kiện sai, PC đi đến 0x070 để ghi kết quả. Vì chín hệ số nằm liên tiếp, a3 chỉ cần tăng 1 mỗi lượt và không có bước bù cuối hàng.
+
+Mã vẫn thực hiện bước bù a2 sau hàng thứ ba của cửa sổ, nhưng không đọc pixel tại giá trị a2 mới này. Ở cửa sổ kế tiếp, lệnh tại 0x038 sẽ nạp lại a2 từ s11.
+
+\textbf{Ghi kết quả và chuyển cửa sổ}, xem code (\ref{code:3}) dòng 22-29.
+
+sw s7, 0(s10) ghi toàn bộ tổng 32 bit vào địa chỉ s10. Sau đó s10 tăng 4 để trỏ đến word kế tiếp, còn s11 tăng 1 để dịch góc cửa sổ sang phải một cột. c tăng rồi được so sánh với Wout. Nếu c < Wout, CPU quay về col\_loop tại 0x030 để khởi tạo kết quả mới.
+
+Sau Wout = W - 2 cửa sổ trong một hàng, s11 đã tăng W - 2 byte, kể cả bước tăng sau cửa sổ cuối. Do đó cần bù W - (W - 2) = 2 byte để tổng dịch chuyển bằng một hàng ảnh. Bước +2 không phải bước trượt cửa sổ, bước trượt vẫn bằng 1.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2_img/3_10.png}
+    \caption{Hai con trỏ s11, s10 khi kết thúc hàng kết quả với W = 8.}
+\end{figure}
+
+Sau khi bù +2, r tăng. Nếu r < Hout, lệnh tại 0x08C nhảy về row\_loop ở 0x02C để đặt c = 0 cho hàng kế tiếp. Nếu sai, chương trình đi đến đoạn báo hoàn tất. 
+
+Tại đầu một kết quả: s11 = 0x100 + rW + c; s10 = 0x300 + 4(rWout + c).
+
+Với ảnh 8 $\times$ 8, kết quả cuối ghi ở 0x38C, với ảnh 16 $\times$ 16, kết quả cuối ghi ở 0x60C. s10 sau lần tăng cuối tương ứng là 0x390 và 0x610. Kết quả có dấu được giữ nguyên dạng 32 bit, không cắt về pixel tám bit.
+\clearpage
+\textbf{Địa chỉ nhảy của các vòng lặp và báo hoàn tất}, xem code (\ref{code:3}) dòng 30-35.
+
+Bốn lệnh blt được đặt sau phần xử lý và tăng bộ đếm. Do đó, thân vòng được thực hiện trước lần kiểm tra đầu tiên. Với H, W bằng 8 hoặc 16, các giới hạn đều dương và chương trình duyệt đủ các vị trí cần tính. Mã không kiểm tra để loại bỏ kích thước không hợp lệ trước khi vào vòng.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/3_11.png}
+    \caption{PC đích khi điều kiện đúng và PC kế tiếp khi điều kiện sai.}
+\end{figure}
+
+lui t0, 0x40000 đưa hằng vào 20 bit cao, tạo t0 = 0x40000000. addi tạo giá trị 1 trong t1; sw t1, 4(t0) ghi 1 vào LED\_OUT tại 0x40000004; sw t1, 0x700(x0) ghi 1 vào cờ DONE mà testbench theo dõi. Hai thanh ghi t0, t1 được dùng lại vì các phép nhân đã kết thúc.
+
+Nhãn done nằm tại 0x0A0. jal x0, done nhảy về chính địa chỉ này và bỏ địa chỉ trở về, nên CPU lặp tại chỗ thay vì đi tiếp xuống phần mã nhân nằm phía sau. CPU vẫn thực hiện lệnh, đây không phải lệnh dừng phần cứng.
+
+LED\_OUT và DONE chỉ báo rằng chương trình đã tới đoạn kết thúc. Để kết luận kết quả đúng, testbench còn phải đối chiếu đủ 36 hoặc 196 giá trị với expected.hex. Cờ DONE không tự thay thế kết quả kiểm thử.
+
+\textbf{Chương trình con mul\_u8s8 (\ref{code:4})} hiện thực lưu đồ ở hình (\ref{fig:7}). a0 chứa pixel, a1 chứa hệ số đã mở rộng dấu. Các thanh ghi t0…t3 và t6 chỉ giữ trạng thái tạm của phép nhân hiện tại.
+
+\begin{itemize}
+    \item[+] Chuẩn bị toán hạng (dòng 1-8): chép pixel sang t0 và hệ số sang t1, xóa tích t2 và cờ t3. Hệ số không âm thì nhảy thẳng đến mul\_loop. Nếu hệ số âm, sub t1, x0, t1 lấy đối trong 32 bit và t3 được đặt thành 1 để nhớ dấu ban đầu.
+    \item[+] Xét bit và dịch (dòng 9-17): beq kiểm tra t1 = 0 để kết thúc. andi với 1 giữ lại duy nhất bit thấp nhất, đưa vào t6. Nếu bit bằng 0, nhánh tại 0x0C8 nhảy đến mul\_skip, chỉ bỏ qua lệnh add tại 0x0CC. Cả hai trường hợp vẫn thực hiện slli và srli, rồi jal x0 quay lại kiểm tra t1. srli điền 0 vào bit cao vì t1 lúc này là trị tuyệt đối không âm.
+    \item[+] Khôi phục dấu và trả về (dòng 18-23): nếu t3 = 0 thì bỏ qua phép lấy đối, nếu t3 = 1 thì đặt t2 = -t2. addi a0, t2, 0 chép tích sang thanh ghi trả kết quả. jalr dùng ra để tiếp tục chương trình chính tại lệnh cộng dồn. Không có lệnh mul trong toàn bộ chương trình.
+        \begin{itemize}
+            \item Khi k = 0, lệnh tại 0x0C0 chuyển ngay đến 0x0DC và trả về 0. 
+            \item Với k = -128, lb đã tạo giá trị 32 bit 0xFFFFFF80, phép lấy đối tạo 0x00000080 = 128 nên vẫn xử lý được bit thứ tám. Mỗi lần cộng và dịch đều là một lệnh riêng của CPU.
+        \end{itemize}
+\end{itemize}
+
+\textbf{Phạm vi xử lý và đối chiếu mã nguồn.}
+
+Toàn bộ mã gồm 59 lệnh máy cơ bản: 41 lệnh ở chương trình chính và 18 lệnh trong mul\_u8s8. Ba chỉ thị hợp dịch và 11 nhãn không được tính vào số lệnh. Bảng (\ref{tab:pc_instruction_breakdown}) chỉ ra vị trí phân tích của từng đoạn, theo đúng thứ tự mã nguồn.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l c X}
+        \toprule
+        \textbf{Địa chỉ PC} & \textbf{Số lệnh} & \textbf{Nội dung} \\
+        \midrule
+        \texttt{0x000...0x028} & 11 & Khởi tạo kích thước, con trỏ và hằng số \\
+        \texttt{0x02C...0x048} & 8  & Đặt lại bộ đếm và nạp hai toán hạng \\
+        \texttt{0x04C...0x05C} & 5  & Gọi nhân, cộng dồn, tăng con trỏ \\
+        \texttt{0x060...0x06C} & 4  & Duyệt cột, bù địa chỉ và duyệt hàng cửa sổ \\
+        \texttt{0x070...0x08C} & 8  & Ghi kết quả và chuyển cửa sổ/hàng \\
+        \texttt{0x090...0x0A0} & 5  & Ghi LED\_OUT, DONE và lặp tại chỗ \\
+        \texttt{0x0A4...0x0E8} & 18 & Nhân dịch cộng có dấu và trả về \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Phân bố vùng địa chỉ PC và số lượng lệnh theo từng khối chức năng.}
+    \label{tab:pc_instruction_breakdown}
+\end{table}
+
+Mỗi kết quả dùng chín lần gọi phép nhân. Với ảnh 8 $\times$ 8 cần 36 kết quả và 324 lần gọi, với ảnh 16 $\times$ 16 cần 196 kết quả và 1.764 lần gọi. Số lượt dịch phụ thuộc vị trí bit 1 cao nhất của |k|, còn số lần cộng phụ thuộc số bit 1. Vì vậy thời gian thực hiện còn phụ thuộc dữ liệu hệ số.
+
+Một tích nằm trong miền -32640…32385, tổng chín tích nằm trong -293760…291465, phù hợp số nguyên có dấu 32 bit. Với ảnh 16 $\times$ 16, vùng kết quả chiếm 784 byte tại 0x300…0x60F, không chạm cờ DONE ở 0x700.
+
+Các con trỏ giúp tránh tính lại phép nhân chỉ số khi duyệt ảnh. Tuy nhiên, CPU vẫn phải thực hiện từng lệnh điều khiển, nạp dữ liệu, dịch, cộng và lưu kết quả. 
+
+\clearpage
+\subsection{Implementation B: CPU RISC-V kết hợp một bộ nhân phần cứng.}
+Implementation B áp dụng phương pháp phân chia phần cứng/phần mềm tại mức phép toán nhân. Khác với Implementation A, trong đó phép nhân được thực hiện hoàn toàn bằng chương trình hợp ngữ, Implementation B tích hợp một Hardware Multiplier IP vào hệ thống CPU RISC-V Single-cycle thông qua cơ chế Memory-Mapped I/O.
+
+Trong kiến trúc này, CPU tiếp tục đảm nhiệm việc điều khiển bốn vòng lặp của thuật toán tích chập 3$\times$3, tính toán địa chỉ, truy xuất dữ liệu từ Data Memory, cộng dồn các tích và lưu kết quả đầu ra. Hardware Multiplier IP chỉ thực hiện phép nhân giữa một pixel không dấu 8-bit và một hệ số kernel có dấu 8-bit, sau đó cung cấp kết quả dưới dạng số nguyên có dấu 32-bit.
+
+Mỗi phép nhân được thực hiện thông qua một trình tự giao tiếp MMIO gồm ghi toán hạng, phát yêu cầu START, kiểm tra trạng thái và đọc kết quả. Phương án này cho phép tái sử dụng một bộ nhân phần cứng cho toàn bộ các hệ số kernel, qua đó hạn chế tài nguyên tính toán chuyên dụng. Tuy nhiên, CPU vẫn phải thực hiện các thao tác truyền dữ liệu và điều khiển tuần tự cho từng phép nhân.
+\subsubsection{Phân chia nhiệm vụ HW/SW và lựa chọn kiến trúc.}
+Với ảnh I kích thước H x W và Kernel K kích thước 3 $\times$ 3, chế độ valid, stride = 1 và không padding, một phần tử kết quả được tính qua công thức (\ref{eq:1}).
+
+Pixel được lấy bằng LBU nên là số nguyên không dấu 8 bit (0…255), còn kernel được lấy bằng LB nên là số nguyên có dấu 8 bit (-128…127). Mỗi tích được trả về dạng signed 32-bit và cộng vào thanh ghi s10 của CPU. Do đó, ảnh 8 $\times$ 8 có 36 phần tử đầu ra và 324 phép nhân, ảnh 16 $\times$ 16 có 196 phần tử đầu ra và 1.764 phép nhân. Nhưng đây vẫn chỉ là số phép nhân mang tính thuật toán, chưa suy ra trực tiếp số chu kỳ chương trình.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm} X}
+        \toprule
+        \textbf{Thành phần} & \textbf{Chức năng trong Implementation B} \\
+        \midrule
+        CPU RISC-V/RV32I & Điều khiển bốn vòng lặp $r, c, kr, kc$; đọc pixel/kernel; cập nhật con trỏ; gọi MMIO; cộng dồn và lưu kết quả. \\
+        \addlinespace[4pt]
+        LSU / address detextttr & Phân biệt truy cập DMEM, GPIO/LED và $5$ thanh ghi của Multiplier IP; tạo các tín hiệu đọc/ghi hợp lệ. \\
+        \addlinespace[4pt]
+        One Multiplier IP & Nhận một cặp U8/S8, tạo một tích S32; controller phát \texttt{BUSY}/\texttt{DONE}, wrapper lưu kết quả. \\
+        \addlinespace[4pt]
+        DMEM & Lưu ảnh đầu vào, kernel và dãy đầu ra signed 32-bit. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Các thành phần kiến trúc và chức năng tương ứng trong Implementation B.}
+    \label{tab:impB_components}
+\end{table}
+
+Trong thiết kế của nhóm, Multiplier Core được chọn là cấu trúc tổ hợp 8$\times$8 Array Multiplier sử dụng các bộ cộng Ripple-Carry Adder (RCA), kết hợp khối xử lý dấu ở đầu vào và đầu ra. Việc chốt toán hạng, chốt kết quả và tín hiệu trạng thái thuộc Controller/Wrapper, không thuộc phần nhân tổ hợp.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/77.png}
+    \caption{Phân chia HW/SW và đường đi giữa CPU, DMEM, MMIO và One Multiplier IP.}
+\end{figure}
+
+\subsubsection{Luồng điều khiển và luồng dữ liệu (CFG/DFG).}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{3.0cm} X}
+        \toprule
+        \textbf{Tham số} & \textbf{Chức năng} \\
+        \midrule
+        $H$          & Số hàng của ảnh đầu vào \\
+        $W$          & Số cột của ảnh đầu vào \\
+        \texttt{img} & Ma trận ảnh $H \times W$, pixel 8 bit không dấu \\
+        \texttt{ker} & Ma trận kernel $3 \times 3$, 8 bit có dấu \\
+        \texttt{out} & Ảnh đầu ra $(H-2) \times (W-2)$, giá trị 32 bit có dấu \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Tổng hợp tham số của giải thuật.}
+    \label{tab:conv_parameters}
+\end{table}
+
+Từ hình (\ref{fig:8}). Với mỗi vị trí output (r, c), hai vòng lặp trong theo kr và kc quét qua 9 hệ số của kernel. Thứ tự quét là hàng trước, cột sau, tức tap k = 3kr + kc chạy từ 0 đến 8. Ở mỗi tap, ta đọc pixel img(r+kr, c+kc) và hệ số ker(kr, kc), nhân hai giá trị này rồi cộng ngay vào thanh ghi tích lũy acc. Vì phép cộng diễn ra xen kẽ với phép nhân nên phần cứng chỉ cần một bộ nhân, một bộ cộng và một thanh ghi acc, không phải giữ lại 9 tích riêng. Trước tap đầu tiên, acc được xóa về 0. Sau tap thứ 9, giá trị trong acc chính là output tại vị trí đó và được ghi vào out(r, c).    
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{2_img/78.png}
+    \caption{Lưu đồ giải thuật của phép tích chập.}
+    \label{fig:8}
+\end{figure}
+
+Trước khi nhân, pixel 8 bit không dấu được mở rộng bằng bit 0, còn hệ số kernel 8 bit có dấu được mở rộng theo bit dấu. Giá trị tuyệt đối lớn nhất của acc là 9 $\times$ 255 $\times$ 128 = 293 760, nên thanh ghi 32 bit không bị tràn. Hai vòng lặp ngoài theo r và c lặp lại quá trình trên cho đủ (H - 2)(W - 2) vị trí. Với ảnh 16$\times$16, ta có 196 vị trí output, tương ứng 1764 phép nhân.
+
+Từ code \ref{texttt:5} đã đánh số, ta xây dựng CFG (hình \ref{fig:9}) rồi suy ra DFG (hình \ref{fig:10}). Hai đồ thị cùng các node là các phép toán đã đánh số, chỉ khác nhau ở các đường nối trạng thái.  CFG biểu diễn thứ tự thực thi, còn của DFG nối node tạo ra một giá trị với node dùng giá trị đó. Mỗi vòng for được tách thành ba node là: Khởi tạo (a), So sánh (b) và Tăng biến đếm (c). DFG được suy ra từ CFG và bảng consume/produce.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/79.png}
+    \caption{Control flow graph của giải thuật tích chập.}
+    \label{fig:9}
+\end{figure}
+\clearpage
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{3.0cm} X}
+        \toprule
+        \textbf{Node} & \textbf{Ý nghĩa} \\
+        \midrule
+        1       & Nạp ảnh, kernel và kích thước \\
+        2a--2c  & Duyệt hàng output $r$ \\
+        3a--3c  & Duyệt cột output $c$ \\
+        4       & Xóa \texttt{acc} cho mỗi output \\
+        5a--5c  & Duyệt hàng kernel $kr$ \\
+        6a--6c  & Duyệt cột kernel $kc$ \\
+        7, 8    & Đọc pixel / kernel \\
+        9a      & Gọi \texttt{mul\_hw\_mmio} (HW) \\
+        9b      & Cộng product vào \texttt{acc} (SW) \\
+        10      & Ghi output \texttt{signed\_32bit} \\
+        11, 12  & \texttt{LED\_DONE} và vòng halt \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Chức năng và ý nghĩa của các node trong mô hình điều khiển.}
+    \label{tab:node_meanings}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{2.2cm} >{\centering\arraybackslash}p{3.2cm} X}
+        \toprule
+        \textbf{Node} & \textbf{Điều kiện} & \textbf{Vòng lặp} \\
+        \midrule
+        6b & TRUE  & 6b -- 7 -- 8 -- 9a -- 9b -- 6c -- 6b \\
+        6b & FALSE & 6b -- 5c -- 5b \\
+        5b & TRUE  & 5b -- 6a \\
+        5b & FALSE & 5b -- 10 -- 3c -- 3b \\
+        3b & TRUE  & 3b -- 4 -- 5a \\
+        3b & FALSE & 3b -- 2c -- 2b \\
+        2b & TRUE  & 2b -- 3a \\
+        2b & FALSE & 2b -- 11 -- 12 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Các nhánh điều kiện và đường đi vòng lặp giữa các node.}
+    \label{tab:node_loop_conditions}
+\end{table}
+\clearpage
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.8cm} >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+        \toprule
+        \textbf{Node} & \textbf{Consume} & \textbf{Produce} \\
+        \midrule
+        1  & ---                        & $H, W$, \texttt{img}, \texttt{ker}, \texttt{out} \\
+        2a & ---                        & $r = 0$ \\
+        2b & $r, H$                     & \texttt{cond\_r} \\
+        2c & $r$                        & $r + 1$ \\
+        3a & ---                        & $c = 0$ \\
+        3b & $c, W$                     & \texttt{cond\_c} \\
+        3c & $c$                        & $c + 1$ \\
+        4  & ---                        & $\texttt{acc} = 0$ \\
+        5a & ---                        & $kr = 0$ \\
+        5b & $kr$                       & \texttt{cond\_kr} \\
+        5c & $kr$                       & $kr + 1$ \\
+        6a & ---                        & $kc = 0$ \\
+        6b & $kc$                       & \texttt{cond\_kc} \\
+        6c & $kc$                       & $kc + 1$ \\
+        7  & \texttt{img}, $r, c, kr, kc, W$ & \texttt{pix} \\
+        8  & \texttt{ker}, $kr, kc$    & \texttt{k} \\
+        9a & \texttt{pix}, \texttt{k}   & \texttt{prod} \\
+        9b & \texttt{acc}, \texttt{prod}& \texttt{acc} \\
+        10 & \texttt{out}, $r, c$, \texttt{acc} & $\texttt{out}[r][c]$ \\
+        11 & constant 1                 & \texttt{LED\_DONE} \\
+        12 & ---                        & --- \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Các dữ liệu nhận và xuất ra từ các node.}
+    \label{tab:node_consume_produce}
+\end{table}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/80.png}
+    \caption{Data flow graph của giải thuật tích chập.}
+    \label{fig:10}
+\end{figure}
+\subsubsection{Giao tiếp CPU-Multiplier IP thông qua MMIO.}
+CPU truy cập IP bằng lệnh lw/sw tới năm thanh ghi trong Bảng, là một phần của MMIO Mapping.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l l c X}
+        \toprule
+        \textbf{Địa chỉ} & \textbf{Thanh ghi} & \textbf{Truy cập} & \textbf{Nội dung} \\
+        \midrule
+        \texttt{0x4000\_0100} & \texttt{MUL\_A}      & RW & Bit $[7{:}0]$: pixel unsigned ($0$ đến $255$). \\
+        \addlinespace[3pt]
+        \texttt{0x4000\_0104} & \texttt{MUL\_B}      & RW & Bit $[7{:}0]$: hệ số signed dạng bù hai ($-128$ đến $127$). \\
+        \addlinespace[3pt]
+        \texttt{0x4000\_0108} & \texttt{MUL\_CTRL}   & RW & Bit $0 = \texttt{START}$: ghi $1$ để phát một yêu cầu nhân. \\
+        \addlinespace[3pt]
+        \texttt{0x4000\_010C} & \texttt{MUL\_STATUS} & RO & Bit $0 = \texttt{BUSY}$, bit $1 = \texttt{DONE}$. Các bit còn lại bằng $0$. \\
+        \addlinespace[3pt]
+        \texttt{0x4000\_0110} & \texttt{MUL\_RESULT} & RO & Tích signed 32-bit (mở rộng dấu từ 16-bit), hợp lệ khi $\texttt{DONE} = 1$. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Bản đồ thanh ghi MMIO của bộ nhân phần cứng.}
+    \label{tab:mul_mmio_registers}
+\end{table}
+
+Quy tắc dấu: Pixel là số không dấu nên được xem là zero-extend từ 8 bit thấp của MUL\_A. Hệ số kernel được đọc bằng lb nên đã mở rộng dấu thành 32 bit, IP chỉ dùng 8 bit thấp của MUL\_B và coi bit 7 là bit dấu.
+
+Quy tắc truy cập: IP chỉ chấp nhận truy cập word (lw/sw, funct3 = 010, addr[1:0] = 00); truy cập kiểu khác bị bỏ qua. START bị bỏ qua khi IP đang BUSY, và ghi vào thanh ghi chỉ đọc không có tác dụng.
+
+Một phép nhân ta tách gồm sáu bước phần mềm:
+\begin{enumerate}
+    \item sw pixel vào MUL\_A.
+    \item sw hệ số kernel vào MUL\_B.
+    \item sw giá trị 1 vào MUL\_CTRL để phát START.
+    \item lw MUL\_STATUS lặp lại cho đến khi bit DONE bằng 1.
+    \item lw tích từ MUL\_RESULT.
+    \item cộng tích vào acc (add s10,s10,a0).
+\end{enumerate}
+
+Sáu bước này được ghi trong chương trình con mul\_hw\_mmio (\ref{code:6}), nhận pixel qua a0, hệ số qua a1 và trả tích qua a0.
+\subsubsection{Kiến trúc tổng thể Hardware Multiplier IP.}
+Hardware Multiplier IP được tổ chức thành 3 module chính:
+\begin{itemize}
+    \item[+] MUL\_MMIO\_WRAPPER: Thực hiện giao tiếp với CPU thông qua MMIO, bao gồm giải mã địa chỉ, lưu trữ toán hạng và cung cấp dữ liệu đọc.
+    \item[+] MUL\_CONTROLLER: Bộ điều khiển FSM ba trạng thái, tạo các tín hiệu chấp nhận yêu cầu nhân, chốt kết quả và cập nhật trạng thái BUSY/DONE.
+    \item[+] MUL\_CORE\_U8S8\_S32: Lõi nhân tổ hợp 8$\times$8, nhận pixel 8-bit không dấu và kernel 8-bit có dấu, trả về tích 32-bit có dấu.
+\end{itemize}
+
+Các thanh ghi toán hạng và kết quả được đặt bên ngoài Multiplier Core. Vì vậy, lõi nhân không sử dụng clock hay thanh ghi pipeline nội bộ. Cấu trúc tổng thể và giao tiếp giữa các module được trình bày bên dưới.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/81.png}
+    \caption{Kiến trúc tổng thể Multiplier IP.}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Tín hiệu} & \textbf{Hướng} & \textbf{Ý nghĩa} \\
+        \midrule
+        \texttt{pixel\_u8 [7:0]}   & $\text{wrapper} \rightarrow \text{core}$       & Bằng \texttt{active\_pixel}, toán hạng không dấu. \\
+        \addlinespace[3pt]
+        \texttt{kernel\_s8 [7:0]}  & $\text{wrapper} \rightarrow \text{core}$       & Bằng \texttt{active\_kernel}, toán hạng có dấu. \\
+        \addlinespace[3pt]
+        \texttt{result\_32 [31:0]} & $\text{core} \rightarrow \text{wrapper}$       & Tích signed, tính tổ hợp, chờ được chốt. \\
+        \addlinespace[3pt]
+        \texttt{start\_req}        & $\text{wrapper} \rightarrow \text{controller}$ & CPU ghi $1$ vào \texttt{MUL\_CTRL[0]} với truy cập hợp lệ. \\
+        \addlinespace[3pt]
+        \texttt{accept\_start}     & $\text{controller} \rightarrow \text{wrapper}$ & Chốt \texttt{active\_pixel}, \texttt{active\_kernel}. \\
+        \addlinespace[3pt]
+        \texttt{capture\_result}   & $\text{controller} \rightarrow \text{wrapper}$ & Chốt \texttt{result\_32} vào \texttt{reg\_result}. \\
+        \addlinespace[3pt]
+        \texttt{busy}, \texttt{done} & $\text{controller} \rightarrow \text{wrapper}$ & Tạo \texttt{MUL\_STATUS[0]} và \texttt{MUL\_STATUS[1]}. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Tín hiệu giao tiếp nội bộ Multiplier IP.}
+    \label{tab:mul_internal_signals}
+\end{table}
+\clearpage
+\subsubsection{Thiết kế chi tiết Control Path và Datapath.}
+\textbf{Control Path:}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/82.png}
+    \caption{Bộ giải mã địa chỉ.}
+\end{figure}
+
+Khối MMIO Wrapper sử dụng năm bộ so sánh địa chỉ 32-bit để nhận diện các thanh ghi MUL\_A, MUL\_B, MUL\_CTRL, MUL\_STATUS và MUL\_RESULT. Mỗi bộ so sánh gồm các cổng XNOR theo từng bit kết hợp với mạng AND, tạo các tín hiệu COMP\_A, COMP\_B, COMP\_CTRL, COMP\_STAT-US và COMP\_RESULT. %Tín hiệu nhận diện vùng địa chỉ MMIO được xác định bởi:
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{2_img/83.png}
+    \caption{Mạch tạo điều kiện truy cập.}
+\end{figure}
+
+Với các điều kiện trên, IP chỉ chấp nhận thao tác đọc/ghi word có địa chỉ 4 byte. Tín hiệu start\_req chỉ được kích hoạt khi CPU ghi giá trị 1 vào MUL\_CTRL[0] với một truy cập hợp lệ.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/84.png}
+    \caption{Sơ đồ trạng thái của MUL\_CONTROLLER.}
+\end{figure}
+\clearpage
+Bộ điều khiển bằng FSM gồm ba trạng thái, mã hóa bằng hai bit Q1Q0 
+\begin{itemize}
+    \item[+] ST\_IDLE (00): Chờ yêu cầu START.
+    \item[+] ST\_BUSY (01): Thực hiện phép nhân và kích hoạt tín hiệu chốt kết quả.
+    \item[+] ST\_DONE (10): Báo kết quả hợp lệ và duy trì trạng thái hoàn thành đến khi nhận START mới.
+\end{itemize}
+
+FSM được reset bất đồng bộ mức thấp về ST\_IDLE. Khi nhận START hợp lệ tại ST\_IDLE hoặc ST\_DONE, FSM chuyển sang ST\_BUSY. Trạng thái ST\_BUSY kéo dài một chu kỳ clock trước khi chuyển sang ST\_DONE, yêu cầu START trong thời gian BUSY bị bỏ qua.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/85.png}
+    \caption{Sơ đồ mức cổng logic của MUL\_CONTROLLER.}
+\end{figure}
+
+\textbf{Thiết kế lõi nhân tổ hợp.}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/86.png}
+    \caption{MUL\_CORE\_U8S8\_S32.}
+\end{figure}
+
+Multiplier Core thực hiện phép nhân unsigned 8-bit $\times$ signed 8-bit bằng phương pháp tách dấu và độ lớn. Do pixel không dấu, phần xử lý dấu chỉ áp dụng cho hệ số kernel.
+
+Gọi s = kernel\_s8[7] là bit dấu của kernel. Phép nhân được phân thành ba bước tính toán: Chuyển kernel sang giá trị tuyệt đối 8-bit không dấu, thực hiện phép nhân không dấu 8$\times$8 để tạo tích độ lớn 16-bit và hiệu chỉnh dấu của tích và mở rộng dấu lên 32-bit.
+
+Cấu trúc bộ nhân không dấu sử dụng các hàng tích riêng và mạng cộng Ripple-Carry Adder.
+\clearpage
+\textbf{Bộ cộng và mạng tích riêng.}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.5\textwidth]{2_img/87.png}
+    \caption{Bộ cộng toàn phần MUL\_FA\_1BIT.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/88.png}
+    \caption{Bộ cộng Ripple-Carry MUL\_RCA.}
+\end{figure}
+
+Đơn vị cộng cơ bản là MUL\_FA\_1BIT, thực hiện phép cộng ba bit a, b và cin với hai ngõ ra:
+\begin{equation}
+    s = a \oplus b \oplus cin \quad cout = (a \& b) | (cin \& (a \oplus b))
+\end{equation}
+
+Các Full Adder được mắc nối tiếp theo đường truyền carry để tạo bộ cộng MUL\_RCA có độ rộng tham số. Carry-out của bit trước được đưa đến carry-in của bit kế tiếp.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\textwidth]{2_img/89.png}
+    \caption{Khối tạo tích riêng MUL\_PP\_ROW8.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.62\textwidth]{2_img/90.png}
+    \caption{Mạng tạo tích riêng 8$\times$8.}
+\end{figure}
+
+Với hai toán hạng không dấu $a$ và $b$, phép nhân $8 \times 8$ được khai triển thành tám hàng tích riêng: $P = \sum (\texttt{PP\_i} \ll i)$, với $i = 0, \dots, 7$. Trong đó: $\texttt{PP\_i} = \texttt{a \& \{8\{b[i]\}\}}$.
+
+Module MUL\_PP\_ROW8 tạo một hàng tích riêng 8-bit, còn MUL\_PARTIAL\_PRODUCT\_8X8 thực hiện dịch bit và ghép tám hàng thành bus pp\_flat 128-bit. Các hàng tích được bố trí theo trọng số từng bit b[i].
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.62\textwidth]{2_img/91.png}
+    \caption{Bộ nhân không dấu MUL\_ARRAY\_U8.}
+\end{figure}
+
+Module MUL\_ARRAY\_U8 sử dụng bảy bộ cộng MUL\_RCA mắc nối tiếp để cộng dồn tám hàng tích riêng. Độ rộng các tầng cộng tăng từ 10 đến 16 bit, bảo toàn các bit carry trung gian và tạo kết quả nhân không dấu 16-bit.
+
+\textbf{Xử lý dấu và mở rộng kết quả.}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/92.png}
+    \caption{Khối lấy bù hai có điều kiện.}
+\end{figure}
+
+Phép lấy bù hai có điều kiện được sử dụng tại đầu vào và đầu ra của bộ nhân. Với tín hiệu điều khiển negate, biểu thức tổng quát là: \texttt{y = negate ? ($\sim$x + 1) : x}
+
+Module MUL\_CONDITIONAL\_NEGATE thực hiện phép toán trên bằng XOR, MUX và bộ cộng MUL\_CRA. Từ cấu trúc này, ta có thêm hai module xử lý dấu:
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/93.png}
+    \caption{Khối MUL\_KERNEL\_ABS8.}
+\end{figure}
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/94.png}
+    \caption{Khối MUL\_PRODUCT\_SIGN16.}
+\end{figure}
+
+MUL\_KERNEL\_ABS8: Nhận kernel\_s8, xác định kernel\_negative = kernel\_s8[7] và tạo magnitude\_u8 bằng giá trị tuyệt đối của kernel. MUL\_PRODUCT\_SIGN16: Nhận tích không dấu 16-bit và kernel\_negative, thực hiện lấy bù hai khi kernel âm để tạo product\_s16.
+
+Kết quả cuối được mở rộng dấu lên 32-bit trước khi đưa về MMIO Wrapper, bảo toàn giá trị âm trong biểu diễn bù hai. Toàn bộ Multiplier Core là mạch tổ hợp, không có thanh ghi trung gian. Đường dữ liệu từ active\_pixel, active\_kernel qua lõi nhân đến reg\_result phải đáp ứng ràng buộc định thời của một chu kỳ clock.
+
+\clearpage
+\subsection{Implementation C: CPU RISC-V kết hợp bộ tăng tốc tích chập $3 \times 3$.}
+\label{sec:impC}
+
+Ở Implementation C, ranh giới phân chia phần cứng/phần mềm được đẩy lên mức \textbf{toàn bộ tác vụ tích chập $3\times3$ 2-D}. Thay vì điều khiển từng phép nhân riêng lẻ qua MMIO như Implementation B, CPU RISC-V single-cycle chỉ thực thi một chương trình hợp ngữ điều khiển ngắn gọn gồm các bước: cấu hình kích thước ảnh, nạp dữ liệu ảnh và hệ số kernel vào bộ nhớ cục bộ của bộ tăng tốc, phát tín hiệu \texttt{START}, kiểm tra trạng thái hoàn tất \texttt{DONE} và đọc kết quả đầu ra về bộ nhớ dữ liệu.
+
+Toàn bộ phần tính toán cốt lõi được chuyển giao cho khối phần cứng chuyên dụng \texttt{conv\_3x3\_accel}, bao gồm:
+\begin{itemize}
+    \item Tự động điều khiển bốn vòng lặp lồng nhau theo chỉ số hàng/cột đầu ra $(r, c)$ và chỉ số cửa sổ bộ lọc $(k_r, k_c)$.
+    \item Tự động sinh địa chỉ truy xuất bộ nhớ ảnh cục bộ, bộ nhớ kernel và bộ nhớ kết quả bằng các thanh ghi con trỏ cộng dồn (không sử dụng thêm bộ nhân).
+    \item Thực hiện phép nhân $u8 \times s8 \to s32$ thông qua một lõi nhân phần cứng \texttt{mul\_core\_u8s8\_s32} tái sử dụng từ Implementation B.
+    \item Cộng dồn chín tích riêng vào thanh ghi tích lũy 32-bit có dấu (\texttt{accum}) và lưu kết quả vào bộ nhớ đầu ra cục bộ.
+\end{itemize}
+
+\subsubsection{Phân chia nhiệm vụ HW/SW và lựa chọn kiến trúc.}
+\label{sec:impC-partition}
+
+Với ảnh đầu vào $I$ kích thước $H \times W$ ($3 \le H, W \le 16$) và bộ lọc $K$ kích thước $3 \times 3$ ở chế độ \textit{valid}, bước trượt $\text{stride} = 1$, không thêm vùng đệm (\textit{no padding}), mỗi phần tử đầu ra $Y[r, c]$ vẫn tuân theo phương trình tích chập~\eqref{eq:1} với $H_{\text{out}} = H - 2$ và $W_{\text{out}} = W - 2$.
+
+Điểm khác biệt căn bản về mặt kiến trúc giữa Implementation C và Implementation B nằm ở tần suất tương tác của CPU qua giao tiếp MMIO:
+\begin{itemize}
+    \item Ở Implementation B, CPU phải can thiệp vào từng phép nhân đơn lẻ: với mỗi cặp toán hạng, phần mềm tốn 6 thao tác MMIO (ghi \texttt{MUL\_A}, ghi \texttt{MUL\_B}, ghi \texttt{MUL\_CTRL}, kiểm tra tín hiệu \texttt{MUL\_STATUS} và đọc \texttt{MUL\_RESULT}), tương đương $1\,944$ truy cập MMIO cho ảnh $8\times8$ và $10\,584$ truy cập cho ảnh $16\times16$.
+    \item Ở Implementation C, CPU chỉ giao tiếp ở mức truyền dữ liệu đầu vào/đầu ra (mỗi pixel và hệ số kernel chỉ nạp đúng một lần, mỗi phần tử kết quả chỉ đọc một lần) và chỉ phát \textbf{một xung \texttt{START} duy nhất} cho toàn bộ bức ảnh. Trong suốt thời gian IP tính toán (\texttt{BUSY = 1}), CPU hoàn toàn trống và không bị nghẽn bởi trạng thái điều khiển vòng lặp hay gọi hàm con.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{2_img/95.png}
+    \caption{Phân chia HW/SW và kết nối hệ thống giữa CPU RISC-V và bộ tăng tốc \texttt{conv\_3x3\_accel}.}
+    \label{fig:impC-partition}
+\end{figure}
+
+\subsubsection{Giao tiếp CPU -- Convolution Accelerator thông qua MMIO.}
+\label{sec:impC-mmio}
+
+Tương tự Implementation B, CPU giao tiếp với bộ tăng tốc thông qua bộ giải mã địa chỉ tích hợp trong khối Load-Store Unit (\texttt{lsu}) bằng các lệnh nạp/lưu chuẩn của tập lệnh RV32I mà không sử dụng bus chuẩn hóa như AXI hay APB. 
+
+\textbf{Quy tắc truy cập và biểu diễn dữ liệu:}
+\begin{itemize}
+    \item \textbf{Căn hàng word 32-bit:} Khối MMIO chỉ chấp nhận các lệnh truy cập đủ 32-bit căn hàng (\texttt{lw}/\texttt{sw} với \texttt{funct3 = 010} và hai bit địa chỉ thấp \texttt{addr[1:0] = 00}). Mọi lệnh truy cập byte (\texttt{lb}/\texttt{sb}) hoặc halfword (\texttt{lh}/\texttt{sh}) vào vùng \texttt{0x4000\_xxxx} đều bị bỏ qua.
+    \item \textbf{Quy tắc độ rộng và mở rộng dấu:} Thanh ghi \texttt{IMG\_DATA} chỉ trích xuất 8 bit thấp \texttt{i\_img\_data[7:0]} và xem đây là số nguyên \textbf{không dấu 8-bit} ($0 \dots 255$). Thanh ghi \texttt{KER\_DATA} chỉ trích xuất 8 bit thấp \texttt{i\_ker\_data[7:0]} và xem đây là số nguyên có dấu 8-bit dạng bù hai ($-128 \dots +127$). Thanh ghi \texttt{OUT\_DATA} xuất đầy đủ kết quả có dấu 32-bit (\texttt{signed [31:0]}).
+    \item \textbf{Khóa ghi khi bận và bảo vệ biên:} Trong quá trình bộ tăng tốc đang thực thi (\texttt{busy = 1}), mọi thao tác ghi vào \texttt{IMG\_DATA} và \texttt{KER\_DATA} đều bị khóa để bảo toàn tính toàn vẹn dữ liệu. Đồng thời, các địa chỉ vượt ngoài vùng lưu trữ (\texttt{IMG\_ADDR >= 256}, \texttt{KER\_ADDR >= 9}) bị bỏ qua khi ghi, và đọc \texttt{OUT\_DATA} khi \texttt{OUT\_ADDR >= 196} luôn trả về \texttt{0}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}l >{\ttfamily}l l X}
+\toprule
+\multicolumn{1}{l}{\textbf{Địa chỉ}} & \multicolumn{1}{l}{\textbf{Thanh ghi}} & \textbf{Truy cập} & \textbf{Chức năng và hành vi phần cứng} \\
+\midrule
+0x4000\_0200 & CONV\_CTRL   & RW & Bit $0 = \text{START}$: ghi \texttt{1} phát xung \texttt{i\_conv\_start} trong 1 chu kỳ clock để khởi chạy tác vụ tích chập; khi đọc luôn trả về \texttt{0}. \\
+0x4000\_0204 & CONV\_STATUS & RO        & Bit $0 = \text{BUSY}$, bit $1 = \text{DONE}$, bit $2 = \text{ERR}$ (mở rộng báo lỗi kích thước); các bit $[31:3]$ bằng \texttt{0}. \\
+0x4000\_0208 & IMG\_WIDTH   & RW        & Chiều rộng ảnh đầu vào $W$ (hỗ trợ $3 \le W \le 16$), được chốt nội bộ tại thời điểm nhận \texttt{START}. \\
+0x4000\_020C & IMG\_HEIGHT  & RW        & Chiều cao ảnh đầu vào $H$ (hỗ trợ $3 \le H \le 16$), được chốt nội bộ tại thời điểm nhận \texttt{START}. \\
+0x4000\_0210 & IMG\_ADDR    & RW        & Chỉ số địa chỉ pixel ($0 \dots 255$) dùng để trỏ vào bộ nhớ ảnh cục bộ \texttt{img\_mem}. \\
+0x4000\_0214 & IMG\_DATA    & RW        & Cổng nạp dữ liệu pixel: khi thực hiện \texttt{sw} (và \texttt{busy = 0}), ghi \texttt{data[7:0]} vào \texttt{img\_mem[IMG\_ADDR]}. \\
+0x4000\_0218 & KER\_ADDR    & RW        & Chỉ số hệ số bộ lọc ($0 \dots 8$) dùng để trỏ vào bộ nhớ kernel cục bộ \texttt{ker\_mem}. \\
+0x4000\_021C & KER\_DATA    & RW        & Cổng nạp hệ số kernel: khi thực hiện \texttt{sw} (và \texttt{busy = 0}), ghi \texttt{data[7:0]} vào \texttt{ker\_mem[KER\_ADDR]}. \\
+0x4000\_0220 & OUT\_ADDR    & RW        & Chỉ số phần tử đầu ra ($0 \dots 195$) dùng để trỏ vào bộ nhớ kết quả \texttt{out\_mem}. \\
+0x4000\_0224 & OUT\_DATA    & RO        & Xuất giá trị tích chập có dấu 32-bit \texttt{out\_mem[OUT\_ADDR]} (đọc tổ hợp, trả về \texttt{0} nếu $\text{OUT\_ADDR} \ge 196$). \\
+\bottomrule
+\end{tabularx}
+\caption{Bản đồ thanh ghi MMIO của bộ tăng tốc tích chập $3\times3$.}
+\label{tab:impC-mmio}
+\end{table}
+
+Một phiên vận hành hoàn chỉnh của bộ tăng tốc qua MMIO gồm sáu giai đoạn phần mềm:
+\begin{enumerate}
+    \item Ghi kích thước ảnh $W$ vào \texttt{IMG\_WIDTH} (\texttt{0x4000\_0208}) và $H$ vào \texttt{IMG\_HEIGHT} (\texttt{0x4000\_020C}).
+    \item Lặp $9$ lần: ghi chỉ số $0 \dots 8$ vào \texttt{KER\_ADDR} và ghi từng hệ số bộ lọc vào \texttt{KER\_DATA}.
+    \item Lặp $H \cdot W$ lần: ghi chỉ số $0 \dots H\cdot W - 1$ vào \texttt{IMG\_ADDR} và ghi từng pixel vào \texttt{IMG\_DATA}.
+    \item Ghi giá trị \texttt{1} vào \texttt{CONV\_CTRL} (\texttt{0x4000\_0200}) để kích hoạt xung \texttt{START}.
+    \item Đọc lặp thanh ghi \texttt{CONV\_STATUS} (\texttt{0x4000\_0204}) cho đến khi bit $1$ (\texttt{DONE}) lên mức \texttt{1}; đồng thời kiểm tra bit $2$ (\texttt{ERR}) để xác nhận cấu hình hợp lệ.
+    \item Lặp $H_{\text{out}} \cdot W_{\text{out}}$ lần: ghi chỉ số $0 \dots H_{\text{out}}\cdot W_{\text{out}} - 1$ vào \texttt{OUT\_ADDR}, đọc giá trị 32-bit từ \texttt{OUT\_DATA} và lưu vào vùng nhớ kết quả DMEM (\texttt{0x300}).
+\end{enumerate}
+
+\subsubsection{Kiến trúc tổng thể và phân cấp module của Hardware Accelerator IP.}
+\label{sec:impC-arch}
+
+Module \texttt{conv\_3x3\_accel} được kết nối song song với khối \texttt{datapath} và \texttt{control\_unit}. Các tín hiệu của bộ nhân rời từ Implementation B được giữ cố định ở mức 0 nhằm đảm bảo toàn bộ hệ thống Implementation C chỉ sử dụng \text{duy nhất một bộ nhân phần cứng} nằm bên trong \texttt{conv\_3x3\_accel}. 
+
+Bên trong module \texttt{conv\_3x3\_accel}, kiến trúc phần cứng được chia thành bốn khối chức năng chính:
+\begin{itemize}
+    \item \textbf{Bộ nhớ nội (\texttt{img\_mem}, \texttt{ker\_mem}, \texttt{out\_mem}):} Gồm mảng lưu trữ ảnh đầu vào $256 \times 8$-bit, mảng lưu trữ kernel $9 \times 8$-bit và mảng lưu trữ đầu ra $196 \times 32$-bit có dấu, đáp ứng đầy đủ kích thước ảnh lên đến $16 \times 16$.
+    \item \textbf{Cấu hình kích thước ảnh:} Kiểm tra điều kiện kích thước hợp lệ $3 \le W, H \le 16$ (\texttt{valid\_dims}) và chốt các thông số $W$, $W_{\text{out}}-1$, $H_{\text{out}}-1$ vào các thanh ghi nội bộ tại thời điểm nhận \texttt{START}.
+    \item \textbf{Bộ điều khiển FSM \& thanh ghi con trỏ:} Máy trạng thái hữu hạn kết hợp đường dữ liệu gồm 4 trạng thái (\texttt{S\_IDLE}, \texttt{S\_MAC}, \texttt{S\_STORE}, \texttt{S\_DONE}) điều khiển bốn bộ đếm tọa độ $(r, c, k_r, k_c)$ cùng các thanh ghi con trỏ địa chỉ cộng dồn.
+    \item \textbf{IP nhân:} Bao gồm khối tạo địa chỉ tổ hợp \texttt{idx\_img}, \texttt{idx\_ker}, lõi nhân tổ hợp \texttt{mul\_core\_u8s8\_s32} và thanh ghi tích lũy 32-bit có dấu \texttt{accum}.
+\end{itemize}
+
+Bảng~\ref{tab:impC-ports} mô tả chi tiết giao diện cổng tín hiệu giữa bộ giải mã MMIO và bộ tăng tốc \texttt{conv\_3x3\_accel}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\ttfamily}l c X}
+\toprule
+\multicolumn{1}{l}{\textbf{Tín hiệu}} & \textbf{Hướng} & \textbf{Ý nghĩa và chức năng} \\
+\midrule
+i\_clk, i\_reset & LSU $\to$ IP & Xung nhịp hệ thống và tín hiệu reset tích cực mức thấp bất đồng bộ. \\
+i\_conv\_start & LSU $\to$ IP & Xung kích hoạt 1 chu kỳ khi CPU ghi \texttt{1} vào \texttt{CONV\_CTRL[0]}. \\
+o\_conv\_status[31:0] & IP $\to$ LSU & Thanh ghi trạng thái \texttt{\{29'b0, err, done, busy\}} phản hồi về CPU. \\
+i\_img\_width[31:0] & LSU $\to$ IP & Chiều rộng ảnh $W$ từ thanh ghi \texttt{IMG\_WIDTH}. \\
+i\_img\_height[31:0] & LSU $\to$ IP & Chiều cao ảnh $H$ từ thanh ghi \texttt{IMG\_HEIGHT}. \\
+i\_img\_addr[31:0] & LSU $\to$ IP & Địa chỉ chỉ số pixel ($0 \dots 255$) khi nạp ảnh. \\
+i\_img\_data[31:0], i\_img\_we & LSU $\to$ IP & Dữ liệu pixel 8-bit thấp và xung cho phép ghi vào \texttt{img\_mem}. \\
+i\_ker\_addr[31:0] & LSU $\to$ IP & Địa chỉ chỉ số hệ số ($0 \dots 8$) khi nạp kernel. \\
+i\_ker\_data[31:0], i\_ker\_we & LSU $\to$ IP & Dữ liệu hệ số 8-bit thấp và xung cho phép ghi vào \texttt{ker\_mem}. \\
+i\_out\_addr[31:0] & LSU $\to$ IP & Địa chỉ chỉ số kết quả ($0 \dots 195$) khi CPU đọc output. \\
+o\_out\_data[31:0] & IP $\to$ LSU & Giá trị kết quả tích chập 32-bit có dấu tại \texttt{out\_mem[i\_out\_addr]}. \\
+\bottomrule
+\end{tabularx}
+\caption{Tín hiệu giao tiếp giữa MMIO và \texttt{conv\_3x3\_accel}.}
+\label{tab:impC-ports}
+\end{table}
+
+\subsubsection{Thiết kế chi tiết Control Path (FSMD) và Datapath.}
+\label{sec:impC-detail}
+
+\textbf{Bộ điều khiển FSMD 4 trạng thái:} Khối điều khiển của \texttt{conv\_3x3\_accel} được thiết kế theo mô hình FSMD đồng bộ sườn lên \texttt{i\_clk}, mã hóa bằng 2 bit trạng thái: \texttt{S\_IDLE (2'b00)}, \texttt{S\_MAC (2'b01)}, \texttt{S\_STORE (2'b10)} và \texttt{S\_DONE (2'b11)}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2_img/96.png}
+\caption{Sơ đồ chuyển trạng thái của FSMD điều khiển trong \texttt{conv\_3x3\_accel}.}
+\label{fig:impC-fsm}
+\end{figure}
+
+\textbf{Datapath.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{2_img/107.png}
+\caption{Chi tiết khối Control Unit.}
+\end{figure}
+
+Khối \textbf{\texttt{conv\_3x3\_ctrl}} là bộ điều khiển trung tâm độc lập, chịu trách nhiệm điều phối toàn bộ chu trình tính toán tích chập $3 \times 3$ trên Datapath mà không cần sự can thiệp của CPU sau khi khởi chạy. Cấu trúc phần cứng của khối gồm 4 phân khu chính:
+
+\begin{itemize}[nosep]
+  \item \textbf{Mạch kiểm duyệt lệnh khởi chạy:} Chỉ chấp nhận tín hiệu \texttt{i\_conv\_start} khi máy trạng thái đang ở \texttt{S\_IDLE} hoặc \texttt{S\_DONE}, đồng thời kiểm tra điều kiện kích thước hợp lệ \texttt{i\_valid\_dims} ($3 \le W, H \le 16$) để khóa hoàn toàn các xung kích hoạt nhiễu khi bộ tăng tốc đang chạy.
+  \item \textbf{Logic chuyển trạng thái \& \texttt{DECODER 2->4}:} Quản lý vòng đời 4 trạng thái (\texttt{S\_IDLE} $\rightarrow$ \texttt{S\_MAC} $\rightarrow$ \texttt{S\_STORE} $\rightarrow$ \texttt{S\_DONE}) thông qua MUX chọn nhánh tuần tự kết hợp MUX ghi đè ưu tiên khi có \texttt{start\_req}, đảm bảo thực thi đúng 9 chu kỳ tích lũy (\texttt{S\_MAC}) và 1 chu kỳ ghi RAM (\texttt{S\_STORE}) cho mỗi pixel đầu ra.
+  \item \textbf{Cụm 3 Flip-Flop cờ trạng thái MMIO (\texttt{o\_busy}, \texttt{o\_done}, \texttt{o\_err}):} Điều khiển bằng chân cho phép \texttt{en} để giữ hoặc cập nhật trạng thái giao tiếp với CPU, tự động xóa cờ \texttt{o\_done} cũ khi bắt đầu lượt chạy hợp lệ, hoặc bật ngay \texttt{o\_done = 1} kèm \texttt{o\_err = 1} (trong khi \texttt{o\_busy = 0}) nếu kích thước đầu vào sai.
+  \item \textbf{Mạng giải mã tổ hợp 13 tín hiệu điều khiển Datapath:} Phát các tín hiệu kiểu \textbf{Moore} (\texttt{o\_cfg\_load}, \texttt{o\_accum\_en}, \texttt{o\_out\_we}, \texttt{o\_out\_idx\_clr}) phụ thuộc trực tiếp vào trạng thái, đồng thời kết hợp kiểu \textbf{Mealy} với các cờ báo biên (\texttt{i\_kc\_last}, \texttt{i\_kr\_last}, \texttt{i\_c\_last}, \texttt{i\_r\_last}) để điều khiển xóa/tăng các bộ đếm và con trỏ địa chỉ (\texttt{o\_kc\_*}, \texttt{o\_kr\_*}, \texttt{o\_c\_*}, \texttt{o\_r\_*}) ngay trong cùng chu kỳ mà không tốn độ trễ chuyển nhịp.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2_img/108.png}
+\caption{Chi tiết khối kiểm tra kích thước.}
+\end{figure}
+
+\textbf{Khối kiểm tra biên kích thước và chốt cấu hình:} Mạch tổ hợp kiểm tra đồng thời hai ngõ vào \texttt{i\_img\_width} và \texttt{i\_img\_height} nằm trong đoạn hợp lệ $[3, 16]$ để xuất cờ \texttt{valid\_dims} gửi về bộ điều khiển. Khi nhận tín hiệu \texttt{cfg\_load} tại thời điểm khởi chạy hợp lệ, cụm thanh ghi chốt cứng chiều rộng ảnh \texttt{width\_q} ($W$) cùng hai cận biên đầu ra \texttt{last\_c\_q} ($W - 3$) và \texttt{last\_r\_q} ($H - 3$). Cơ chế này giúp cố định tham số trong suốt phiên chạy, ngăn ngừa sai lệch dữ liệu nếu CPU vô tình ghi đè thanh ghi MMIO khi IP đang hoạt động.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{2_img/109.png}
+\caption{Chi tiết khối bộ nhớ ảnh, kernel và kết quả.}
+\end{figure}
+
+\textbf{Hệ thống bộ nhớ cục bộ có khóa bảo vệ:} Bao gồm ba mảng lưu trữ nội bộ là \texttt{img\_mem} ($256 \times 8$-bit không dấu), \texttt{ker\_mem} ($9 \times 8$-bit có dấu) và \texttt{out\_mem} ($196 \times 32$-bit có dấu), hỗ trợ kích thước ảnh tối đa $16 \times 16$. Ngõ vào ghi của \texttt{img\_mem} và \texttt{ker\_mem} được khóa bởi cổng logic kiểm tra điều kiện \texttt{!busy} và giới hạn địa chỉ ($< 256$ và $< 9$) nhằm bảo vệ dữ liệu nguồn khi IP đang tính toán. Ở chiều đọc kết quả, bộ MUX kiểm tra biên \texttt{i\_out\_addr < 196} để xuất giá trị từ \texttt{out\_mem} hoặc trả về \texttt{32'b0} nếu địa chỉ vượt biên.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2_img/110.png}
+\caption{Chi tiết khối cho phép và xóa bộ đếm vòng lặp.}
+\end{figure}
+\clearpage
+\textbf{Khối logic cho phép và xóa bộ đếm vòng lặp:} Khối mạch tổ hợp này đảm nhiệm việc sinh các tín hiệu cho phép cập nhật (\texttt{ld\_*}, \texttt{\_en}) và xóa đồng bộ (\texttt{\_clr}) cho hệ thống bộ đếm tọa độ và thanh ghi tích lũy dựa trên trạng thái hoạt động (\texttt{load\_cfg}, \texttt{mac}, \texttt{store}) cùng các cờ báo biên (\texttt{kc\_last}, \texttt{kr\_last}, \texttt{c\_last}, \texttt{r\_last}). Cụ thể, hai tín hiệu \texttt{ld\_mac = load\_cfg | mac} và \texttt{ld\_st = load\_cfg | store} đóng vai trò cấp phép hoạt động cho hai vòng lặp trong và ngoài, đồng thời kết hợp tạo thành tín hiệu \texttt{acc\_en = ld\_mac | store} để thanh ghi tích lũy nhận giá trị mới trong pha \texttt{MAC} hoặc xóa về không tại pha \texttt{load\_cfg} và \texttt{STORE}. Đối với các bộ đếm lồng nhau, các bộ đếm cột (\texttt{kc}, \texttt{c}) được xóa về không thông qua \texttt{kc\_clr} và \texttt{c\_clr} mỗi khi nạp cấu hình hoặc chạm biên cuối hàng, trong khi các bộ đếm hàng (\texttt{kr}, \texttt{r}) chỉ được mở cổng cập nhật thông qua các nhánh cổng \texttt{AND} (\texttt{mac \& kc\_last} cho \texttt{kr\_en} và \texttt{store \& c\_last} cho \texttt{r\_en}), đảm bảo giá trị hàng hiện tại được giữ ổn định suốt chiều ngang cửa sổ hoặc hàng ảnh trước khi xóa đồng bộ bởi \texttt{kr\_clr} và \texttt{r\_clr}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{2_img/111.png}
+\caption{Chi tiết cụm bộ đếm vòng lặp.}
+\end{figure}
+
+\textbf{Cụm bộ đếm vòng lặp, con trỏ tịnh tiến và bộ so sánh biên:} Gồm 4 thanh ghi đếm tọa độ (\texttt{kc}, \texttt{kr} cho cửa sổ kernel $3 \times 3$; \texttt{c}, \texttt{r} cho pixel đầu ra) và 3 thanh ghi con trỏ tịnh tiến (\texttt{img\_kr\_offset}, \texttt{img\_row\_base}, \texttt{out\_idx}), được điều khiển xóa hoặc tăng thông qua các bộ MUX. Hai thanh ghi \texttt{img\_kr\_offset} và \texttt{img\_row\_base} tự động cộng dồn thêm \texttt{width\_q} mỗi khi tăng hàng để loại bỏ phép nhân tính địa chỉ, trong khi 4 bộ so sánh tổ hợp liên tục đối chiếu ngưỡng biên để phản hồi các cờ \texttt{kc\_last}, \texttt{kr\_last}, \texttt{c\_last} và \texttt{r\_last} về khối điều khiển.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{2_img/112.png}
+\caption{Chi tiết khối sinh địa chỉ.}
+\end{figure}
+
+\textbf{Khối sinh địa chỉ tuyến tính:} Thực hiện ánh xạ tọa độ 2 chiều thành địa chỉ tuyến tính 1 chiều bằng mạng cộng tổ hợp thuần túy. Địa chỉ đọc ảnh \texttt{idx\_img[7:0]} được tổng hợp từ cây bộ cộng $\texttt{img\_row\_base} + \texttt{img\_kr\_offset} + \texttt{c} + \texttt{kc}$, còn địa chỉ đọc hệ số kernel \texttt{idx\_ker[3:0]} được tối ưu bằng phép dịch trái 1 bit theo biểu thức $(\texttt{kr} \ll 1) + \texttt{kr} + \texttt{kc}$ để tiết kiệm tài nguyên phần cứng.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{2_img/113.png}
+\caption{Chi tiết khối cộng dồn tích lũy.}
+\end{figure}
+
+\textbf{Bộ cộng dồn và thanh ghi tích lũy 32-bit:} Đảm nhiệm việc tính tổng tích chập của 9 phần tử trong cửa sổ $3 \times 3$ thông qua bộ cộng có dấu 32-bit kết hợp thanh ghi \texttt{accum[31:0]}. Trong suốt 9 chu kỳ ở trạng thái \texttt{S\_MAC} (\texttt{accum\_en = 1}), bộ MUX hồi tiếp nạp giá trị $\texttt{accum} + \texttt{mul\_prod\_32}$ vào thanh ghi, khi chuyển sang \texttt{S\_STORE} hoặc lúc khởi chạy (\texttt{accum\_clr = 1}), kết quả được lưu vào \texttt{out\_mem[out\_idx]} đồng thời \texttt{accum} được xóa về \texttt{32'sd0} cho pixel kế tiếp.

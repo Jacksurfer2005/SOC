@@ -1,0 +1,1300 @@
+\section{Kiểm chứng, tổng hợp phần cứng và so sánh định lượng.}
+\subsection{Implementation A.}
+\subsubsection{Phương pháp kiểm chứng và dạng sóng mô tả.}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.4\textwidth]{2_img/1.png}
+    \caption{Ảnh $8\times 8$ cho ba kernel box, sobel, random.}
+\end{figure}
+
+\begin{itemize}
+    \item[+] Cửa sổ tạo Y[0,0]: Khung xanh đánh dấu chín pixel đầu tiên. CPU đọc từng pixel dưới dạng byte không dấu bằng lbu, bắt đầu từ 0x100.
+    \item[+] Cùng chín pixel, ba kết quả. Với ảnh seed 101, Box cho 1179, Sobel X cho -29 kernel ngẫu nhiên cho 49272.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X c}
+        \toprule
+        \textbf{Test case} & \textbf{End-to-end latency} & \textbf{Compute latency (cycles)} & \textbf{Chu kỳ xuất kết quả cuối} & \textbf{Kết quả kiểm chứng} \\
+        \midrule
+        \texttt{v2\_8\_box}     & 8,571   & 8,549   & 8,560   & 36/36 PASS \\
+        \texttt{v2\_8\_sobel}   & 8,571   & 8,549   & 8,560   & 36/36 PASS \\
+        \texttt{v2\_8\_random}  & 20,595  & 20,573  & 20,584  & 36/36 PASS \\
+        \texttt{v2\_16\_box}    & 46,523  & 46,501  & 46,512  & 196/196 PASS \\
+        \texttt{v2\_16\_sobel}  & 46,523  & 46,501  & 46,512  & 196/196 PASS \\
+        \texttt{v2\_16\_random} & 111,987 & 111,965 & 111,976 & 196/196 PASS \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Kết quả kiểm chứng chức năng và đo lường hiệu năng.}
+    \label{tab:impA_verification_perf}
+\end{table}
+
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/2.png}
+    \caption{Kết quả tóm tắt 6 test của ảnh 8x8 và ảnh $16\times 16$.}
+\end{figure}
+\begin{itemize}
+    \item[+] 696/696: 3 $\times$ 36 pixel ở nhóm 8$\times$8 và 3 $\times$ 196 pixel ở nhóm 16$\times$16.
+    \item[+] 0 pixel sai: Cột fail\_pixels bằng 0 ở cả sáu dòng của FINAL SUMMARY.
+\end{itemize}
+
+\textbf{v2\_8\_box:}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/3.png}
+    \caption{Testbench xác nhận 36/36 pixel khớp Golden model.}
+\end{figure}
+\begin{itemize}
+    \item[+] Dữ liệu thử: Ảnh 8$\times$8, seed 101. Kernel Box gồm chín hệ số +1.
+    \item[+] Kết quả đối chiếu: Y[0,0] = 1179 và Y[5,5] = 1320. Log ghi PASS\_PIXELS = 36, FAIL\_PIXELS = 0.
+    \item[+] Số chu kỳ: Ghi đầu ở 245, ghi cuối ở 8.560. Testbench ghi nhận DONE ở 8.571.
+\end{itemize}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2_img/4.png}
+    \caption{Báo cáo hiệu năng và kết quả kiểm chứng - v2\_8\_box.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/5.png}
+    \caption{CPU tăng con trỏ kernel đến hệ số giữa.}
+\end{figure}
+\begin{itemize}
+    \item[+] Tại con trỏ đỏ: Tại cyc = 114, PC = 0x58 thực hiện addi a3, a3, 1 (0x00168693). ALU cho 0x204, địa chỉ K[1,1].
+    \item[+] Đọc trên waveform: Ở PC = 0x50 trước đó, add s7, s7, a0 cho 0x1AA = 426, bằng 291 + 135. Sau khi tăng a3, CPU quay lại PC = 0x44 và 0x48 để đọc pixel 112 và hệ số +1.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/6.png}
+    \caption{CPU ghi pixel đầu tiên Y[0,0] = 1179 tại 0x300.}
+\end{figure}
+\begin{itemize}
+    \item[+] PC = 0x70, lệnh sw s7, 0(s10) (0x017D2023). i\_lsu\_wren = 1, i\_lsu\_addr = 0x300 và i\_st\_data = 0x0000049B = 1179 (hệ thập phân).
+    \item[+] Đối chiếu cửa sổ $3\times 3$: Tổng theo ba hàng của cửa sổ đầu là 291 + 452 + 436 = 1179. Testbench ghi nhận FIRST\_OUTPUT ở chu kỳ 245 (cyc tại con trỏ = 244).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/7.png}
+    \caption{CPU ghi pixel cuối Y[5,5] = 1320, rồi báo DONE.}
+\end{figure}
+\begin{itemize}
+    \item[+] Lần ghi output cuối: PC = 0x70, i\_lsu\_wren = 1. Lệnh sw ghi 0x00000528 vào 0x38C = 0x300 + 4 $\times$ 35. Golden cho 372 + 479 + 469 = 1320.
+    \item[+] Hai lần ghi tiếp theo: PC = 0x98 ghi 1 vào LED OUT (0x40000004). PC = 0x9C ghi 1 vào cờ DONE trong DMEM (0x700). Log ghi nhận output cuối ở chu kỳ 8.560, DONE ở 8.571.
+\end{itemize}
+
+\textbf{v2\_8\_sobel:}
+\begin{itemize}
+    \item[+] Dữ liệu thử: Ảnh 8$\times$8, seed 101. Kernel Sobel X có hệ số âm, 0 và dương.
+    \item[+] Kết quả đối chiếu: Y[0,0] = -29 và Y[5,5] = 488. Log ghi PASS\_PIXELS = 36, FAIL\_PIXELS = 0.
+    \item[+] Số chu kỳ: Ghi đầu ở 245, ghi cuối ở 8.560. Testbench ghi nhận DONE ở 8.571.
+\end{itemize}
+\clearpage
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2_img/8.png}
+    \caption{Testbench xác nhận 36/36 pixel khớp Golden model.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{2_img/9.png}
+    \caption{Báo cáo hiệu năng và kết quả kiểm chứng - v2\_8\_sobel.}
+\end{figure}
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/10.png}
+    \caption{Lệnh lb đọc hệ số Sobel -1 và mở rộng dấu.}
+\end{figure}
+\begin{itemize}
+    \item[+] Tại con trỏ đỏ: Tại cyc = 18, PC = 0x48 thực hiện lb a1, 0(a3) (0x00068583). Địa chỉ là 0x200, i\_lsu\_wren = 0 và o\_ld\_data = 0xFFFFFFFF.
+    \item[+] Đọc trên waveform: Byte 0xFF biểu diễn -1 ở 8 bit. Lệnh lb giữ nguyên giá trị -1 khi mở rộng lên 32 bit. Pixel đầu là 3, nên tích đầu của cửa sổ là -3. 
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/11.png}
+    \caption{CPU ghi pixel đầu tiên Y[0,0] = -29 tại 0x300.}
+\end{figure}
+\begin{itemize}
+    \item[+] PC = 0x70, lệnh sw s7, 0(s10) (0x017D2023). i\_lsu\_wren = 1, i\_lsu\_addr = 0x300 và i\_st\_data = 0xFFFFFFE3.
+    \item[+] Đối chiếu cửa sổ $3\times 3$: Tổng theo ba hàng của cửa sổ đầu là 46 + 140 - 215 = -29. Testbench ghi nhận FIRST\_OUTPUT ở chu kỳ 245 (cyc tại con trỏ = 244).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/12.png}
+    \caption{CPU ghi pixel cuối Y[5,5] = 488, rồi báo DONE.}
+\end{figure}
+\begin{itemize}
+    \item[+] Lần ghi output cuối: PC = 0x70, i\_lsu\_wren = 1. Lệnh sw ghi 0x000001E8  vào 0x38C = 0x300 + 4 $\times$ 35. Golden cho 208 + 406 - 126 = 488.
+    \item[+] Hai lần ghi tiếp theo: PC = 0x98 ghi 1 vào LED OUT (0x40000004). PC = 0x9C ghi 1 vào cờ DONE trong DMEM (0x700). Log ghi nhận output cuối ở chu kỳ 8.560, DONE ở 8.571.
+\end{itemize}
+\clearpage
+\textbf{v2\_8\_random:}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/13.png}
+    \caption{Testbench xác nhận 36/36 pixel khớp Golden model.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/14.png}
+    \caption{Báo cáo hiệu năng và kết quả kiểm chứng - v2\_8\_random.}
+\end{figure}
+
+\begin{itemize}
+    \item[+] Dữ liệu thử: Ảnh 8$\times$8, seed 101. Kernel ngẫu nhiên dùng seed 506.
+    \item[+] Kết quả đối chiếu: Y[0,0] = 49272 và Y[5,5] = 74226. Log ghi PASS\_PIXELS = 36, FAIL\_PIXELS = 0.
+    \item[+] Số chu kỳ: Ghi đầu ở 579, ghi cuối ở 20.584. Testbench ghi nhận DONE ở 20.595.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/15.png}
+    \caption{Sau tích 3 $\times$ 69, CPU chuyển sang pixel 0x101.}
+\end{figure}
+\begin{itemize}
+    \item[+] Tại con trỏ đỏ: Tại cyc = 75, PC = 0x54 thực hiện addi a2, a2, 1 (0x00160613). ALU cho 0x101, địa chỉ pixel thứ hai của hàng đầu.
+    \item[+] Đọc trên waveform: Ở PC = 0x50 trước đó, ALU cho 0xCF = 207 khi cộng tích 3 $\times$ 69 vào s7. Sau con trỏ, lbu ở PC = 0x44 đọc 0xEF = 239 và lb ở PC = 0x48 đọc 0x3A = 58.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/16.png}
+    \caption{CPU ghi pixel đầu tiên Y[0,0] = 49272 tại 0x300.}
+\end{figure}
+\begin{itemize}
+    \item[+] PC = 0x70, lệnh sw s7, 0(s10) (0x017D2023). i\_lsu\_wren = 1, i\_lsu\_addr = 0x300 và i\_st\_data = 0x0000C078.
+    \item[+] Đối chiếu cửa sổ $3\times 3$: Tổng theo ba hàng của cửa sổ đầu là 15441 + 28292 + 5539 = 49272. Testbench ghi nhận FIRST\_OUTPUT ở chu kỳ 579 (cyc tại con trỏ = 578).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/17.png}
+    \caption{CPU ghi pixel cuối Y[5,5] = 74226, rồi báo DONE.}
+\end{figure}
+\begin{itemize}
+    \item[+] Lần ghi output cuối: PC = 0x70, i\_lsu\_wren = 1. Lệnh sw ghi 0x000121F2  vào 0x38C = 0x300 + 4 $\times$ 35. Golden cho 15298 + 50782 + 8146 = 74226.
+    \item[+] Hai lần ghi tiếp theo: PC = 0x98 ghi 1 vào LED OUT (0x40000004). PC = 0x9C ghi 1 vào cờ DONE trong DMEM (0x700). Log ghi nhận output cuối ở chu kỳ 20.584, DONE ở 20.595.
+\end{itemize}
+\clearpage
+\textbf{v2\_16\_box:}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/18.png}
+    \caption{Testbench xác nhận 196/196 pixel khớp Golden model.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/19.png}
+    \caption{Báo cáo hiệu năng và kết quả kiểm chứng - v2\_16\_box.}
+\end{figure}
+
+\begin{itemize}
+    \item[+] Dữ liệu thử: Ảnh 16$\times$16x, seed 505. Kernel Box gồm chín hệ số +1.
+    \item[+] Kết quả đối chiếu: Y[0,0] = 1248 và Y[13,13] = 1027. Log ghi PASS\_PIXELS = 196, FAIL\_PIXELS = 0.
+    \item[+] Số chu kỳ: Ghi đầu ở 245, ghi cuối ở 46.512. Testbench ghi nhận DONE ở 46.523.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/20.png}
+    \caption{CPU chuyển từ hàng đầu sang hàng thứ hai của cửa sổ.}
+\end{figure}
+\begin{itemize}
+    \item[+] Tại con trỏ đỏ: Tại cyc = 85, PC = 0x54 thực hiện addi a2, a2, 1 (0x00160613). Sau pixel thứ ba, a2 tăng từ 0x102 lên 0x103.
+    \item[+] Đọc trên waveform: 0x103 là địa chỉ trung gian. Sau khi đủ ba cột, add a2, a2, t5 ở PC = 0x64 cộng W - 3 = 13 để đến 0x110, vị trí I[1,0]. Ba pixel hàng đầu đóng góp 38 + 57 + 91 = 186.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/21.png}
+    \caption{CPU ghi pixel đầu tiên Y[0,0] = 1248 tại 0x300.}
+\end{figure}
+\begin{itemize}
+    \item[+] PC = 0x70, lệnh sw s7, 0(s10) (0x017D2023). i\_lsu\_wren = 1, i\_lsu\_addr = 0x300 và i\_st\_data = 0x000004E0.
+    \item[+] Đối chiếu cửa sổ $3\times 3$: Tổng theo ba hàng của cửa sổ đầu là 186 + 489 + 573 = 1248. Testbench ghi nhận FIRST\_OUTPUT ở chu kỳ 245 (cyc tại con trỏ = 244).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/22.png}
+    \caption{CPU ghi pixel cuối Y[13,13] = 1027, rồi báo DONE.}
+\end{figure}
+\begin{itemize}
+    \item[+] Lần ghi output cuối: PC = 0x70, i\_lsu\_wren = 1. Lệnh sw ghi 0x00000403 vào 0x60C = 0x300 + 4 $\times$ 195. Golden cho 476 + 475 + 76 = 1027.
+    \item[+] Hai lần ghi tiếp theo: PC = 0x98 ghi 1 vào LED OUT (0x40000004). PC = 0x9C ghi 1 vào cờ DONE trong DMEM (0x700). Log ghi nhận output cuối ở chu kỳ 46.512, DONE ở 46.523.
+\end{itemize}
+
+\clearpage
+\textbf{v2\_16\_sobel:}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/23.png}
+    \caption{Testbench xác nhận 196/196 pixel khớp Golden model.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/24.png}
+    \caption{Báo cáo hiệu năng và kết quả kiểm chứng - v2\_16\_sobel.}
+\end{figure}
+
+\begin{itemize}
+    \item[+] Dữ liệu thử: Ảnh 16$\times$16, seed 505. Kernel Sobel X có hệ số âm, 0 và dương.
+    \item[+] Kết quả đối chiếu: Y[0,0] = 154 và Y[13,13] = 350. Log ghi PASS\_PIXELS = 196, FAIL\_PIXELS = 0.
+    \item[+] Số chu kỳ: Ghi đầu ở 245, ghi cuối ở 46.512. Testbench ghi nhận DONE ở 46.523.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/25.png}
+    \caption{CPU cộng tích -38 rồi tăng con trỏ ảnh.}
+\end{figure}
+\begin{itemize}
+    \item[+] Tích đầu tiên: Trước con trỏ, ALU cho 0xFFFFFFDA = -38 khi hàm nhân khôi phục dấu ở PC = 0xE0. Ở PC = 0x50, add s7, s7, a0 cộng tích 38 $\times$ (-1) vào s7.
+    \item[+] Tại con trỏ: Tại cyc = 40, PC = 0x54 thực hiện addi a2, a2, 1 (0x00160613). ALU cho 0x101. CPU sẽ nạp pixel tiếp theo bằng lbu khi quay lại PC = 0x44.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/26.png}
+    \caption{CPU ghi pixel đầu tiên Y[0,0] = 154 tại 0x300.}
+\end{figure}
+\begin{itemize}
+    \item[+] PC = 0x70, lệnh sw s7, 0(s10) (0x017D2023). i\_lsu\_wren = 1, i\_lsu\_addr = 0x300 và i\_st\_data = 0x0000009A.
+    \item[+] Đối chiếu cửa sổ $3\times 3$: Tổng theo ba hàng của cửa sổ đầu là 53 + 248 - 147 = 154. Testbench ghi nhận FIRST\_OUTPUT ở chu kỳ 245 (cyc tại con trỏ = 244).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/27.png}
+    \caption{CPU ghi pixel cuối Y[13,13] = 350, rồi báo DONE.}
+\end{figure}
+\begin{itemize}
+    \item[+] Lần ghi output cuối: PC = 0x70, i\_lsu\_wren = 1. Lệnh sw ghi 0x0000015E vào 0x60C = 0x300 + 4 $\times$ 195. Golden cho 189 + 192 - 31 = 350.
+    \item[+] Hai lần ghi tiếp theo: PC = 0x98 ghi 1 vào LED OUT (0x40000004). PC = 0x9C ghi 1 vào cờ DONE trong DMEM (0x700). Log ghi nhận output cuối ở chu kỳ 46.512, DONE ở 46.523.
+\end{itemize}
+
+\clearpage
+\textbf{v2\_16\_random:}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/28.png}
+    \caption{Testbench xác nhận 196/196 pixel khớp Golden model.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/29.png}
+    \caption{Báo cáo hiệu năng và kết quả kiểm chứng - v2\_16\_random.}
+\end{figure}
+
+\begin{itemize}
+    \item[+] Dữ liệu thử: Ảnh 16$\times$16, seed 505. Kernel ngẫu nhiên dùng seed 506.
+    \item[+] Kết quả đối chiếu: Y[0,0] = 64797 và Y[13,13] = 58104. Log ghi PASS\_PIXELS = 196, FAIL\_PIXELS = 0.
+    \item[+] Số chu kỳ: Ghi đầu ở 579, ghi cuối ở 111.976. Testbench ghi nhận DONE ở 111.987.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/30.png}
+    \caption{CPU dịch trái số bị nhân trong vòng Shift-Add.}
+\end{figure}
+\begin{itemize}
+    \item[+] Tại con trỏ đỏ: Tại cyc = 42, PC = 0xD0 thực hiện slli t0, t0, 1 (0x00129293). Giá trị 0x98 = 152 dịch trái một bit thành 0x130 = 304 trên ALU.
+    \item[+] Đọc trên waveform: Trước đó, add t2, t2, t0 ở PC = 0xCC cho tổng tạm 0xBE = 190. Lệnh srli ở PC = 0xD4 dịch hệ số sang phải. Tích hoàn chỉnh theo Golden là 38 $\times$ 69 = 2622.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/31.png}
+    \caption{CPU ghi pixel đầu tiên Y[0,0] = 64797 tại 0x300.}
+\end{figure}
+\begin{itemize}
+    \item[+] PC = 0x70, lệnh sw s7, 0(s10) (0x017D2023). i\_lsu\_wren = 1, i\_lsu\_addr = 0x300 và i\_st\_data = 0x0000FD1D.
+    \item[+] Đối chiếu cửa sổ $3\times 3$: Tổng theo ba hàng của cửa sổ đầu là 8476 + 45350 + 10971 = 64797. Testbench ghi nhận FIRST\_OUTPUT ở chu kỳ 579 (cyc tại con trỏ = 578).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/32.png}
+    \caption{CPU ghi pixel cuối Y[13,13] = 58104, rồi báo DONE.}
+\end{figure}
+\begin{itemize}
+    \item[+] Lần ghi output cuối: PC = 0x70, i\_lsu\_wren = 1. Lệnh sw ghi 0x0000E2F8 vào 0x60C = 0x300 + 4 $\times$ 195. Golden cho 20779 + 32610 + 4715 = 58104.
+    \item[+] Hai lần ghi tiếp theo: PC = 0x98 ghi 1 vào LED OUT (0x40000004). PC = 0x9C ghi 1 vào cờ DONE trong DMEM (0x700). Log ghi nhận output cuối ở chu kỳ 111.976, DONE ở 111.987.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Địa chỉ byte} & \textbf{Đích truy cập} & \textbf{Vai trò trong Implementation A} \\
+        \midrule
+        \texttt{0x000 / 0x004} & DMEM & \texttt{lw} đọc chiều cao $H$ và chiều rộng $W$. \\
+        \texttt{0x100 / 0x200} & DMEM & \texttt{lbu} đọc pixel u8, \texttt{lb} đọc hệ số s8. \\
+        \texttt{0x300} trở đi  & DMEM & \texttt{sw} ghi từng kết quả s32, con trỏ tăng 4 byte. \\
+        \texttt{0x40000000}    & GPIO IN (RO) & Table 1 dành cho switch/button. Chương trình ImpA này không đọc GPIO IN. \\
+        \texttt{0x40000004}    & LED OUT (RW) & $\texttt{PC} = \texttt{0x98}$ ghi $1$ bằng \texttt{sw t1, 4(t0)} để báo kết thúc. \\
+        \texttt{0x700}         & DMEM & $\texttt{PC} = \texttt{0x9C}$ ghi $1$ bằng \texttt{sw t1, 0x700(x0)}. Testbench dùng cờ này để kết thúc chờ. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{CPU ghi LED OUT và cờ DONE ở hai địa chỉ riêng.}
+    \label{tab:impA_address_roles}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l >{\centering\arraybackslash}X >{\centering\arraybackslash}X c >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+        \toprule
+        \textbf{Test} & \textbf{Y[0,0]} & \textbf{Y cuối} & \textbf{Pixel khớp} & \textbf{Chu kỳ ghi cuối} & \textbf{Chu kỳ DONE} \\
+        \midrule
+        \texttt{v2\_8\_box}     & $1179$  & $1320$  & 36/36   & 8560   & 8571   \\
+        \texttt{v2\_8\_sobel}   & $-29$   & $488$   & 36/36   & 8560   & 8571   \\
+        \texttt{v2\_8\_random}  & $49272$ & $74226$ & 36/36   & 20584  & 20595  \\
+        \texttt{v2\_16\_box}    & $1248$  & $1027$  & 196/196 & 46512  & 46523  \\
+        \texttt{v2\_16\_sobel}  & $154$   & $350$   & 196/196 & 46512  & 46523  \\
+        \texttt{v2\_16\_random} & $64797$ & $58104$ & 196/196 & 111976 & 111987 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Kết quả hai pixel biên và thời điểm hoàn tất.}
+    \label{tab:boundary_pixels_completion}
+\end{table}
+\subsubsection{Thống kê kết quả tổng hợp phần cứng.}
+\textbf{slow\_vdd1v0\_basicCells\_hvt.lib.}
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/97.png}
+    \caption{Báo cáo diện tích sau tổng hợp RTL.}
+\end{figure}
+
+Tổng hợp ở điều kiện góc slow PVT\_0P9V\_125C (0,9 V; 125$^\circ$C) cho tổng 117 cell với Total Area = 467,856 $\mu m^2$ (Net Area = 0,000, do chưa áp mô hình wireload cụ thể, <none> (D)). 
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/98.png}
+    \caption{Báo cáo ràng buộc xung nhịp impa\_clk.}
+\end{figure}
+
+Xung nhịp impa\_clk trên chân i\_clk được ràng buộc chu kỳ 10.000 ps (10 ns / 100 MHz), duty cycle 50\% (rise 0 ps, fall 5.000 ps). Báo cáo ghi nhận 17.795 thanh ghi trước bước tối ưu cắt bỏ logic.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/99.png}
+    \caption{Phân bố số lượng và diện tích các cell.}
+\end{figure}
+
+Mạch sau tối ưu gồm 60 cell tuần tự (370,044 $\mu m^2$, chiếm 79,1\% diện tích: 59 DFFRHQX1HVT + 1 DFFRX1HVT)  Và 57 cell tổ hợp (97,812 $\mu m^2$, chiếm 20,9\%, chủ yếu là 26 AND2XLHVT và 27 AOI2BB1X*HVT). Sự giảm mạnh từ 17.795 thanh ghi (clocks.rpt) xuống 60 FF (gates.rpt) cho thấy Genus đã loại bỏ các thanh ghi/bộ nhớ không nối ra cổng đầu ra quan sát được ở top single\_cycle.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/100.png}
+    \caption{Tệp ràng buộc clock và tham số thời gian.}
+\end{figure}
+
+Tệp SDC định nghĩa ràng buộc chuẩn cho toàn milestone: đơn vị 1 ns, xung nhịp mục tiêu 100 MHz (period = 10.0) đồng bộ với chu kỳ mô phỏng (10 ns). Chưa thiết lập input\_delay / output\_delay hay ngoại lệ timing (false/multicycle path).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/101.png}
+    \caption{Kết quả kiểm tra đường truyền tới hạn.}
+\end{figure}
+
+Đường tới hạn đạt yêu cầu định thời (MET) với Setup Slack = +4.250 ps (chiếm 42,5\% chu kỳ xung nhịp). Tổng trễ đường dữ liệu là 5.544 ps và Setup = 206 ps (Required Time = 9.794 ps), suy ra chu kỳ tối thiểu $T_{min} = 5.750$ ps và tần số cực đại ước tính $F_{max} \approx 173{,}91$ MHz.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/102.png}
+    \caption{Chi tiết đường đi qua các cell logic.}
+\end{figure}
+
+Critical path đi từ u\_datapath\_pc\_reg[2]/CK đến u\_datapath\_pc\_reg[31]/D. Đường truyền đi qua 1 FF phát (DFFRX1HVT, trễ CK→QN = 432 ps) và 29 tầng logic tổ hợp. Trong đó nổi bật là chuỗi 26 cổng AND2XLHVT nối tiếp ($\sim$177 ps/cổng, chiếm $\sim$83\% tổng trễ đường dữ liệu).
+
+\textbf{fast\_vdd1v0\_basicCells\_hvt.lib.}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/103.png}
+    \caption{Báo cáo diện tích sau tổng hợp RTL.}
+\end{figure}
+
+Ở góc fast PVT\_1P1V\_0C (1,1 V; 0$^\circ$C), thiết kế có 118 cell (nhiều hơn 1 cell so với góc Slow) nhưng Total Area giữ nguyên tuyệt đối 467,856 $\mu m^2$ (Net Area = 0,000). 
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{2_img/104.png}
+    \caption{Báo cáo ràng buộc xung nhịp impa\_clk.}
+\end{figure}
+
+Xung nhịp impa\_clk trên chân i\_clk giữ nguyên hoàn toàn so với góc Slow (Period = 10.000 ps / 100 MHz, duty 50\%, latency và uncertainty bằng 0 ps), cùng số thanh ghi ban đầu là 17.795 registers, đảm bảo cơ sở so sánh công bằng giữa hai corner.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{2_img/105.png}
+    \caption{Phân bố số lượng và diện tích các cell.}
+\end{figure}
+
+Tổng 118 cell gồm 60 cell tuần tự (369,360 $\mu m^2$, 78,9\%), 1 inverter INVXLHVT (0,684 $\mu m^2$, 0,1\%) và 57 cell tổ hợp (97,812 $\mu m^2$, 20,9\%). Điểm đáng chú ý: Genus thay 1 DFFRX1HVT (6,840 $\mu m^2$) ở góc Slow bằng 1 DFFRHQX1HVT (6,156 $\mu m^2$) + 1 INVXLHVT (0,684 $\mu m^2$), đồng thời dùng toàn bộ AOI2BB1XLHVT (27 cell) và NAND2XLHVT nên tổng diện tích vẫn đúng bằng 467,856 $\mu m^2$.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.6\textwidth]{2_img/106.png}
+    \caption{Kết quả kiểm tra đường truyền tới hạn.}
+\end{figure}
+
+Đường tới hạn đạt yêu cầu định thời (MET) với Setup Slack = +8.927 ps (chiếm 89,3\% chu kỳ xung nhịp). Tổng trễ đường dữ liệu là 1.043 ps và Setup = 30 ps (Required Time = 9.970 ps), suy ra chu kỳ tối thiểu $T_{min} = 1.073$ ps và tần số cực đại ước tính $F_{max} \approx 931{,}97$ MHz.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/102.png}
+    \caption{Chi tiết đường đi qua các cell logic.}
+\end{figure}
+
+Cùng đường tới hạn pc\_reg[2] → pc\_reg[31] nhưng có 30 tầng tổ hợp (thêm 1 INVXLHVT ngay sau chân Q của DFFRHQX1HVT).  Tổng trễ phát + đảo chỉ 90 ps (75 + 15 ps, nhanh hơn 4,80x so với 432 ps ở góc Slow) và mỗi cổng AND2XLHVT chỉ còn $\sim$33 ps (nhanh hơn $\sim$5,36x so với 177 ps).
+
+\begin{table}[h!]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabularx}{\textwidth}{l c c >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Thông số} & \textbf{Slow} & \textbf{Fast} & \textbf{Nhận xét} \\
+        \midrule
+        \textbf{Clock period} & 10 000 ps (10 ns) & 10 000 ps (10 ns) & Cùng mục tiêu 100 MHz. \\
+        \midrule
+        \textbf{Operating condition} & PVT\_0P9V\_125C & PVT\_1P1V\_0C & Điện áp và nhiệt độ đang khác nhau. \\
+        \midrule
+        \textbf{Data path delay} & 5 544 ps & 1 043 ps & Fast thấp hơn 4 501 ps (-81,2\%), khoảng 5,32$\times$ ngắn hơn. \\
+        \midrule
+        \textbf{Setup time} & 206 ps & 30 ps & Fast có setup time nhỏ hơn 176 ps. \\
+        \midrule
+        \textbf{Slack} & 4 250 ps & 8 927 ps & Fast tăng 4 677 ps; cả hai đều có slack dương. \\
+        \midrule
+        \textbf{Kết quả setup} & MET & MET & Cả hai đều đạt ràng buộc 10 ns trong report. \\
+        \midrule
+        \textbf{Startpoint $\rightarrow$ Endpoint} & 
+        \begin{tabular}{@{}c@{}} pc\_reg[2]/CK $\rightarrow$ \\ pc\_reg[31]/D \end{tabular} & 
+        \begin{tabular}{@{}c@{}} pc\_reg[2]/CK $\rightarrow$ \\ pc\_reg[31]/D \end{tabular} & 
+        Cùng điểm đầu và điểm cuối của đường được báo cáo. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{So sánh timing và đường truyền tới hạn.}
+\end{table}
+\clearpage
+\subsection{Implementation B.}
+\subsubsection{Phương pháp kiểm chứng và dạng sóng mô tả.}
+Implementation B tích hợp một IP nhân unsigned pixel 8-bit $\times$ signed kernel 8-bit, trả về kết quả signed 32-bit qua vùng thanh ghi memory-mapped I/O (MMIO). CPU RISC-V lần lượt ghi MUL\_A, MUL\_B, MUL\_CTRL, đọc MUL\_STATUS cho đến khi DONE rồi đọc MUL\_RESULT. Mỗi output của phép tích chập 3$\times$3 là tổng của chín tích riêng biệt, được thực hiện bằng cùng một IP thay vì chín bộ nhân đồng thời. Sau khi xử lý xong toàn bộ ma trận, CPU ghi 1 vào LED\_OUT.
+
+Với ảnh 8$\times$8, phép tích chập valid 3$\times$3 tạo 6$\times$6 = 36 output; địa chỉ đầu là 0x00000200, địa chỉ cuối là 0x0000028C. Với ảnh 16$\times$16, đầu ra 14$\times$14 = 196 phần tử; địa chỉ cuối 0x0000050C. Một phần tử output chiếm bốn byte. Các mốc 10 ns là chu kỳ clock testbench ở RTL simulation, không phải dữ liệu PVT/Fmax của Genus.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X c}
+        \toprule
+        \textbf{Model} & \textbf{Y[0,0]} & \textbf{Y cuối} & \textbf{HW MUL} & \textbf{CPU cycles} & \textbf{Đối chiếu} \\
+        \midrule
+        \texttt{v2\_8\_box}     & $1,179$  & $1,320$  & 324   & 9,192  & 36/36 PASS   \\
+        \texttt{v2\_8\_sobel}   & $-29$    & $488$    & 324   & 9,192  & 36/36 PASS   \\
+        \texttt{v2\_8\_random}  & $49,272$ & $74,226$ & 324   & 9,192  & 36/36 PASS   \\
+        \midrule
+        \texttt{v2\_16\_box}    & $1,248$  & $1,027$  & 1,764 & 49,880 & 196/196 PASS \\
+        \texttt{v2\_16\_sobel}  & $154$    & $350$    & 1,764 & 49,880 & 196/196 PASS \\
+        \texttt{v2\_16\_random} & $64,797$ & $58,104$ & 1,764 & 49,880 & 196/196 PASS \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Kết quả kiểm chứng chức năng và đo lường 6 Golden model của Implementation B.}
+    \label{tab:impB_verification_results}
+\end{table}
+
+Tổng hợp: 3 $\times$ 36 + 3 $\times$ 196 = 696 phần tử output đều đúng (696/696, không có pixel sai). Số phép nhân phần cứng là 3 $\times$ 324 + 3 $\times$ 1.764 = 6.264; tổng chu kỳ CPU của sáu lần mô phỏng là 177.216. Bằng chứng PASS phản ánh chức năng của RTL theo testbench, không tự động chứng minh timing hậu tổng hợp hay hoạt động trên kit vật lý.
+
+\clearpage
+\textbf{v2\_8\_box:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/42.png}
+    \caption{Kết quả waveform 1 của v2\_8\_box.}
+\end{figure}
+
+Waveform thể hiện quá trình CPU điều khiển Hardware Multiplier IP qua MMIO đối với test case v2\_8\_box:
+\begin{itemize}
+    \item[+] \textbf{Tại 295 ns:} CPU đang thực hiện lệnh SW ghi hệ số kernel +1 vào MUL\_B tại 0x4000\_0104. Trước đó, pixel 3 đã được lưu trong reg\_mul\_a.
+    \item[+] \textbf{Tại 305 ns:} reg\_mul\_b cập nhật thành 0x0000\_0001, hai toán hạng đã sẵn sàng và FSM vẫn ở ST\_IDLE.
+    \item[+] \textbf{Tại 325 ns:} Sau khi CPU ghi START vào MUL\_CTRL, FSM chuyển sang ST\_BUSY, chốt active\_pixel = 3 và active\_kernel = 1. Multiplier Core tạo kết quả tổ hợp bằng 3.
+    \item[+] \textbf{Tại 335 ns:} FSM chuyển sang ST\_DONE, done = 1 và reg\_result = 0x0000\_0003, xác nhận phép nhân 3 $\times$ 1 = 3 hoàn tất.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/43.png}
+    \caption{Kết quả waveform 2 của v2\_8\_box.}
+\end{figure}
+
+\textbf{Tại 2625 ns (cycles = 260):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với tín hiệu i\_lsu\_wren = 1, ghi dữ liệu 0x000\_0049B (1179) vào địa chỉ 0x00000200 trong Data Memory. Đây là phần tử đầu tiên Y[0,0] của ma trận output 6$\times$6 khi áp dụng kernel Box 3$\times$3 lên ảnh 8$\times$8. Giá trị 1179 được hình thành từ quá trình CPU cộng dồn chín tích do Hardware Multiplier IP cung cấp. Ta thấy được CPU đã hoàn tất tính toán cửa sổ tích chập đầu tiên và lưu kết quả chính xác vào DMEM, phù hợp với Golden Model. Testbench ghi nhận sự kiện ghi output đầu tiên tại chu kỳ 261, tương ứng với thời điểm lệnh SW đang được quan sát trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/44.png}
+    \caption{Kết quả waveform 3 của v2\_8\_box.}
+\end{figure}
+
+\textbf{Tại 91.825 ns (cycles = 9180):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x00000528 (1320) vào địa chỉ 0x0000028C của Data Memory. Đây là vị trí phần tử cuối Y[5,5] trong ma trận output 6$\times$6, được xác định từ địa chỉ bắt đầu 0x200 và độ rộng mỗi phần tử 4 byte. Giá trị 1320 khớp với kết quả Golden Model, chứng minh CPU đã thực hiện phép tích chập đến cửa sổ cuối cùng và lưu đúng kết quả vào DMEM.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/45.png}
+    \caption{Kết quả waveform 4 của v2\_8\_box.}
+\end{figure}
+
+\textbf{Tại 91.935 ns (cycles = 9191):} CPU thực hiện lệnh Store (o\_instr = 0x0062A223) với i\_lsu\_wren = 1, ghi dữ liệu 0x00000001 vào địa chỉ MMIO 0x4000\_0004 tương ứng thanh ghi LED\_OUT. Sau khi CPU đã ghi phần tử cuối Y[5,5] = 1320 vào DMEM, xác nhận chương trình tích chập Box 8$\times$8 đã hoàn tất và phát tín hiệu thông báo kết thúc. Đồng thời, busy = 0 và done = 1 cho thấy Hardware Multiplier đã hoàn thành phép nhân gần nhất. Testbench ghi nhận LED\_DONE\_CYCLE = 9192, phù hợp với thời điểm ghi LED trên waveform.
+
+Hình chứng minh CPU sử dụng lệnh SW để truy cập ngoại vi GPIO/LED thông qua MMIO, đồng thời xác nhận tín hiệu hoàn thành chỉ được phát sau khi toàn bộ ma trận output đã được lưu vào bộ nhớ.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/46.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_8\_box.}
+\end{figure}
+
+\textbf{Nhận xét:} Kết quả mô phỏng v2\_8\_box cho thấy ma trận output 6$\times$6 do CPU RISC-V tính toán trùng khớp hoàn toàn với Golden Model, đạt 36/36 pixel chính xác. Các giá trị thống kê của hai ma trận cũng đồng nhất, bao gồm 36 phần tử dương, giá trị nhỏ nhất bằng 519, lớn nhất bằng 1533 và tổng toàn ma trận bằng 39699. Điều này xác nhận Hardware Multiplier và quá trình cộng dồn của CPU hoạt động chính xác với kernel Box 3$\times$3.
+
+Về quá trình thực thi: hệ thống thực hiện 324 phép nhân phần cứng và 1944 giao dịch MMIO trong tổng cộng 9192 chu kỳ CPU. Output đầu tiên được ghi tại chu kỳ 261, output cuối tại chu kỳ 9181 và tín hiệu LED\_DONE được ghi tại chu kỳ 9192. Các mốc này nhất quán với những waveform đã quan sát, toán hạng và phát START đến việc ghi kết quả vào DMEM và thông báo hoàn thành chương trình. Kết luận: Implementation B vượt qua kiểm chứng chức năng với kernel Box, đồng thời cho thấy khả năng xử lý chính xác phép tích chập 3$\times$3 sử dụng các hệ số dương.
+
+\textbf{v2\_8\_sobel:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/47.png}
+    \caption{Kết quả waveform 1 của v2\_8\_sobel.}
+\end{figure}
+
+Waveform thể hiện quá trình CPU RISC-V Single-cycle giao tiếp với Hardware Multiplier IP qua MMIO trong test case v2\_8\_sobel, với phép nhân đầu tiên là 3 $\times$ (-1) = -3.
+\begin{itemize}
+    \item[+] \textbf{Tại 295 ns:} CPU đã hoàn tất lệnh SW ghi pixel 3 vào MUL\_A (0x4000\_0100) tại clk cạnh lên tiếp theo, nên reg\_mul\_a = 0x0000\_0003. Đồng thời, CPU đang thực hiện lệnh SW ghi hệ số -1 vào MUL\_B (0x4000\_0104). Thanh ghi reg\_mul\_b chưa cập nhật vì đang chờ cạnh lên clock.
+    \item[+] \textbf{Tại 305 ns:}  reg\_mul\_b đã chốt giá trị 0xFFFF\_FFFF (-1). Hai toán hạng đã sẵn sàng, trong khi FSM vẫn ở trạng thái ST\_IDLE.
+    \item[+] \textbf{Tại 325 ns:} Sau lệnh SW ghi 1 vào MUL\_CTRL (0x40000108), tín hiệu start\_req và accept\_start đã được kích hoạt. FSM chuyển sang ST\_BUSY, chốt active\_pixel = 0x03 và active\_kernel = 0xFF. Bộ nhân tổ hợp tạo kết quả 0xFFFF\_FFFD (-3), nhưng kết quả chưa được lưu vào reg\_result.
+    \item[+] \textbf{Tại 335 ns:} FSM chuyển sang ST\_DONE, busy = 0, done = 1. Thanh ghi reg\_result cập nhật thành 0xFFFF\_FFFD, xác nhận phép nhân hoàn tất. CPU tiếp tục kiểm tra MUL\_STATUS bằng lệnh LW trước khi đọc kết quả tại MUL\_RESULT.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/48.png}
+    \caption{Kết quả waveform 2 của v2\_8\_sobel.}
+\end{figure}
+
+Waveform thể hiện quá trình CPU sử dụng lệnh Load Word (LW) để kiểm tra trạng thái và đọc kết quả từ Hardware Multiplier IP thông qua MMIO.
+\begin{itemize}
+    \item[+] \textbf{Tại 325 ns:} CPU thực hiện LW tại địa chỉ 0x4000010C (MUL\_STATUS). Khi busy = 1, done = 0, dữ liệu đọc trả về 0x0000\_0001, cho biết IP đang thực hiện phép nhân.
+    \item[+] \textbf{Tại 355 ns:} CPU tiếp tục đọc MUL\_STATUS. Lúc này busy = 0, done = 1, nên o\_ld\_data = 0x000\_00002. CPU xác nhận phép nhân đã hoàn thành và thoát khỏi vòng polling.
+    \item[+] \textbf{Tại 385 ns:} CPU thực hiện LW tại địa chỉ 0x4000\_0110 (MUL\_RESULT) và nhận o\_ld\_data = 0xFFFF\_FFFD, tương ứng -3 theo biểu diễn signed 32-bit. Giá trị này trùng với reg\_result đã được Multiplier IP chốt trước đó.
+\end{itemize}
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/49.png}
+    \caption{Kết quả waveform 3 của v2\_8\_sobel.}
+\end{figure}
+
+\textbf{Tại 2625 ns (cycles = 260):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1. Địa chỉ ghi là 0x0000\_0200, tương ứng vị trí đầu tiên của vùng output trong DMEM. Dữ liệu i\_st\_data = 0xFFFF\_FFE3 biểu diễn giá trị -29 theo định dạng signed 32-bit, chính là phần tử Y[0,0] của phép tích chập Sobel 8$\times$8. Kết quả cho thấy CPU đã cộng dồn các tích từ Hardware Multiplier và ghi đúng phần tử đầu tiên vào bộ nhớ.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/50.png}
+    \caption{Kết quả waveform 4 của v2\_8\_sobel.}
+\end{figure}
+
+\textbf{Tại 91.825 ns (cycles = 9180):} CPU tiếp tục thực hiện lệnh Store Word với i\_lsu\_wren = 1, ghi dữ liệu 0x0000\_01E8 (488) vào địa chỉ 0x0000\_028C. Đây là địa chỉ của phần tử Y[5,5], được tính từ địa chỉ output đầu 0x200 + 35 $\times$ 4 = 0x28C. Giá trị này trùng với phần tử cuối của Golden Model. Chứng minh CPU đã xử lý đến vị trí cuối cùng của ma trận output 6$\times$6 và lưu kết quả đúng vào DMEM.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/51.png}
+    \caption{Kết quả waveform 5 của v2\_8\_sobel.}
+\end{figure}
+
+\textbf{Tại 91.935 ns (cycles = 9191):} CPU thực hiện lệnh Store với o\_instr = 0x0062\_A223, i\_lsu\_wren = 1, ghi giá trị 0x0000\_0001 đến địa chỉ MMIO 0x4000\_0004 tương ứng thanh ghi LED\_OUT. Giao dịch này diễn ra sau khi CPU đã ghi phần tử output cuối cùng vào DMEM, cho thấy chương trình đã hoàn tất toàn bộ phép tích chập Sobel 8$\times$8 và phát tín hiệu thông báo hoàn thành. Đồng thời, busy = 0 và done = 1 cho thấy Multiplier IP không còn thực hiện phép nhân. Testbench ghi nhận LED\_DONE\_CYCLE = 9192, phù hợp với thời điểm Store trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/52.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_8\_sobel.}
+\end{figure}
+
+\textbf{Nhận xét:} Kết quả mô phỏng test case v2\_8\_sobel cho thấy ma trận đầu ra 6$\times$6 do CPU RISC-V tính toán trùng khớp hoàn toàn với Golden Model, đạt 36/36 pixels chính xác. Đặc biệt, kết quả bao gồm cả các giá trị âm và dương, với 17 phần tử dương, 19 phần tử âm, giá trị nhỏ nhất -454, lớn nhất 580 và tổng toàn ma trận bằng -7. Điều này xác nhận Hardware Multiplier xử lý đúng hệ số kernel âm và CPU cộng dồn chính xác các tích.
+
+Về hiệu năng mô phỏng, hệ thống thực hiện 324 phép nhân phần cứng trong 9.192 chu kỳ CPU, với 1.944 MMIO. Output đầu tiên được ghi tại chu kỳ 261, output cuối tại chu kỳ 9.181 và tín hiệu hoàn thành LED\_DONE được ghi tại chu kỳ 9.192. Các mốc này phù hợp với chuỗi giao dịch SW/LW và hoạt động của Multiplier IP đã quan sát trên waveform. 
+\clearpage
+\textbf{v2\_8\_random:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/53.png}
+    \caption{Kết quả waveform 1 của v2\_8\_random.}
+\end{figure}
+
+Waveform thể hiện quá trình CPU điều khiển Hardware Multiplier IP qua MMIO trong test case v2\_8\_random.
+\begin{itemize}
+    \item[+] \textbf{Tại 285-295 ns:} CPU thực hiện lệnh SW ghi pixel bằng 3 vào MUL\_A, sau đó ghi hệ số kernel bằng 69 (0x45) vào MUL\_B. Đến 305 ns, cả hai toán hạng đã được chốt và FSM vẫn ở trạng thái ST\_IDLE.
+    \item[+] \textbf{Tại 315 ns:} CPU ghi giá trị 1 vào MUL\_CTRL, kích hoạt start\_req và accept\_start, yêu cầu phần cứng bắt đầu phép nhân.
+    \item[+] \textbf{Tại 325 ns:} FSM chuyển sang ST\_BUSY, với active\_pixel = 0x03 và active\_kernel = 0x45. Multiplier Core tạo kết quả tổ hợp 3 $\times$ 69 = 207.
+    \item[+] \textbf{Tại 335 ns:} FSM chuyển sang ST\_DONE, tín hiệu done = 1 và thanh ghi reg\_result = 0x000000CF, xác nhận kết quả nhân đã được lưu thành công.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/54.png}
+    \caption{Kết quả waveform 2 của v2\_8\_random.}
+\end{figure}
+
+\textbf{Tại 2625 ns (cycles = 260):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A9\_2023) với tín hiệu i\_lsu\_wren = 1, ghi dữ liệu 0x0000\_C078 (49272) vào địa chỉ 0x0000\_0200 của Data Memory. Đây là phần tử đầu tiên Y[0,0] của ma trận output 6$\times$6 trong test case v2\_8\_random.
+
+Giá trị này được hình thành sau khi CPU nhận và cộng dồn chín tích từ Hardware Multiplier IP. Kết quả trùng với Golden Model, xác nhận quá trình xử lý cửa sổ tích chập đầu tiên và ghi dữ liệu vào DMEM hoạt động chính xác. Testbench ghi nhận sự kiện ghi output đầu tại chu kỳ 261, tương ứng với giao dịch SW đang quan sát trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/55.png}
+    \caption{Kết quả waveform 3 của v2\_8\_random.}
+\end{figure}
+
+\textbf{Tại 91.825 ns (cycles = 9180):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x0001\_21F2 (74226) vào địa chỉ 0x0000\_028C trong Data Memory. Đây là phần tử cuối cùng Y[5,5] của ma trận output 6$\times$6 đối với test case v2\_8\_random.
+
+Giá trị 74226 phù hợp với Golden Model, chứng minh CPU đã xử lý đến cửa sổ tích chập cuối cùng và lưu chính xác kết quả vào bộ nhớ. Testbench ghi nhận lần ghi output cuối tại chu kỳ 9181, phù hợp với sự kiện Store quan sát tại chu kỳ 9180 trên waveform. CPU tiếp tục thực hiện các lệnh kết thúc trước khi ghi tín hiệu LED\_DONE.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/56.png}
+    \caption{Kết quả waveform 4 của v2\_8\_random.}
+\end{figure}
+
+\textbf{Tại 91.935 ns (cycles = 9191):} CPU thực hiện lệnh Store (o\_instr = 0x0062A223), với i\_lsu\_wren = 1, ghi dữ liệu 0x00000001 đến địa chỉ MMIO 0x40000004 tương ứng thanh ghi LED\_OUT. Giao dịch này diễn ra sau khi CPU đã ghi phần tử output cuối Y[5,5] = 74226 vào DMEM tại 91.825 ns.
+
+Tại thời điểm quan sát, busy = 0 và done = 1 cho thấy Multiplier IP đã hoàn thành phép nhân gần nhất. Testbench ghi nhận LED\_DONE\_CYCLE = 9192, phù hợp với giao dịch Store trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/57.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_8\_random.}
+\end{figure}
+
+\textbf{Nhận xét:} Kết quả mô phỏng v2\_8\_random cho thấy toàn bộ 36 phần tử của ma trận output 6$\times$6 do CPU RISC-V tính toán trùng khớp với Golden Model, đạt PASS 36/36. Giá trị nhỏ nhất là 7662, lớn nhất là 100413 và tổng các phần tử bằng 1894045, đồng nhất giữa hai ma trận. Kết quả chứng minh hệ thống thực hiện chính xác phép tích chập với kernel ngẫu nhiên chứa các hệ số có dấu và độ lớn khác nhau. 
+
+Về quá trình thực thi: CPU hoàn thành 324 phép nhân phần cứng cùng 1944 giao dịch MMIO trong 9192 chu kỳ. Output đầu tiên được ghi tại chu kỳ 261, output cuối tại chu kỳ 9181 và LED\_DONE tại chu kỳ 9192. Các mốc thời gian nhất quán với những waveform đã kiểm chứng trước đó. Implementation B đáp ứng kiểm chứng chức năng với trường hợp Random 8$\times$8, đồng thời xác nhận tính đúng đắn của quá trình nhân phần cứng, cộng dồn và lưu output qua CPU.
+
+\textbf{v2\_16\_box:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/58.png}
+    \caption{Kết quả waveform 1 của v2\_16\_box.}
+\end{figure}
+\clearpage
+Waveform thể hiện quá trình CPU điều khiển Hardware Multiplier IP qua MMIO trong test case v2\_16\_box.
+\begin{itemize}
+    \item[+] \textbf{Tại 295-305 ns:} CPU hoàn tất việc ghi hai toán hạng, gồm pixel 38 vào MUL\_A và hệ số kernel +1 vào MUL\_B. Đến 305 ns, cả hai thanh ghi đã nhận dữ liệu.
+    \item[+] \textbf{Tại 315 ns:} CPU ghi giá trị 1 vào MUL\_CTRL, tạo tín hiệu start\_req và accept\_start, yêu cầu bắt đầu phép nhân.
+    \item[+] \textbf{Tại 325 ns:} FSM chuyển sang BUSY, chốt active\_pixel = 0x26, active\_kernel = 0x01. Multiplier Core tạo kết quả tổ hợp 38 $\times$ 1 = 38.
+    \item[+] \textbf{Tại 335 ns:} FSM chuyển sang DONE, tín hiệu done = 1 và reg\_result = 0x00000026, xác nhận kết quả đã được chốt chính xác.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/59.png}
+    \caption{Kết quả waveform 2 của v2\_16\_box.}
+\end{figure}
+
+\textbf{Tại 2625 ns (cycles = 260):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x000004E0 (1248) vào địa chỉ 0x00000200 trong Data Memory. Đây là phần tử đầu tiên Y[0,0] của ma trận output 14$\times$14, được tạo từ phép tích chập Box 3$\times$3 trên ảnh đầu vào 16$\times$16.
+
+Giá trị 1248 được CPU tính bằng cách cộng dồn chín tích do Hardware Multiplier IP cung cấp và khớp với Golden Model. Testbench ghi nhận lần ghi output đầu tiên tại chu kỳ 261, phù hợp với  SW đang quan sát trên waveform.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/60.png}
+    \caption{Kết quả waveform 3 của v2\_16\_box.}
+\end{figure}
+
+\textbf{Tại 498.705 ns (cycles = 49868):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x00000403 (1027) vào địa chỉ 0x0000050C trong Data Memory. Đây là phần tử cuối cùng Y[13,13] của ma trận output 14$\times$14, được xác định từ địa chỉ bắt đầu 0x200 và 196 phần tử, mỗi phần tử 4 byte.
+
+Giá trị 1027 phù hợp với Golden Model, xác nhận CPU đã xử lý đến cửa sổ tích chập cuối cùng và lưu chính xác kết quả vào bộ nhớ. Testbench ghi nhận lần ghi output cuối tại chu kỳ 49869, phù hợp với giao dịch SW quan sát trên waveform. Sau đó, CPU tiếp tục các lệnh kết thúc trước khi thông báo hoàn thành qua LED\_OUT.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/61.png}
+    \caption{Kết quả waveform 4 của v2\_16\_box.}
+\end{figure}
+
+\textbf{Tại 498.815 ns (cycles = 49879):} CPU thực hiện lệnh Store (o\_instr = 0x0062A223) với i\_lsu\_wren = 1, ghi dữ liệu 0x00000001 vào địa chỉ MMIO 0x40000004 tương ứng thanh ghi LED\_OUT. Giao dịch diễn ra sau khi CPU đã ghi phần tử output cuối cùng Y[13,13] = 1027 vào Data Memory tại 498.705 ns, cho thấy toàn bộ 196 phần tử của ma trận output 14$\times$14 đã được xử lý và lưu xong.
+
+Tại thời điểm này, busy = 0 và done = 1, xác nhận Hardware Multiplier đã hoàn tất phép nhân gần nhất. Testbench ghi nhận LED\_DONE\_CYCLE = 49880, phù hợp với  Store đang quan sát trên waveform.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/62.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_16\_box.}
+\end{figure}
+
+\textbf{Nhận xét:} Kết quả mô phỏng v2\_16\_box cho thấy toàn bộ 196 phần tử của ma trận output 14$\times$14 do CPU RISC-V tính toán trùng khớp hoàn toàn với Golden Model, đạt PASS 196/196. Các giá trị thống kê cũng đồng nhất, gồm 196 phần tử dương, giá trị nhỏ nhất 702, lớn nhất 1694 và tổng toàn ma trận bằng 235999. Điều này xác nhận hệ thống thực hiện chính xác phép tích chập Box 3$\times$3 trên ảnh đầu vào 16$\times$16.
+
+Trong quá trình thực thi, CPU điều khiển 1764 phép nhân phần cứng thông qua 10584 giao dịch MMIO và hoàn thành chương trình sau 49880 chu kỳ. Output đầu tiên được ghi tại chu kỳ 261, output cuối tại chu kỳ 49869 và LED\_DONE tại chu kỳ 49880. Các mốc này phù hợp với những waveform đã quan sát, chứng minh hệ thống xử lý đầy đủ các cửa sổ tích chập và thông báo hoàn thành sau khi ghi xong toàn bộ output. Kết luận: Implementation B vượt qua kiểm chứng chức năng với ảnh 16$\times$16 và kernel Box, cho thấy khả năng mở rộng từ trường hợp 8$\times$8 lên 16$\times$16 mà vẫn duy trì tính chính xác của kết quả.
+
+\clearpage
+\textbf{v2\_16\_sobel:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/63.png}
+    \caption{Kết quả waveform 1 của v2\_16\_sobel.}
+\end{figure}
+
+Waveform thể hiện quá trình CPU điều khiển Hardware Multiplier IP thông qua MMIO trong test case v2\_16\_sobel.
+\begin{itemize}
+    \item[+] \textbf{Tại 295-305 ns:} CPU hoàn tất lệnh SW ghi pixel 38 vào MUL\_A và hệ số kernel -1 vào MUL\_B. Đến 305 ns, hai toán hạng đã được chốt và FSM vẫn ở ST\_IDLE.
+    \item[+] \textbf{Tại 315 ns:} CPU ghi giá trị 1 vào MUL\_CTRL, kích hoạt start\_req và accept\_start, yêu cầu bắt đầu phép nhân.
+    \item[+] \textbf{Tại 325 ns:} FSM chuyển sang ST\_BUSY, chốt active\_pixel = 0x26 và active\_kernel = 0xFF. Multiplier Core tạo kết quả tổ hợp 38 $\times$ (-1) = -38.
+    \item[+] \textbf{Tại 335 ns:} FSM chuyển sang ST\_DONE, done = 1 và reg\_result = 0xFFFFFFDA, xác nhận kết quả signed 32-bit đã được lưu chính xác.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/64.png}
+    \caption{Kết quả waveform 2 của v2\_16\_sobel.}
+\end{figure}
+
+\textbf{Tại 2625 ns (cycles = 260):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x0000009A (154) vào địa chỉ 0x00000200 của Data Memory. Đây là phần tử đầu tiên Y[0,0] của ma trận output 14$\times$14 trong trường hợp ảnh 16$\times$16 và kernel Sobel 3$\times$3.
+
+Giá trị 154 được hình thành từ quá trình CPU cộng dồn chín tích do Hardware Multiplier IP cung cấp, bao gồm cả những tích âm do hệ số Sobel có dấu. Kết quả trùng với Golden Model, xác nhận quá trình tính toán cửa sổ tích chập đầu tiên và ghi dữ liệu vào DMEM hoạt động chính xác. Testbench ghi nhận lần ghi output đầu tại chu kỳ 261, phù hợp với giao dịch SW đang quan sát trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/65.png}
+    \caption{Kết quả waveform 3 của v2\_16\_sobel.}
+\end{figure}
+
+\textbf{Tại 498.705 ns (cycles = 49868):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x0000015E (350) vào địa chỉ 0x0000050C trong Data Memory. Đây là phần tử cuối cùng Y[13,13] của ma trận output 14$\times$14 khi thực hiện phép tích chập Sobel 3$\times$3 trên ảnh đầu vào 16$\times$16.
+
+Kết quả 350 trùng với Golden Model, cho thấy CPU đã hoàn tất xử lý cửa sổ tích chập cuối cùng và ghi chính xác dữ liệu vào bộ nhớ. Testbench ghi nhận lần ghi output cuối tại chu kỳ 49869, phù hợp với giao dịch SW đang được quan sát trên waveform. Sau đó, CPU tiếp tục thực hiện các lệnh kết thúc trước khi phát tín hiệu LED\_DONE.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/66.png}
+    \caption{Kết quả waveform 4 của v2\_16\_sobel.}
+\end{figure}
+
+\textbf{Tại 498.815 ns (cycles = 49879):} CPU thực hiện lệnh Store (o\_instr = 0x0062A223) với i\_lsu\_wren = 1, ghi dữ liệu 0x00000001 vào địa chỉ MMIO 0x40000004, tương ứng thanh ghi LED\_OUT. Giao dịch này diễn ra sau khi CPU đã ghi phần tử output cuối cùng Y[13,13] = 350 vào Data Memory tại 498.705 ns, xác nhận chương trình tích chập Sobel 16$\times$16 đã hoàn tất.
+
+Tại thời điểm quan sát, busy = 0 và done = 1, cho thấy Hardware Multiplier đã hoàn thành phép nhân gần nhất. Testbench ghi nhận LED\_DONE\_CYCLE = 49880, phù hợp với giao dịch SW trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/67.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_16\_sobel.}
+\end{figure}
+
+\textbf{Nhận xét:} Kết quả mô phỏng v2\_16\_sobel cho thấy toàn bộ 196 phần tử của ma trận output 14$\times$14 trùng khớp hoàn toàn với Golden Model, đạt PASS 196/196. Ma trận kết quả gồm 98 phần tử âm, 97 phần tử dương và một phần tử bằng 0; giá trị nhỏ nhất là -635, lớn nhất là 581 và tổng toàn ma trận bằng -777. Các thông số này đều đồng nhất với kết quả tham chiếu, xác nhận hệ thống xử lý chính xác các hệ số kernel âm và phép cộng dồn có dấu.
+
+Trong quá trình thực thi, CPU điều khiển 1764 phép nhân phần cứng và 10584 giao dịch MMIO trong tổng cộng 49880 chu kỳ. Output đầu tiên được ghi tại chu kỳ 261, output cuối tại chu kỳ 49869 và LED\_DONE tại chu kỳ 49880. Những mốc này phù hợp với các waveform đã kiểm chứng từ quá trình khởi động Multiplier đến ghi kết quả cuối và thông báo hoàn thành.
+\clearpage
+\textbf{v2\_16\_random:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/68.png}
+    \caption{Kết quả waveform 1 của v2\_16\_random.}
+\end{figure}
+
+Waveform thể hiện quá trình CPU điều khiển Hardware Multiplier IP thông qua MMIO trong test case v2\_16\_random.
+\begin{itemize}
+    \item[+] \textbf{Tại 295-305 ns:} CPU hoàn tất việc ghi hai toán hạng, gồm pixel 38 vào MUL\_A và hệ số kernel 69 vào MUL\_B. Đến 305 ns, hai toán hạng đã được chốt và FSM vẫn ở trạng thái ST\_IDLE.
+    \item[+] \textbf{Tại 315 ns:} CPU ghi giá trị 1 vào MUL\_CTRL, kích hoạt start\_req và accept\_start, yêu cầu thực hiện phép nhân.
+    \item[+] \textbf{Tại 325 ns:} FSM chuyển sang ST\_BUSY, chốt active\_pixel = 0x26 và active\_kernel = 0x45. Multiplier Core tạo kết quả tổ hợp 38 $\times$ 69 = 2622.
+    \item[+] \textbf{Tại 335 ns:} FSM chuyển sang ST\_DONE, done = 1 và reg\_result = 0x00000A3E, xác nhận kết quả phép nhân đã được lưu chính xác.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/69.png}
+    \caption{Kết quả waveform 2 của v2\_16\_random.}
+\end{figure}
+
+\textbf{Tại 2625 ns (cycles = 260):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x0000FD1D (64797) vào địa chỉ 0x00000200 trong Data Memory. Đây là phần tử đầu tiên Y[0,0] của ma trận output 14$\times$14 trong trường hợp ảnh 16$\times$16 và kernel Random 3$\times$3.
+
+Giá trị 64797 được hình thành từ quá trình CPU cộng dồn chín tích do Hardware Multiplier IP cung cấp, gồm các hệ số kernel dương và âm. Kết quả phù hợp với Golden Model, xác nhận CPU đã hoàn tất tính toán cửa sổ tích chập đầu tiên và lưu chính xác dữ liệu vào DMEM. Testbench ghi nhận lần ghi output đầu tiên tại chu kỳ 261, phù hợp với giao dịch SW đang quan sát trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{2_img/70.png}
+    \caption{Kết quả waveform 3 của v2\_16\_random.}
+\end{figure}
+
+\textbf{Tại 498.705 ns (cycles = 49868):} CPU thực hiện lệnh Store Word (o\_instr = 0x01A92023) với i\_lsu\_wren = 1, ghi dữ liệu 0x0000E2F8 (58104) vào địa chỉ 0x0000050C trong Data Memory. Đây là phần tử cuối cùng Y[13,13] của ma trận output 14$\times$14 đối với phép tích chập Random 3$\times$3 trên ảnh đầu vào 16$\times$16.
+
+Giá trị 58104 phù hợp với Golden Model, cho thấy CPU đã xử lý đến cửa sổ tích chập cuối cùng và ghi chính xác kết quả vào bộ nhớ. Testbench ghi nhận sự kiện ghi output cuối tại chu kỳ 49869, tương ứng với giao dịch SW đang quan sát trên waveform. Sau bước này, CPU tiếp tục thực hiện các lệnh kết thúc trước khi thông báo hoàn thành chương trình qua LED\_OUT.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.95\textwidth]{2_img/71.png}
+    \caption{Kết quả waveform 4 của v2\_16\_random.}
+\end{figure}
+
+\textbf{Tại 498.815 ns (cycles = 49879):} CPU thực hiện lệnh Store Word (o\_instr = 0x0062A223) với i\_lsu\_wren = 1, ghi dữ liệu 0x00000001 vào địa chỉ MMIO 0x40000004, tương ứng thanh ghi LED\_OUT. Giao dịch diễn ra sau khi CPU đã ghi phần tử output cuối cùng Y[13,13] = 58104 vào Data Memory tại 498.705 ns.
+
+Đồng thời, busy = 0 và done = 1 cho thấy Hardware Multiplier đã hoàn thành phép nhân gần nhất. Testbench ghi nhận LED\_DONE\_CYCLE = 49880, nhất quán với giao dịch Store trên waveform.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/72.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_16\_random.}
+\end{figure}
+
+\textbf{Nhận xét:} Kết quả mô phỏng v2\_16\_random cho thấy toàn bộ 196 phần tử của ma trận output 14$\times$14 được CPU RISC-V tính toán chính xác và trùng khớp hoàn toàn với Golden Model, đạt PASS 196/196. Ma trận gồm 196 phần tử dương, có giá trị nhỏ nhất bằng 11647, lớn nhất bằng 94010 và tổng toàn ma trận bằng 11266412. Các thống kê đều đồng nhất giữa kết quả CPU và dữ liệu tham chiếu, chứng minh hệ thống thực hiện đúng phép tích chập với kernel ngẫu nhiên chứa các hệ số dương và âm.
+
+Về quá trình thực thi, CPU điều khiển 1764 phép nhân phần cứng thông qua 10584 giao dịch MMIO và hoàn thành chương trình trong 49880 chu kỳ. Output đầu tiên được ghi tại chu kỳ 261, output cuối tại chu kỳ 49869 và LED\_DONE được ghi tại chu kỳ 49880. Các mốc này nhất quán với waveform của quá trình cấp toán hạng, thực hiện phép nhân, ghi output vào DMEM và thông báo hoàn thành chương trình.
+
+\textbf{Kết luận:} Implementation B đã được kiểm chứng trên 6 bộ dữ liệu Golden Model, bao gồm hai kích thước ảnh 8$\times$8 và 16$\times$16 cùng ba loại kernel Box, Sobel và Random. Kết quả đạt 696/696 phần tử output chính xác, không phát hiện pixel sai lệch trong các trường hợp kiểm thử. Các waveform cho thấy CPU RISC-V Single-cycle thực hiện đúng các giao dịch SW để nạp toán hạng và phát START, sử dụng LW để kiểm tra STATUS và đọc kết quả nhân, sau đó cộng dồn và lưu output vào DMEM. Quá trình thực thi kết thúc bằng lệnh SW ghi giá trị 1 vào thanh ghi LED\_OUT thông qua MMIO.
+
+Đối với ảnh 8$\times$8, hệ thống thực hiện 324 phép nhân phần cứng và hoàn thành sau 9192 chu kỳ. Khi tăng kích thước ảnh lên 16$\times$16, số phép nhân tăng lên 1764 và tổng thời gian thực thi đạt 49880 chu kỳ. Với cùng kích thước ảnh, ba kernel cho số chu kỳ bằng nhau do chương trình duy trì cùng trình tự điều khiển và số lần gọi Hardware Multiplier. Kết luận: Kết quả mô phỏng xác nhận tính đúng của chức năng của Implementation B trên cả sáu trường hợp kiểm thử, bao gồm khả năng xử lý hệ số kernel có dấu, giao tiếp MMIO, thực hiện phép nhân bằng phần cứng và ghi kết quả tích chập vào bộ nhớ.
+\subsubsection{Thống kê kết quả tổng hợp phần cứng.}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2_img/73.png}
+    \caption{Kết quả tổng hợp tại Fast Corner.}
+\end{figure}
+
+Kết quả cho thấy thiết kế single\_cycle có tổng cộng 57.729 standard-cell instances, với tổng diện tích cell là 189802.818 theo đơn vị diện tích của thư viện công nghệ.
+
+Trong đó, khối Instruction Memory (imem) có 196 cell, tương ứng diện tích 268.470; khối Hardware Multiplier (mul\_core\_u8s8\_s32) có 276 cell, tương ứng diện tích 525.654. Các thành phần này được giữ lại trong báo cáo phân cấp, trong khi diện tích tổng thể còn bao gồm CPU datapath, logic điều khiển, thanh ghi và hệ thống bộ nhớ.
+
+Kết quả cho thấy thiết kế đã được ánh xạ sang thư viện standard-cell tại Fast Corner. Diện tích của Hardware Multiplier nhỏ hơn đáng kể so với toàn bộ hệ thống, phù hợp với đặc điểm Implementation B chỉ sử dụng một bộ nhân phần cứng và giữ các vòng lặp tích chập ở phía CPU.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.8\textwidth]{2_img/74.png}
+    \caption{Kết quả tổng hợp tại Slow Corner.}
+\end{figure}
+
+Tại Slow Corner (PVT\_0P9V\_125C), Genus ghi nhận tổng cộng 44.424 standard-cell instances, với diện tích cell toàn thiết kế là 180135.230 theo đơn vị diện tích của thư viện công nghệ.
+
+Khối Hardware Multiplier (mul\_core\_u8s8\_s32) sử dụng 257 cell, tương ứng diện tích 489.744. So với Fast Corner, diện tích toàn thiết kế giảm khoảng 5,09\%, đồng thời số lượng cell giảm từ 57.729 xuống 44.424.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.42\textwidth]{2_img/75.png}
+    \caption{Kết quả QoR tại Fast Corner.}
+\end{figure}
+
+Nhận xét: QoR cho thấy thiết kế single\_cycle được tổng hợp với chu kỳ clock ràng buộc bằng 10000.0 theo đơn vị thời gian báo cáo. Nhóm đường thời gian impb\_clk có Critical Path Slack bằng 4828.0, Total Negative Slack bằng 0 và không có đường vi phạm ràng buộc thời gian.
+
+Thiết kế gồm 57.729 leaf instances, trong đó có 17.699 phần tử tuần tự và 40.030 phần tử tổ hợp. Tổng diện tích cell đạt 189802.818. Kết quả slack dương cho thấy các đường thời gian được báo cáo đáp ứng ràng buộc clock đã thiết lập.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.42\textwidth]{2_img/76.png}
+    \caption{Kết quả QoR tại Slow Corner.}
+\end{figure}
+
+Nhận xét: Tại Slow Corner (PVT\_0P9V\_125C), thiết kế được phân tích với cùng ràng buộc chu kỳ clock bằng 10000.0. Kết quả cho thấy Critical Path Slack chỉ còn 0.8, trong khi TNS vẫn bằng 0 và số đường vi phạm thời gian bằng 0.
+
+Thiết kế sử dụng 44.424 leaf instances, gồm 17.276 phần tử tuần tự và 27.148 phần tử tổ hợp, với tổng diện tích cell bằng 180135.230. So với Fast Corner, biên an toàn thời gian giảm rất mạnh, cho thấy thiết kế gần chạm giới hạn timing tại ràng buộc clock đang xét.
+\clearpage
+
+\subsection{Implementation C.}
+\subsubsection{Phương pháp kiểm chứng và dạng sóng mô tả.}
+Implementation C tích hợp bộ tăng tốc conv\_3x3\_accel vào CPU RISC-V single-cycle qua vùng MMIO 0x4000\_0200-0x4000\_0224. CPU lần lượt ghi kích thước ảnh, nạp 9 hệ số kernel và H $\times$ W pixel, ghi START, đọc lặp CONV\_STATUS cho đến khi DONE rồi đọc lại H\_out $\times$ W\_out kết quả từ OUT\_DATA vào DMEM tại 0x300. Sau khi đọc xong, CPU ghi 0x3FF vào LED\_OUT. Trong lúc BUSY, FSMD tự điều khiển 4 vòng lặp, sinh địa chỉ, nhân và cộng dồn. Mỗi pixel đầu ra tốn 9 chu kỳ ở S\_MAC và 1 chu kỳ ở S\_STORE. Các mốc 10 ns là chu kỳ clock testbench ở RTL simulation, không phải dữ liệu PVT/Fmax của Genus.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X c}
+        \toprule
+        \textbf{Model} & \textbf{Y[0,0]} & \textbf{Y cuối} & \textbf{End-to-end (cycles)} & \textbf{Compute (cycles)} & \textbf{MMIO W/R} & \textbf{Đối chiếu} \\
+        \midrule
+        \texttt{v2\_8\_box}     & 1.179  & 1.320  & 1.121 & 361   & 185 / 158 & 36/36 PASS \\
+        \texttt{v2\_8\_sobel}   & $-29$  & 488    & 1.121 & 361   & 185 / 158 & 36/36 PASS \\
+        \texttt{v2\_8\_random}  & 49.272 & 74.226 & 1.121 & 361   & 185 / 158 & 36/36 PASS \\
+        \texttt{v2\_16\_box}    & 1.248  & 1.027  & 5.040 & 1.961 & 729 / 851 & 196/196 PASS \\
+        \texttt{v2\_16\_sobel}  & 154    & 350    & 5.040 & 1.961 & 729 / 851 & 196/196 PASS \\
+        \texttt{v2\_16\_random} & 64.797 & 58.104 & 5.040 & 1.961 & 729 / 851 & 196/196 PASS \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Kết quả kiểm chứng chức năng và đo lường 6 Golden model của Implementation C.}
+    \label{tab:impC_verification_perf}
+\end{table}
+
+Tổng hợp: 3 $\times$ 36 + 3 $\times$ 196 = 696 phần tử output đều đúng (696/696). Cả 6 lần mô phỏng chỉ phát đúng 1 xung START và trạng thái cuối ERR, DONE, BUSY = 010. Số chu kỳ giống nhau giữa các kernel cùng kích thước vì thời gian của IP chỉ phụ thuộc kích thước ảnh, không phụ thuộc giá trị hệ số. Điều này khác Implementation A, nơi phép nhân shift-add có số vòng phụ thuộc hệ số.
+
+\textbf{v2\_8\_box.}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/115.png}
+    \caption{Kết quả waveform 1 của v2\_8\_box.}
+\end{figure}
+
+Waveform thể hiện quá trình CPU cấu hình accelerator qua MMIO:
+\begin{itemize}
+    \item Tại 55 ns: CPU thực hiện lệnh \texttt{SW} (\texttt{o\_instr} = 0x0134A423) với \texttt{mem\_wren} = 1, ghi $W = 8$ vào \texttt{IMG\_WIDTH} tại 0x4000\_0208.
+    \item Tại 65 ns: CPU ghi $H = 8$ vào \texttt{IMG\_HEIGHT} tại 0x4000\_020C. Các lệnh \texttt{LW}/\texttt{SW} tới vùng 0x4000\_xxxx được bộ giải mã địa chỉ định tuyến đúng thanh ghi trong cùng một chu kỳ, \texttt{mem\_wren} chỉ lên 1 ở các lệnh \texttt{SW}.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/116.png}
+    \caption{Kết quả waveform 2 của v2\_8\_box: điều khiển MMIO cho Implementation C.}
+\end{figure}
+
+Waveform thể hiện toàn bộ phiên chạy của accelerator:
+\begin{itemize}
+    \item Tại 4\,995 ns (chu kỳ 499): CPU ghi 1 vào \texttt{CONV\_CTRL}, \texttt{o\_conv\_start} lên 1 trong đúng 1 chu kỳ.
+    \item Tại 5\,005 ns: \texttt{busy} = 1, state chuyển từ \texttt{S\_IDLE} sang \texttt{S\_MAC} (= 1), \texttt{width\_q} chốt bằng 8. Cặp $(k_r, k_c)$ đếm từ $(0,0)$ đến $(2,2)$ trong 9 chu kỳ, \texttt{accum} cộng dồn 9 tích.
+    \item Tại khoảng 5\,105 ns: sau chu kỳ \texttt{S\_STORE} đầu tiên, \texttt{out\_data} = 1179 = $Y[0,0]$. \texttt{out\_idx} tăng thêm 1 sau mỗi 10 chu kỳ.
+    \item Tại 5\,605, 6\,205, 6\,805, 7\,405 và 8\,005 ns: $r$ tăng từ 1 đến 5. Mỗi hàng gồm $6$ pixel $\times$ 10 chu kỳ = 600 ns, khớp 6 hàng output.
+    \item Tại 8\,615 ns (Marker 3): \texttt{out\_idx} = 36, state = \texttt{S\_DONE} (= 3), \texttt{busy} = 0, \texttt{done} = 1. Compute latency $= 8\,615 - 5\,005 = 3\,610$ ns $= 361$ chu kỳ (360 chu kỳ tính toán và 1 chu kỳ \texttt{S\_DONE}).
+    \item Sau 8\,665 ns: \texttt{out\_addr} tăng 0, 1, 2, \ldots{} và \texttt{out\_data} trả về kết quả tương ứng. Cuối cùng \texttt{o\_led\_out} = 0x0000\_03FF tại 11\,215 ns.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.6\textwidth]{2_img/114.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_8\_box.}
+\end{figure}
+
+Nhận xét: Ma trận output $6 \times 6$ do accelerator tạo ra trùng khớp hoàn toàn với Golden Model, đạt 36/36 pixel chính xác. Hệ thống tốn 1\,121 chu kỳ end-to-end (11\,210 ns) và 361 chu kỳ compute (3\,610 ns), với 343 truy cập MMIO (185 ghi, 158 đọc). Phân rã theo chương trình hợp ngữ: cấu hình 57 chu kỳ, nạp kernel 54, nạp ảnh 386, polling 366, đọc kết quả 254 và kết thúc 2 (tổng 1\,121). Polling gồm 122 lần đọc \texttt{CONV\_STATUS}: \texttt{DONE} bật tại 8\,615 ns và vòng poll (3 lệnh mỗi vòng) nhìn thấy tại 8\,635 ns, tức trễ phát hiện khoảng 2 chu kỳ. Số lần đọc 158 = 122 lần poll + 36 lần đọc \texttt{OUT\_DATA}, khớp số liệu testbench.
+
+Kết luận: Implementation C vượt qua kiểm chứng chức năng với kernel Box.
+
+\textbf{v2\_8\_sobel:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/118.png}
+    \caption{Kết quả waveform 1 của v2\_8\_sobel.}
+\end{figure}
+
+Tại 55 ns và 65 ns: CPU ghi $W = 8$ và $H = 8$ vào \texttt{IMG\_WIDTH} và \texttt{IMG\_HEIGHT}, giống v2\_8\_box.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/119.png}
+    \caption{Kết quả waveform 2 của v2\_8\_sobel: điều khiển MMIO cho Implementation C.}
+\end{figure}
+
+\begin{itemize}
+    \item Tại 4\,995 ns: CPU ghi START; tại 8\,615 ns: \texttt{done} = 1, \texttt{busy} = 0.
+    \item Khác với Box, \texttt{cur\_kernel\_s8} mang các giá trị âm (0xFF $= -1$, 0xFE $= -2$) và \texttt{mul\_prod\_32} nhận giá trị âm. \texttt{accum} vẫn cộng dồn đúng nhờ lõi nhân \texttt{mul\_core\_u8s8\_s32} xử lý dấu.
+\end{itemize}
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.7\textwidth]{2_img/117.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_8\_sobel.}
+\end{figure}
+
+Nhận xét: $Y[0,0] = -29$, $Y[5,5] = 488$, đạt 36/36 pixel khớp Golden Model trong 1\,121 chu kỳ. Kernel Sobel-X có hệ số âm cho kết quả đúng, chứng minh đường xử lý có dấu của IP. Timing giống hệt Box vì thời gian chạy của accelerator chỉ phụ thuộc kích thước ảnh, không phụ thuộc giá trị hệ số.
+
+\textbf{v2\_8\_random:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/121.png}
+    \caption{Kết quả waveform 1 của v2\_8\_random.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/122.png}
+    \caption{Kết quả waveform 2 của v2\_8\_random: điều khiển MMIO cho Implementation C.}
+\end{figure}
+
+\begin{itemize}
+    \item Kernel ngẫu nhiên $\begin{bmatrix} 69 & 58 & 28 \\ -62 & 126 & 110 \\ 81 & -84 & 103 \end{bmatrix}$ gồm cả hệ số dương lớn và hệ số âm.
+    \item Mốc \texttt{START}/\texttt{DONE} giữ nguyên 4\,995/8\,615 ns, tổng 1\,121 chu kỳ.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.7\textwidth]{2_img/120.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_8\_random.}
+\end{figure}
+
+Nhận xét: $Y[0,0] = 49\,272$, $Y[5,5] = 74\,226$, đạt 36/36 pixel khớp Golden Model. Giá trị lớn nhất lên tới 100\,413 (vượt 16 bit) vẫn đúng, xác nhận thanh ghi tích lũy 32 bit có dấu hoạt động chính xác. Khác với Implementation A, thời gian chạy của C không tăng khi hệ số lớn.
+
+\textbf{v2\_16\_box:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/124.png}
+    \caption{Kết quả waveform 1 của v2\_16\_box.}
+\end{figure}
+
+\begin{itemize}
+    \item Tại 16\,995 ns (chu kỳ 1\,699): CPU ghi START sau khi cấu hình $W = H = 16$; \texttt{width\_q} = 16, $r$ chạy từ 0 đến 13.
+    \item Tại 36\,615 ns (Marker 1): \texttt{done} = 1, \texttt{busy} = 0. Compute latency $= 36\,615 - 17\,005 = 19\,610$ ns $= 1\,961$ chu kỳ $= 196 \times 10 + 1$.
+    \item Số lần poll \texttt{DONE} là 655 (1\,965 chu kỳ); đọc kết quả mất $196 \times 7 + 2 = 1\,374$ chu kỳ. Tổng cộng 5\,040 chu kỳ với 729 lần ghi và 851 lần đọc MMIO.
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/125.png}
+    \caption{Kết quả waveform 2 của v2\_16\_box: điều khiển MMIO cho Implementation C.}
+\end{figure}
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.7\textwidth]{2_img/123.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_16\_box.}
+\end{figure}
+
+Nhận xét: $Y[0,0] = 1\,248$, $Y[13,13] = 1\,027$, đạt 196/196 pixel khớp Golden Model. Ảnh $16 \times 16$ có $H \cdot W$ gấp 4 lần ảnh $8 \times 8$ nhưng end-to-end chỉ tăng từ 1\,121 lên 5\,040 chu kỳ (khoảng 4,5 lần), vì thời gian tính tăng theo $N_{out}$ (36 lên 196, khoảng 5,4 lần) còn thời gian nạp ảnh tăng theo $H \cdot W$ (gấp 4 lần).
+
+\textbf{v2\_16\_sobel:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/127.png}
+    \caption{Kết quả waveform 1 của v2\_16\_sobel.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/128.png}
+    \caption{Kết quả waveform 2 của v2\_16\_sobel: điều khiển MMIO cho Implementation C.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.7\textwidth]{2_img/126.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_16\_sobel.}
+\end{figure}
+
+Nhận xét: Mốc \texttt{START}/\texttt{DONE} vẫn là 16\,995/36\,615 ns, tổng 5\,040 chu kỳ. $Y[0,0] = 154$, $Y[13,13] = 350$, đạt 196/196 pixel khớp Golden Model với kernel có hệ số âm.
+
+\textbf{v2\_16\_random:}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/130.png}
+    \caption{Kết quả waveform 1 của v2\_16\_random.}
+\end{figure}
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{2_img/131.png}
+    \caption{Kết quả waveform 2 của v2\_16\_random: điều khiển MMIO cho Implementation C.}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.7\textwidth]{2_img/129.png}
+    \caption{Kết quả tổng hợp trên terminal của v2\_16\_random.}
+\end{figure}
+
+Nhận xét: $Y[0,0] = 64\,797$, $Y[13,13] = 58\,104$, đạt 196/196 pixel khớp Golden Model; mốc timing và số truy cập MMIO giống hai test còn lại của ảnh $16 \times 16$, xác nhận thời gian chạy của Implementation C không phụ thuộc giá trị dữ liệu.
+\clearpage
+\subsubsection{Thống kê kết quả tổng hợp phần cứng.}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.8\textwidth]{2_img/132.png}
+    \caption{Kết quả báo cáo diện tích tại Fast Corner.}
+\end{figure}
+
+Tại Fast Corner (PVT\_1P1V\_0C), thiết kế \texttt{single\_cycle} có 57\,774 leaf instance và tổng diện tích cell 245\,688,696 theo đơn vị diện tích của thư viện công nghệ. Lõi nhân \texttt{mul\_core\_u8s8\_s32} nằm trong \texttt{u\_conv\_accel} được giữ lại trong báo cáo phân cấp, và thiết kế chỉ có đúng một bộ nhân phần cứng, phù hợp yêu cầu Milestone 1.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.8\textwidth]{2_img/135.png}
+    \caption{Kết quả báo cáo diện tích tại Slow Corner.}
+\end{figure}
+
+Tại Slow Corner (PVT\_0P9V\_125C), tổng số cell là 83\,354 và diện tích cell là 266\,526,021. So với Fast Corner, diện tích tăng khoảng 8,5\% và số cell tăng từ 57\,774 lên 83\,354, chủ yếu ở phần tổ hợp (31\,595 lên 57\,175), có thể do công cụ dùng thêm cell để cố cải thiện timing ở góc chậm.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.9\textwidth]{2_img/133.png}
+    \caption{Kết quả QoR tại Fast Corner.}
+\end{figure}
+
+Nhận xét: Chu kỳ clock ràng buộc là 10\,000 ps, Critical Path Slack bằng $+5\,207{,}6$ ps, TNS bằng 0 và không có đường vi phạm. Thiết kế gồm 26\,179 phần tử tuần tự và 31\,595 phần tử tổ hợp.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.9\textwidth]{2_img/136.png}
+    \caption{Kết quả QoR tại Slow Corner.}
+\end{figure}
+
+Nhận xét: Tại Slow Corner, Critical Path Slack bằng $-940{,}2$ ps, TNS bằng $-7\,094\,307{,}9$ ps và có 19\,844 đường vi phạm. Thiết kế không đạt ràng buộc 100 MHz ở góc này.
+\clearpage
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.9\textwidth]{2_img/134.png}
+    \caption{Đường truyền tới hạn tại Fast Corner.}
+\end{figure}
+
+Tại Fast Corner, đường tới hạn đi từ \texttt{u\_datapath\_pc\_reg[5]/CK} qua khối \texttt{imem} đến \texttt{register\_file\_registers\_reg[29][13]/D}, đạt yêu cầu (MET) với slack $+5\,208$ ps. Tổng trễ đường dữ liệu là 4\,662 ps, setup là 31 ps, suy ra $T_{min} \approx 4\,693$ ps và $F_{max} \approx 213$ MHz (khoảng 209 MHz nếu tính cả uncertainty 100 ps).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=.9\textwidth]{2_img/137.png}
+    \caption{Đường truyền tới hạn tại Slow Corner.}
+\end{figure}
+
+Tại Slow Corner, đường tới hạn đi từ \texttt{u\_datapath\_pc\_reg[3]/CK} đến \texttt{register\_file\_registers\_reg[31][31]/D}, vi phạm setup $-940$ ps. Tổng trễ đường dữ liệu là 10\,765 ps, setup là 75 ps, suy ra $T_{min} \approx 10\,840$ ps và $F_{max} \approx 92$ MHz (khoảng 91 MHz nếu tính cả uncertainty).
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|l|c|c|l|}
+        \hline
+        \textbf{Thông số} & \textbf{Fast} & \textbf{Slow} & \textbf{Nhận xét} \\
+        \hline
+        Operating condition & PVT\_1P1V\_0C & PVT\_0P9V\_125C & Điện áp, nhiệt độ khác nhau \\
+        \hline
+        Clock period & 10\,000 ps & 10\,000 ps & Cùng mục tiêu 100 MHz \\
+        \hline
+        Data path delay & 4\,662 ps & 10\,765 ps & Slow chậm hơn khoảng 2,3 lần \\
+        \hline
+        Setup time & 31 ps & 75 ps & \\
+        \hline
+        Slack & $+5\,208$ ps & $-940$ ps & Slow vi phạm setup \\
+        \hline
+        Leaf instance & 57\,774 & 83\,354 & \\
+        \hline
+        Sequential / Combinational & 26\,179 / 31\,595 & 26\,179 / 57\,175 & Số FF không đổi \\
+        \hline
+        Total cell area & 245\,688,696 & 266\,526,021 & Slow lớn hơn 8,5\% \\
+        \hline
+        $F_{max}$ ước tính & $\approx 213$ MHz & $\approx 92$ MHz & \\
+        \hline
+    \end{tabular}
+    \caption{So sánh timing và tài nguyên của Implementation C ở hai corner.}
+\end{table}
+
+Số phần tử tuần tự tăng từ 17\,699 (Implementation B, Fast Corner) lên 26\,179, tức thêm khoảng 8\,480 flip-flop. Con số này khớp với bộ nhớ cục bộ của accelerator: \texttt{img\_mem} $256 \times 8 = 2\,048$ bit, \texttt{out\_mem} $196 \times 32 = 6\,272$ bit, \texttt{ker\_mem} $9 \times 8 = 72$ bit, cộng các bộ đếm và con trỏ địa chỉ. Như vậy chi phí tài nguyên chính của Implementation C nằm ở bộ nhớ cục bộ, không phải ở bộ nhân.
+
+% So với Implementation B, Implementation C đạt timing ở Fast Corner nhưng không đạt ràng buộc 100 MHz ở Slow Corner (B còn slack $+0{,}8$ ps). Khi triển khai trên kit DE10, thiết kế chạy với clock 25 MHz chia từ 50 MHz (\texttt{de10\_top.sv}) nên vẫn thỏa timing; nếu muốn đạt ràng buộc ở Slow Corner thì cần giảm tần số xuống khoảng 90 MHz hoặc tối ưu đường tới hạn.
+
+\subsection{So sánh kiến trúc và đánh giá định lượng.}
+Phần này tổng hợp toàn bộ số liệu kiểm chứng chức năng, chu kỳ thực thi mô phỏng RTL (ở tần số tham chiếu $100\text{ MHz}$, chu kỳ $10\text{ ns}$) và kết quả tổng hợp phần cứng trên Cadence Genus của ba phương án Implementation A, Implementation B và Implementation C được triển khai trên cùng nền tảng CPU RISC-V Single-cycle và bộ dữ liệu kiểm thử chuẩn ($8\times 8$ và $16\times 16$ với ba bộ lọc box, sobel, random), từ đó phân tích nguyên nhân vi kiến trúc dẫn đến sự khác biệt về hiệu năng và tài nguyên. 
+
+\begin{table}[htbp]
+\centering
+\fontsize{8.5}{10.2}\selectfont
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\label{tab:arch_comparison_summary}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tiêu chí đánh giá} &
+\textbf{Implementation A: Thuần phần mềm} &
+\textbf{Implementation B: CPU RISC-V + Một bộ nhân} &
+\textbf{Implementation C: CPU RISC-V + Bộ tăng tốc $3\times 3$ } \\
+\midrule
+
+\textbf{Bộ xử lý} &
+Single-cycle RISC-V &
+Single-cycle RISC-V &
+Single-cycle RISC-V \\
+\addlinespace[2.5pt]
+
+\textbf{Phần mềm trên CPU} &
+Hợp ngữ RISC-V (59 lệnh máy, gồm hàm nhân \texttt{mul\_u8s8} 18 lệnh) &
+Hợp ngữ RISC-V (điều khiển 4 vòng lặp + hàm \texttt{mul\_hw\_mmio} 12 lệnh) &
+Hợp ngữ RISC-V (52 lệnh điều phối nạp dữ liệu, cấu hình, \texttt{START} và đọc kết quả) \\
+\addlinespace[2.5pt]
+
+\textbf{Số bộ nhân phần cứng chuyên dụng} &
+\text{0}, nhân bằng dịch và cộng shift-add &
+\text{1}, \texttt{mul\_core\_u8s8\_s32} &
+\text{1}, \texttt{mul\_core\_u8s8\_s32} tích hợp trong \texttt{conv\_3x3\_accel} \\
+\addlinespace[2.5pt]
+
+\textbf{Khối điều khiển vòng lặp tích chập} &
+CPU (4 vòng \texttt{blt} lồng nhau) &
+CPU (4 vòng \texttt{blt} lồng nhau) &
+\text{Phần cứng FSMD 4 trạng thái} (\texttt{S\_IDLE}, \texttt{S\_MAC}, \texttt{S\_STORE}, \texttt{S\_DONE}) \\
+\addlinespace[2.5pt]
+
+\textbf{Khối tạo địa chỉ ảnh \& kernel} &
+CPU (cập nhật con trỏ \texttt{a2}, \texttt{a3}, \texttt{s11} và bù $W-3$) &
+CPU (cập nhật con trỏ trong phần mềm) &
+\text{Phần cứng} (mạng cộng tuyến tính \texttt{img\_row\_base}, \texttt{img\_kr\_offset}, \texttt{(kr<<1)+kr+kc}) \\
+\addlinespace[2.5pt]
+
+\textbf{Khối thực hiện cộng dồn (\texttt{acc})} &
+CPU (thanh ghi \texttt{s7}, lệnh \texttt{add}) &
+CPU (thanh ghi \texttt{s10}, lệnh \texttt{add}) &
+\text{Bộ cộng dồn phần cứng 32-bit} \\
+\addlinespace[2.5pt]
+
+\textbf{Số truy cập MMIO của CPU} &
+Chỉ GPIO/LED: \text{1} lần ghi \texttt{LED\_OUT} (\texttt{GPIO\_IN} không đọc) &
+\text{Ảnh $8\times 8$:} \text{1.944} truy cập Multiplier IP ($324 \times 6$) + 1 ghi \texttt{LED\_OUT}\newline
+\text{Ảnh $16\times 16$:} \text{10.584} truy cập Multiplier IP ($1.764 \times 6$) + 1 ghi \texttt{LED\_OUT} &
+\text{Ảnh $8\times 8$:} \text{343} truy cập Accelerator (185 W / 158 R) + 1 ghi \texttt{LED\_OUT}\newline
+\text{Ảnh $16\times 16$:} \text{1.580} truy cập Accelerator (729 W / 851 R) + 1 ghi \texttt{LED\_OUT} \\
+\addlinespace[2.5pt]
+
+\textbf{Độ trễ tính toán thuần (Compute cycles)} &
+\text{Ảnh $8\times 8$:} 8.549 (\texttt{box}/\texttt{sobel}); 20.573 (\texttt{random})\newline
+\text{Ảnh $16\times 16$:} 46.501 (\texttt{box}/\texttt{sobel}); 111.965 (\texttt{random}) &
+\text{Ảnh $8\times 8$:} \text{9.160} (cả 3 kernel)\newline
+\text{Ảnh $16\times 16$:} \text{49.848} (cả 3 kernel) &
+\text{Ảnh $8\times 8$:} \text{361} ($36\times 10 + 1$, cả 3 kernel)\newline
+\text{Ảnh $16\times 16$:} \text{1.961} ($196\times 10 + 1$, cả 3 kernel) \\
+\addlinespace[2.5pt]
+
+\textbf{Tổng chu kỳ toàn trình (End-to-end cycles)} &
+\text{Ảnh $8\times 8$:} 8.571 (\texttt{box}/\texttt{sobel}); 20.595 (\texttt{random})\newline
+\text{Ảnh $16\times 16$:} 46.523 (\texttt{box}/\texttt{sobel}); 111.987 (\texttt{random}) &
+\text{Ảnh $8\times 8$:} \text{9.192} (cả 3 kernel)\newline
+\text{Ảnh $16\times 16$:} \text{49.880} (cả 3 kernel) &
+\text{Ảnh $8\times 8$:} \text{1.121} (cả 3 kernel)\newline
+\text{Ảnh $16\times 16$:} \text{5.040} (cả 3 kernel) \\
+\addlinespace[2.5pt]
+
+\textbf{Hệ số tăng tốc End-to-end} &
+$1{,}00\times$ (mốc chuẩn phần mềm) &
+$0{,}93\times$ (\texttt{box}/\texttt{sobel}); \text{$2{,}24\times$ -- $2{,}25\times$} (\texttt{random}) &
+\text{Ảnh $8\times 8$:} \text{$7{,}65\times$} (\texttt{box}/\texttt{sobel}); \text{$18{,}37\times$} (\texttt{random})\newline
+\text{Ảnh $16\times 16$:} \text{$9{,}23\times$} (\texttt{box}/\texttt{sobel}); \text{$22{,}22\times$} (\texttt{random}) \\
+\addlinespace[2.5pt]
+
+\textbf{Tài nguyên \& Diện tích phần cứng} &
+\text{Fast ($1{,}1\text{V}, 0^\circ\text{C}$):} 118 cell (60 FF, 58 comb), $467{,}856\ \mu\text{m}^2$\newline
+\text{Slow ($0{,}9\text{V}, 125^\circ\text{C}$):} 117 cell (60 FF, 57 comb), $467{,}856\ \mu\text{m}^2$ &
+\text{Fast ($1{,}1\text{V}, 0^\circ\text{C}$):} 57.729 cell (17.699 FF, 40.030 comb), \text{$189.802{,}818\ \mu\text{m}^2$} (riêng lõi nhân: 276 cell, $525{,}654\ \mu\text{m}^2$)\newline
+\text{Slow ($0{,}9\text{V}, 125^\circ\text{C}$):} 44.424 cell (17.276 FF, 27.148 comb), \text{$180.135{,}230\ \mu\text{m}^2$} &
+\text{Fast ($1{,}1\text{V}, 0^\circ\text{C}$):} 57.774 cell (26.179 FF, 31.595 comb), \text{$245.688{,}696\ \mu\text{m}^2$} ($+29{,}4\%$ so với B)\newline
+\text{Slow ($0{,}9\text{V}, 125^\circ\text{C}$):} 83.354 cell (26.179 FF, 57.175 comb), \text{$266.526{,}021\ \mu\text{m}^2$} ($+48{,}0\%$ so với B) \\
+\addlinespace[2.5pt]
+
+\textbf{Mức độ sẵn sàng của CPU khi tính tích chập} &
+\text{Không:} CPU bị chiếm dụng $100\%$ cho điều khiển, nhân và cộng &
+\text{Thấp:} CPU liên tục bận duyệt vòng lặp, tính địa chỉ và polling từng phép nhân &
+\text{Cao sau \texttt{START}:} CPU hoàn toàn rảnh trong suốt 361 hoặc 1.961 chu kỳ \texttt{BUSY = 1} \\
+\addlinespace[2.5pt]
+
+\textbf{Tính đúng đắn chức năng (6 test case)} &
+\text{PASS} (696/696 pixel khớp Golden Model) &
+\text{PASS} (696/696 pixel khớp Golden Model) &
+\text{PASS} (696/696 pixel khớp Golden Model) \\
+\bottomrule
+\end{tabularx}
+\caption{Bảng đối chiếu tổng hợp ba kiến trúc triển khai.}
+\end{table}

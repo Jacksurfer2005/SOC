@@ -1,0 +1,278 @@
+\section{Phân tích thuật toán và phân chia phần cứng/phần mềm.}
+\subsection{Tổng quan thuật toán tích chập $3 \times 3$.}
+Bài toán sử dụng một kernel $3 \times 3$ trượt trên ảnh đầu vào với bước trượt bằng 1 và không thêm padding. Tại mỗi vị trí, chín pixel trong cửa sổ được nhân với chín hệ số tương ứng rồi cộng lại để tạo một phần tử đầu ra.
+\begin{equation}
+    Y[r,c]=\sum_{k_r=0}^{2}\sum_{k_c=0}^{2}\ I[r+k_r,\ c+k_c]K[k_r,\ k_c]
+    \label{eq:1}
+\end{equation}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/1_1.png}
+    \caption{Cửa sổ dữ liệu dùng để tính một output.}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Thành phần} & \textbf{Kiểu dữ liệu} & \textbf{Ý nghĩa} \\
+        \midrule
+        \texttt{I} & Unsigned 8-bit & Pixel trong khoảng $0$ đến $255$ \\
+        \texttt{K} & Signed 8-bit & Hệ số trong khoảng $-128$ đến $127$ \\
+        \texttt{acc} và \texttt{Y} & Signed 32-bit & Tổng và output là số có dấu $-2^{31}$ đến $2^{31} - 1$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Đặc tả kiểu dữ liệu và miền giá trị của các thành phần tích chập $3 \times 3$.}
+    \label{tab:data_types}
+\end{table}
+
+Đầu ra có (H - 2)(W - 2) phần tử nên mỗi phần tử cần 9 phép nhân. Vì vậy ảnh $8 \times 8$ cho 36 output và 324 phép nhân, ảnh $16 \times 16$ cho 196 output và 1.764 phép nhân. Với cách cộng dồn từ acc = 0, mã C dưới đây thực hiện 9 lần cập nhật acc cho mỗi output.
+Biên của tổng là $9 \times 255 \times (-128) = -293.760$ đến $9 \times 255 \times 127 = 291.465$. 
+
+Do đó acc 32-bit có dấu đủ chứa kết quả trong miền dữ liệu của đề tài.
+\subsection{Luồng dữ liệu và sự phụ thuộc của dữ liệu.}
+Số thứ tự trong chú thích trong đoạn code quy định thứ tự Operation thực hiện, xem code~(\ref{code:1}).
+
+Các mảng khởi tạo trong thuật toán Convolution $3 \times 3$ trên được xếp theo hàng và địa chỉ được tính là chỉ số index theo công thức dưới. Công thức này dùng để chuyển dạng ma trận 2D thành 1D để lưu trữ dữ liệu và thực hiện tính toán sử dụng trong thuật toán Conv $3 \times 3$ trên phần mềm.
+\begin{equation}
+    \text{Index} = \text{Row} \times \text{Width} + \text{Column}
+\end{equation}
+
+\begin{itemize}
+    \item[+] Địa chỉ phần tử ảnh là \texttt{(r + kr)W + c + kc}.  
+    \item[+] Địa chỉ hệ số là \texttt{3kr + kc}.
+    \item[+] Chỉ số output là \texttt{r(W - 2) + c}. 
+    \item[+] Câu lệnh \texttt{acc += pix * coef} gồm OP 13 tính tích và OP 14 cộng dồn. OP 20 là điểm kết thúc hàm void tại dấu đóng ngoặc. ImpA thực hiện phép nhân bằng routine shift-add trong hợp ngữ.
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{Vòng for} & \textbf{Khởi tạo} & \textbf{Kiểm tra} & \textbf{Cập nhật} \\
+        \midrule
+        \texttt{r}  & 2: $r = 0$  & 3: $r < H - 2$ & 19: \texttt{r++}  \\
+        \texttt{c}  & 4: $c = 0$  & 5: $c < W - 2$ & 18: \texttt{c++}  \\
+        \texttt{kr} & 7: $kr = 0$ & 8: $kr < 3$    & 16: \texttt{kr++} \\
+        \texttt{kc} & 9: $kc = 0$ & 10: $kc < 3$   & 15: \texttt{kc++} \\
+        \bottomrule
+    \end{tabular}
+    \caption{Cấu trúc các vòng lặp \texttt{for} trong thuật toán tích chập 2D $3 \times 3$.}
+    \label{tab:for_loops}
+\end{table}
+
+\textbf{CFG của vòng lặp}.%, hình~(\ref{fig:1}).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/1_2.png}
+    \caption{Áp dụng cùng một mẫu vòng lặp CFG cho r, c, kr và kc.}
+    \label{fig:1}
+\end{figure}
+\clearpage
+\textbf{CFG đầy đủ và thứ tự thực hiện}.%, hình~(\ref{fig:2}).
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/1_3.png}
+    \caption{CFG đầy đủ gồm 20 operation của mã C.}
+    \label{fig:2}
+\end{figure}
+
+Theo hình~(\ref{fig:2}). Hai vòng r, c chọn vị trí output. Hai vòng kr, kc duyệt 9 cặp dữ liệu trong cửa sổ trượt qua ảnh. Chỉ khi kr đã đủ 3 hàng, luồng điều khiển mới chuyển từ 8 sang 17 để ghi kết quả cho một pixel ở đầu ra. 
+
+Khi kr chưa đủ 3 hàng, tiếp tục duyệt cột kc trong ma trận Kernel, lúc này nếu kc chưa đủ 3 cột thì bắt đầu tính pix, pix lấy dữ liệu từ địa chỉ ảnh img được tính bằng index, lưu vào pix, tương tự với biến cof, cũng trỏ tới địa chỉ index có trong ma trận ker để lấy giá trị lưu vào coef. Sau khi có được hai giá trị pix và coef, tới operation (13) ta thực hiện lấy pix nhân với coef lưu vào biến trung gian p. Tiếp tục tới operation (14) để cộng tích lũy vào biến acc, tăng biến duyệt cột lên 1 đơn vị sau đó quay về operation (10) để tiếp tục vòng lặp duyệt cột để tính tiếp chu trình.
+
+Khi lặp kc đủ (tức kc < 3: Sai) sẽ dẫn tới OP (16) là lặp kr duyệt hàng, khi duyệt hàng đủ sẽ quay về OP (17) tính được một output[…] = acc đã tích lũy đủ 9 tích.
+
+Sau đó lặp duyệt từng cột c output để chuyển sang vị trí output khác để tính, sau khi duyệt hết cột c, thì chuyển sang OP(19) tăng hàng lên để xét output khác. Khi quét xét điều kiện ở OP(3) quét đủ hết hàng, thì xuống node (20) kết thúc hàm.
+
+Sau output cuối, nhánh sai tại OP (3) dẫn tới nút (20). DFG của phép nhân và cộng dồn.
+\clearpage
+\textbf{DFG của phép nhân và cộng dồn}.%, hình~(\ref{fig:3}).
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.7\textwidth]{2_img/1_4.png}
+    \caption{Phụ thuộc dữ liệu trong phần tính giá trị output.}
+    \label{fig:3}
+\end{figure}
+
+Nhận xét: Từ hình~(\ref{fig:3}), xuất phát ở nút trung tâm OP (14) thì ta thấy để tính được acc = acc + p, cần phụ thuộc nhiều đường dữ liệu khác nhau:
+\begin{itemize}
+    \item[+] Đầu tiên, OP (14) kết quả lần tính acc tích lũy lần sau phụ thuộc vào lần tích lũy trước. Mặt khác, ở những lần tính ban đầu và những lần tính của các pixel ouput mới tiếp theo ở hàng và cột khác thì biến acc cũng phải được clear và được set về 0, do đó nó cũng phụ thuộc vào OP (6). Sau đó để có được giá trị p ta phụ thuộc các giá trị từ các nhánh của operatioin từ (11) và (12), OP (11), (12) phụ thuộc vào các tham số hàm ban đầu lấy từ OP (1).
+    \item[+] Sau khi tính tích lũy được ở biến acc và tích lũy đủ chín lần thì ta chuyển, lưu biến này vào out[r,c] ở hàng r và cột c, ta được một pixel output sau mỗi lần như vậy. Operation làm điều đó là operation (17) và nó phụ thuộc vào OP (14). OP (17) cũng phụ thuộc vào các giá trị ban đầu được lấy từ OP (1) như W và out. 
+\end{itemize}
+
+\textbf{Lưu ý:} các biến r và c OP (17) cũng phụ thuộc, tuy nhiên nó là các biến chỉ số, biến đếm để duyệt chứ không phải là biến dữ liệu nên ta sẽ xét riêng nó ở các sơ đồ phần kế tiếp bên dưới.
+\clearpage
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l X X l}
+        \toprule
+        \textbf{Operation} & \textbf{Chức năng} & \textbf{Phụ thuộc vào} & \textbf{Kết quả} \\
+        \midrule
+        \textbf{OP (1)}  & Nhận tham số đầu vào & \texttt{img}, \texttt{ker}, \texttt{out}, $H$, $W$ & Cung cấp dữ liệu ban đầu \\
+        \textbf{OP (6)}  & Khởi tạo bộ tích lũy & Giá trị hằng $0$ & $\texttt{acc} = 0$ \\
+        \textbf{OP (11)} & Đọc pixel ảnh đầu vào & OP (1), chỉ số $r, c, kr, kc$ & \texttt{pix} \\
+        \textbf{OP (12)} & Đọc hệ số kernel & OP (1), chỉ số $kr, kc$ & \texttt{coef} \\
+        \textbf{OP (13)} & Nhân pixel với hệ số kernel & OP (11), OP (12) & $p = \texttt{pix} \times \texttt{coef}$ \\
+        \textbf{OP (14)} & Cộng dồn kết quả nhân & OP (13), OP (6), giá trị \texttt{acc} trước đó & $\texttt{acc} = \texttt{acc} + p$ \\
+        \textbf{OP (17)} & Ghi pixel đầu ra & OP (14), OP (1), chỉ số $r, c$ & $\texttt{out}[\dots] = \texttt{acc}$ \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Phân tích các phép toán (OP) và quan hệ phụ thuộc dữ liệu trong vòng lặp tích chập $3 \times 3$.}
+    \label{tab:conv_operations}
+\end{table}
+
+\textbf{DFG của các biến chỉ số.}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/1_5.png}
+    \caption{DFG chỉ số duyệt output.}
+    \label{fig:4}
+\end{figure}
+
+Mục đích của việc duyệt các biến và trước hết là duyệt qua biến r là để tính hàng của output cần tính, từ đó cho chạy biến vòng lặp con nhỏ hơn là quét biến cột c, để ra chính xác vị trí output cần tính và lấy dữ liệu ở vị trí của ảnh Image đó đem nhân với hệ số Kernel đã được quét kr và kc.
+
+Xét biến r:
+\begin{itemize}
+    \item[+] Ở OP (2) khởi tạo biến r = 0, theo CFG ở vòng lặp for thì bước tiếp theo sẽ đi kiểm tra điều kiện ở OP (3), do đó OP (3) phụ thuộc đường dữ liệu từ OP (2).
+	\item[+] Ở OP (19) (sau các bước tính toán ở trong body loop của CFG) thì ta cần tăng biến r lên một đơn vị do đó OP (19) phụ thuộc OP (2), và chính OP (19) cũng tự phụ thuộc chính nó.
+	\item[+] Mặt khác, từ OP (19) ở vòng lặp sau cũng cần dữ liệu “r” từ OP (19) cho OP (3) kiểm tra, do đó OP (3) phụ thuộc dữ liệu “r” từ OP (19). Tại OP (3) là đang xét điều kiện r < H -2, dữ liệu H lấy từ OP (1) do đó, OP (3) phụ thuộc đường dữ liệu từ OP (1).
+	\item[+] Để đọc được giá trị img từ địa chỉ index, ta phụ thuộc giá trị “r” từ OP (19) và OP(2).
+	\item[+] Cuối cùng, OP (17) để ghi out đúng địa chỉ, ta cũng cần các đường dữ liệu từ OP (19) và OP (2) sang, OP (17) phụ thuộc OP (2) và OP (17).
+\end{itemize}
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l X X X}
+        \toprule
+        \textbf{Operation} & \textbf{Chức năng} & \textbf{Phụ thuộc vào} & \textbf{Ý nghĩa} \\
+        \midrule
+        \textbf{OP (2)}  & Khởi tạo $r = 0$ & Giá trị hằng $0$ & Bắt đầu duyệt hàng đầu tiên \\
+        \textbf{OP (3)}  & Kiểm tra $r < H - 2$ & OP (2), OP (19), OP (1) & Xác định điều kiện tiếp tục vòng lặp hàng \\
+        \textbf{OP (19)} & Tăng $r = r + 1$ & OP (2), OP (19) & Chuyển sang hàng output tiếp theo \\
+        \textbf{OP (11)} & Đọc pixel ảnh đầu vào & OP (2), OP (19) & Sử dụng $r$ để xác định hàng của pixel ảnh \\
+        \textbf{OP (17)} & Ghi pixel output & OP (2), OP (19) & Sử dụng $r$ để xác định hàng ghi kết quả \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Phân tích các phép toán và phụ thuộc dữ liệu liên quan đến chỉ số hàng $r$.}
+    \label{tab:op_row_r}
+\end{table}
+
+Tiếp theo cho biến c:
+\begin{itemize}
+    \item[+] Ở OP (4) khởi tạo biến c = 0, theo CFG ở vòng lặp for thì bước tiếp theo sẽ đi kiểm tra điều kiện ở OP (5), do đó OP (5) phụ thuộc đường dữ liệu từ OP (4). 
+    \item[+] Ở OP (18) (sau các bước tính toán ở trong body loop của CFG) thì ta cần tăng biến c lên một đơn vị, do đó OP (18) phụ thuộc OP (4), và chính OP (18) cũng tự phụ thuộc chính nó. 
+    \item[+] Cụ thể, ở lần đầu tiên, giá trị c được lấy từ OP (4), còn những lần tiếp theo giá trị c được lấy từ kết quả tăng trước đó của OP (18).
+    \item[+] Mặt khác, từ OP (18) ở vòng lặp sau cũng cần dữ liệu “c” từ OP (18) cho OP (5) kiểm tra, do đó OP (5) phụ thuộc dữ liệu “c” từ OP (18). 
+    \item[+] Tại OP (5) ta đang xét điều kiện c < W - 2, dữ liệu W lấy từ OP (1) do đó, OP (5) phụ thuộc đường dữ liệu từ OP (1).
+    \item[+] Để đọc được giá trị img từ địa chỉ index, ta phụ thuộc giá trị “c” từ OP (4) và OP (18). Cụ thể, OP (11) sử dụng biến c để tính vị trí cột tương ứng của pixel ảnh đầu vào. Ở lần duyệt đầu tiên của mỗi hàng, giá trị c được lấy từ OP (4), còn những lần tiếp theo thì lấy từ OP (18). Do đó OP (11) phụ thuộc các đường dữ liệu từ OP (4) và OP (18).
+    \item[+] Cuối cùng, OP (17) để ghi ra đúng địa chỉ, ta cũng cần các đường dữ liệu từ OP (4) và OP (18) sang. Cụ thể, biến c được sử dụng để xác định vị trí cột của pixel output theo công thức out[r * (W - 2) + c]. Do đó OP (17) phụ thuộc OP (4) ở lần ghi đầu tiên của mỗi hàng và OP (18) ở những lần ghi tiếp theo.
+\end{itemize}
+\clearpage
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabularx}{\textwidth}{l X X X}
+        \toprule
+        \textbf{Operation} & \textbf{Chức năng} & \textbf{Phụ thuộc vào} & \textbf{Ý nghĩa} \\
+        \midrule
+        \textbf{OP (4)}  & Khởi tạo $c = 0$ & Giá trị hằng $0$ & Bắt đầu duyệt cột đầu tiên của mỗi hàng \\
+        \textbf{OP (5)}  & Kiểm tra $c < W - 2$ & OP (4), OP (18), OP (1) & Xác định điều kiện tiếp tục vòng lặp cột \\
+        \textbf{OP (18)} & Tăng $c = c + 1$ & OP (4), OP (18) & Chuyển sang cột output tiếp theo \\
+        \textbf{OP (11)} & Đọc pixel ảnh đầu vào & OP (4), OP (18) & Sử dụng $c$ để xác định cột của pixel ảnh \\
+        \textbf{OP (17)} & Ghi pixel output & OP (4), OP (18) & Sử dụng $c$ để xác định cột ghi kết quả \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Phân tích các phép toán và phụ thuộc dữ liệu liên quan đến chỉ số cột $c$.}
+    \label{tab:op_col_c}
+\end{table}  
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.9\textwidth]{2_img/1_6.png}
+    \caption{DFG chỉ số duyệt kernel $3\times 3$.}
+    \label{fig:5}
+\end{figure}
+
+Đối với biến kr:
+\begin{itemize}
+    \item[+] Ở OP (7) khởi tạo biến kr = 0, theo CFG ở vòng lặp for thì bước tiếp theo sẽ kiểm tra điều kiện ở OP (8), do đó OP (8) phụ thuộc đường dữ liệu từ OP (7).
+    \item[+] Ở OP (16), sau khi thực hiện các bước tính toán trong body loop, ta cần tăng biến kr lên một đơn vị, do đó OP (16) phụ thuộc OP (7) và chính OP (16) cũng tự phụ thuộc chính nó.
+    \item[+] Mặt khác, giá trị “kr” từ OP (16) được đưa về OP (8) để tiếp tục kiểm tra điều kiện kr < 3 ở vòng lặp tiếp theo. Do đó OP (8) phụ thuộc dữ liệu từ OP (16).
+    \item[+] Cuối cùng, để đọc đúng giá trị img và ker theo chỉ số của cửa sổ $3\times 3$, OP (11) và OP (12) đều cần giá trị “kr” từ OP (7) và OP (16). Do đó cả hai operation này đều phụ thuộc vào OP (7) và OP (16).
+\end{itemize}
+
+Tiếp theo đối với biến kc:
+\begin{itemize}
+    \item[+] Ở OP (9) khởi tạo biến kc = 0, theo CFG ở vòng lặp for thì bước tiếp theo sẽ kiểm tra điều kiện ở OP (10), do đó OP (10) phụ thuộc đường dữ liệu từ OP (9).
+    \item[+] Ở OP (15), sau các bước tính toán trong body loop, ta cần tăng biến kc lên một đơn vị, do đó OP (15) phụ thuộc OP (9) và chính OP (15) cũng tự phụ thuộc chính nó.
+    \item[+] Mặt khác, giá trị “kc” từ OP (15) được đưa về OP (10) để tiếp tục kiểm tra điều kiện kc < 3 ở vòng lặp tiếp theo. Do đó OP (10) phụ thuộc dữ liệu từ OP (15).
+    \item[+] Cuối cùng, để đọc đúng giá trị img và ker theo chỉ số của cửa sổ $3\times 3$, OP (11) và OP (12) đều cần giá trị “kc” từ OP (9) và OP (15). Do đó cả hai operation này đều phụ thuộc vào OP (9) và OP (15).
+\end{itemize}
+
+\textbf{Lưu ý:} Biến kr được khởi tạo lại mỗi khi bắt đầu duyệt một cửa sổ $3\times 3$ mới, còn biến kc được khởi tạo lại mỗi khi bắt đầu một hàng kernel mới. Đây là điểm khác nhau giữa hai vòng lặp lồng nhau.
+
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{p{3cm} X}
+        \toprule
+        \textbf{Quan sát} & \textbf{Phân tích và ý nghĩa thiết kế} \\
+        \midrule
+        Phụ thuộc trong một output & \texttt{acc} mới cần \texttt{acc} cũ. Đây là phụ thuộc qua các lượt của vòng lặp. Thiết kế cộng dồn tuần tự phải giữ \texttt{acc} giữa các lượt. \\
+        \addlinespace[4pt]
+        Giữa các output & $Y[r,c]$ không dùng $Y$ của vị trí trước. Các output độc lập về dữ liệu khi $I, K$ chỉ đọc và vùng $Y$ riêng biệt. Khả năng chạy song song còn tùy số bộ nhân và băng thông bộ nhớ. \\
+        \addlinespace[4pt]
+        Tái sử dụng dữ liệu & Chín hệ số $K$ được dùng lại cho mọi output. Hai cửa sổ kề ngang chồng nhau $6$ pixel. Có khả năng tái sử dụng dữ liệu. \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Tổng hợp các quan sát về phụ thuộc dữ liệu và ý nghĩa thiết kế kiến trúc.}
+    \label{tab:data_dependency_observations}
+\end{table}
+
+\subsection{Phân chia phần cứng/phần mềm cho 3 bộ ứng dụng.}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.65\textwidth]{2_img/1_7.png}
+    \caption{Phân chia chức năng giữa CPU và phần cứng chuyên dụng.}
+    \label{fig:6}
+\end{figure}
+
+Cả ba implementation thực hiện cùng công thức, cùng kiểu dữ liệu và cùng bộ dữ liệu kiểm thử. Khác biệt chính nằm ở phần công việc được CPU thực hiện và phần công việc chuyển sang khối phần cứng chuyên dụng.
+
+Đối chiếu nhiệm vụ của ba implementation:
+\begin{table}[htbp]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} X X X}
+        \toprule
+        \textbf{Nhiệm vụ} & \textbf{ImpA} & \textbf{ImpB} & \textbf{ImpC} \\
+        \midrule
+        Duyệt $r, c, kr, kc$ & CPU & CPU & Bộ tăng tốc \\
+        \addlinespace[4pt]
+        Tạo địa chỉ trong lúc tính & CPU & CPU & Bộ tăng tốc \\
+        \addlinespace[4pt]
+        Nhân $\text{pixel} \times \text{hệ số}$ & CPU chạy shift-add & Một bộ nhân phần cứng & Một bộ nhân trong bộ tăng tốc \\
+        \addlinespace[4pt]
+        Cộng dồn \texttt{acc} & CPU & CPU & Datapath của bộ tăng tốc \\
+        \addlinespace[4pt]
+        Giữ dữ liệu trong lúc tính & Thanh ghi CPU và DMEM & Thanh ghi CPU, DMEM và thanh ghi MMIO & Bộ nhớ cục bộ và thanh ghi của bộ tăng tốc \\
+        \addlinespace[4pt]
+        Giao tiếp CPU với khối tính toán & Không có IP tính toán ngoài CPU & MMIO cho từng phép nhân & Nạp dữ liệu/cấu hình, Start, kiểm tra Done và đọc kết quả \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Bảng phân chia nhiệm vụ phần cứng và phần mềm giữa ba phương án triển khai.}
+    \label{tab:hw_sw_partitioning}
+\end{table}
+
+\textbf{Implementation A} là mốc phần mềm: CPU thực hiện toàn bộ các vòng lặp, đọc/ghi dữ liệu và cộng dồn. Phép nhân được thay bằng chuỗi lệnh dịch và cộng. Phần giải thích assembly và kiểm chứng cụ thể được trình bày ở Chương 3 và Chương 4.
+
+\textbf{Implementation B} chuyển riêng operation 13 sang phần cứng. CPU vẫn điều khiển các vòng lặp và cộng dồn, nên phải giao tiếp với bộ nhân cho từng cặp toán hạng. Tổng số phép nhân cần khởi phát là 324 hoặc 1.764, tương ứng hai kích thước ảnh của đề tài.
+
+\textbf{Implementation C} chuyển cả việc duyệt cửa sổ, tạo địa chỉ, nhân và cộng dồn sang bộ tăng tốc. Sau khi CPU nạp dữ liệu, cấu hình và phát Start, bộ tăng tốc tự điều khiển quá trình tính. B và C đều dùng đúng một bộ nhân theo yêu cầu, nên lợi ích tiềm năng của C đến từ việc giảm điều khiển và trao đổi từng phép nhân qua CPU.

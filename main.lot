@@ -1,0 +1,30 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Đặc tả kiểu dữ liệu và miền giá trị của các thành phần tích chập $3 \times 3$.}}{7}{table.caption.6}%
+\contentsline {table}{\numberline {2}{\ignorespaces Cấu trúc các vòng lặp \texttt {for} trong thuật toán tích chập 2D $3 \times 3$.}}{8}{table.caption.7}%
+\contentsline {table}{\numberline {3}{\ignorespaces Phân tích các phép toán (OP) và quan hệ phụ thuộc dữ liệu trong vòng lặp tích chập $3 \times 3$.}}{11}{table.caption.11}%
+\contentsline {table}{\numberline {4}{\ignorespaces Phân tích các phép toán và phụ thuộc dữ liệu liên quan đến chỉ số hàng $r$.}}{12}{table.caption.13}%
+\contentsline {table}{\numberline {5}{\ignorespaces Phân tích các phép toán và phụ thuộc dữ liệu liên quan đến chỉ số cột $c$.}}{13}{table.caption.14}%
+\contentsline {table}{\numberline {6}{\ignorespaces Tổng hợp các quan sát về phụ thuộc dữ liệu và ý nghĩa thiết kế kiến trúc.}}{14}{table.caption.16}%
+\contentsline {table}{\numberline {7}{\ignorespaces Bảng phân chia nhiệm vụ phần cứng và phần mềm giữa ba phương án triển khai.}}{15}{table.caption.18}%
+\contentsline {table}{\numberline {8}{\ignorespaces Các giai đoạn chức năng trên datapath CPU single-cycle.}}{16}{table.caption.19}%
+\contentsline {table}{\numberline {9}{\ignorespaces Phân chia nhiệm vụ của CPU và phần cứng hỗ trợ giữa ba phương án triển khai.}}{17}{table.caption.20}%
+\contentsline {table}{\numberline {10}{\ignorespaces Bản đồ thanh ghi MMIO yêu cầu cho Milestone 1.}}{18}{table.caption.21}%
+\contentsline {table}{\numberline {11}{\ignorespaces Ý nghĩa và giá trị khởi tạo của các biến trong thuật toán nhân dịch và cộng có dấu.}}{19}{table.caption.22}%
+\contentsline {table}{\numberline {12}{\ignorespaces Phạm vi và các biến/thanh ghi được đặt lại theo từng cấp vòng lặp.}}{23}{table.caption.29}%
+\contentsline {table}{\numberline {13}{\ignorespaces Phân bố vùng địa chỉ PC và số lượng lệnh theo từng khối chức năng.}}{27}{table.caption.35}%
+\contentsline {table}{\numberline {14}{\ignorespaces Các thành phần kiến trúc và chức năng tương ứng trong Implementation B.}}{28}{table.caption.36}%
+\contentsline {table}{\numberline {15}{\ignorespaces Tổng hợp tham số của giải thuật.}}{29}{table.caption.38}%
+\contentsline {table}{\numberline {16}{\ignorespaces Chức năng và ý nghĩa của các node trong mô hình điều khiển.}}{32}{table.caption.41}%
+\contentsline {table}{\numberline {17}{\ignorespaces Các nhánh điều kiện và đường đi vòng lặp giữa các node.}}{32}{table.caption.42}%
+\contentsline {table}{\numberline {18}{\ignorespaces Các dữ liệu nhận và xuất ra từ các node.}}{33}{table.caption.43}%
+\contentsline {table}{\numberline {19}{\ignorespaces Bản đồ thanh ghi MMIO của bộ nhân phần cứng.}}{34}{table.caption.45}%
+\contentsline {table}{\numberline {20}{\ignorespaces Tín hiệu giao tiếp nội bộ Multiplier IP.}}{35}{table.caption.47}%
+\contentsline {table}{\numberline {21}{\ignorespaces Bản đồ thanh ghi MMIO của bộ tăng tốc tích chập $3\times 3$.}}{45}{table.caption.62}%
+\contentsline {table}{\numberline {22}{\ignorespaces Tín hiệu giao tiếp giữa MMIO và \texttt {conv\_3x3\_accel}.}}{46}{table.caption.63}%
+\contentsline {table}{\numberline {23}{\ignorespaces Kết quả kiểm chứng chức năng và đo lường hiệu năng.}}{52}{table.caption.73}%
+\contentsline {table}{\numberline {24}{\ignorespaces CPU ghi LED OUT và cờ DONE ở hai địa chỉ riêng.}}{66}{table.caption.105}%
+\contentsline {table}{\numberline {25}{\ignorespaces Kết quả hai pixel biên và thời điểm hoàn tất.}}{66}{table.caption.106}%
+\contentsline {table}{\numberline {26}{\ignorespaces So sánh timing và đường truyền tới hạn.}}{71}{table.caption.118}%
+\contentsline {table}{\numberline {27}{\ignorespaces Kết quả kiểm chứng chức năng và đo lường 6 Golden model của Implementation B.}}{72}{table.caption.119}%
+\contentsline {table}{\numberline {28}{\ignorespaces Kết quả kiểm chứng chức năng và đo lường 6 Golden model của Implementation C.}}{93}{table.caption.155}%
+\contentsline {table}{\numberline {29}{\ignorespaces So sánh timing và tài nguyên của Implementation C ở hai corner.}}{104}{table.caption.180}%
+\contentsline {table}{\numberline {30}{\ignorespaces Bảng đối chiếu tổng hợp ba kiến trúc triển khai.}}{105}{table.caption.181}%

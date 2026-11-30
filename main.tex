@@ -1,0 +1,354 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage[utf8]{vietnam}
+\usepackage[utf8]{inputenc}
+\usepackage[top = 2.5cm, bottom = 2.5cm, left = 1.5cm, right = 1cm]{geometry}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{indentfirst,enumitem}
+\usepackage{graphicx}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{scrextend}
+\usepackage{comment}
+\usepackage{soul}
+\usepackage{tipa}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{algorithm2e}
+\usepackage{float}
+\usepackage[most]{tcolorbox}
+\usepackage{pdfpages}
+\usepackage{import}
+\graphicspath{ {figures/} }
+\usepackage{algorithm2e}
+
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, shapes.geometric}
+\usetikzlibrary{circuits.logic.US, circuits.logic.IEC}
+
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\captionsetup[figure]{labelfont=bf, textfont=it, font=small}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    pdftitle={DV},
+}
+
+%\changefontsizes{13pt}
+\renewcommand\thesection{\arabic{section}.}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+
+\pagestyle{fancy}
+\fancyhead[r]{\textit{GVHD: Nguyễn Trung Hiếu}}
+%\fancyhead[c]{\bfseries DSP}
+\fancyhead[l]{\textit{Thiết kế hệ thống trên chip}}
+\renewcommand{\headrulewidth}{0.2pt}
+\setlength{\headheight}{10pt}
+
+
+\def\mathrlap{\mathpalette\mathrlapinternal} 
+\def\mathclap{\mathpalette\mathclapinternal}
+\def\mathllapinternal#1#2{\llap{$\mathsurround=0pt#1{#2}$}}
+\def\mathrlapinternal#1#2{\rlap{$\mathsurround=0pt#1{#2}$}}
+
+%CHÈN ẢNH
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\usepackage{mathrsfs}
+\usetikzlibrary{arrows}
+\usetikzlibrary[patterns]
+
+%New colors defined below
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+% Định dạng chú thích hình
+\captionsetup[figure]{
+    labelfont=bf,
+    textfont=it,
+    font=small
+}
+
+% Định dạng chú thích bảng
+\captionsetup[table]{
+    font=normalfont,
+    labelfont=bf,
+    textfont=it,
+    justification=centering,
+    singlelinecheck=false,
+    labelsep=colon,
+    skip=6pt
+}
+
+%pseudocode format
+% Color definitions
+\colorlet{codebackground}{magenta!10}
+\definecolor{codebasic}{RGB}{106,106,106}
+\definecolor{codeidentifier}{RGB}{0,0,0}
+\definecolor{codecomment}{RGB}{0,136,0}
+\definecolor{codestring}{RGB}{187,68,68}
+\definecolor{codekeyword}{RGB}{170,34,255}
+
+% Style for source code
+\lstdefinestyle{StyleC}{
+    language=C,
+    backgroundcolor=\color{white},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\fontsize{11}{11.5}\selectfont\ttfamily,
+    columns=fixed,                     % Bắt buộc mọi ký tự có độ rộng bằng nhau để thẳng cột
+    basewidth=0.52em,                  % Tinh chỉnh khoảng cách ngang gọn đẹp cho font monospace
+    tabsize=4,                         % Đồng bộ độ rộng phím Tab (4 spaces) với trình soạn thảo code
+    keepspaces=true,                   % Giữ nguyên toàn bộ khoảng trắng căn lề
+    breakatwhitespace=true,
+    breaklines=true,
+    captionpos=b,
+    numbers=left,
+    stepnumber=1,
+    numbersep=9pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,
+    rulecolor=\color{black},
+    framexleftmargin=5pt,
+    framexrightmargin=5pt,
+    framextopmargin=3pt,
+    framexbottommargin=3pt
+}
+
+\lstdefinestyle{StyleCode}{
+    backgroundcolor=\color{white},    % White background
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\fontsize{11}{11.5}\selectfont\ttfamily, % Cỡ chữ 9.5pt, giãn dòng 11.5pt
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=9pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=3,
+    frame=single,                      % Single border frame
+    rulecolor=\color{black},           % Border color
+    framexleftmargin=5pt,              % Left padding inside frame
+    framexrightmargin=5pt,             % Right padding inside frame
+    framextopmargin=3pt,               % Top padding inside frame
+    framexbottommargin=3pt             % Bottom padding inside frame
+}
+
+\lstdefinestyle{StylePseudo}{
+    basicstyle=\fontsize{11}{11.5}\selectfont\ttfamily, % Đồng bộ 9.5pt với StyleCode
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=5pt,
+    backgroundcolor=\color{backcolour},
+    frame=single,
+    framesep=5pt,
+    rulecolor=\color{black},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=2,
+    frame=single,                      % Single border frame
+    rulecolor=\color{black},           % Border color
+    framexleftmargin=5pt,              % Left padding inside frame
+    framexrightmargin=5pt,             % Right padding inside frame
+    framextopmargin=3pt,               % Top padding inside frame
+    framexbottommargin=3pt             % Bottom padding inside frame
+}
+\lstdefinelanguage{Pseudo}{
+	keywords={Function, if, then, else, return, for},
+	sensitive=true
+}
+
+
+% Định nghĩa màu bổ sung cho RISC-V
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+% Định nghĩa ngôn ngữ RISC-V Assembler
+\lstdefinelanguage[RISC-V]{Assembler}
+{
+  alsoletter={.}, % allow dots in keywords
+  alsodigit={0x}, % hex numbers are numbers too!
+  morekeywords=[1]{ % instructions
+    lb, lh, lw, lbu, lhu,
+    sb, sh, sw,
+    sll, slli, srl, srli, sra, srai,
+    add, addi, sub, lui, auipc,
+    xor, xori, or, ori, and, andi,
+    slt, slti, sltu, sltiu,
+    beq, bne, blt, bge, bltu, bgeu,
+    j, jr, jal, jalr, ret,
+    scall, break, nop
+  },
+  morekeywords=[2]{ % sections of our code and other directives
+    .align, .ascii, .asciiz, .byte, .data, .double, .extern,
+    .float, .globl, .half, .kdata, .ktext, .set, .space, .text, .word
+  },
+  morekeywords=[3]{ % registers
+    zero, ra, sp, gp, tp, s0, fp,
+    t0, t1, t2, t3, t4, t5, t6,
+    s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11,
+    a0, a1, a2, a3, a4, a5, a6, a7,
+    ft0, ft1, ft2, ft3, ft4, ft5, ft6, ft7,
+    fs0, fs1, fs2, fs3, fs4, fs5, fs6, fs7, fs8, fs9, fs10, fs11,
+    fa0, fa1, fa2, fa3, fa4, fa5, fa6, fa7
+  },
+  morecomment=[l]{;},   % mark ; as line comment start
+  morecomment=[l]{\#},  % as well as # (even though it is unconventional)
+  morestring=[b]",      % mark " as string start/end
+  morestring=[b]'       % also mark ' as string start/end
+}
+
+% Style cho RISC-V (Đồng bộ cỡ chữ và đóng hộp với StyleC / StyleCode)
+\lstdefinestyle{StyleRISCV}{
+    language=[RISC-V]Assembler,
+    backgroundcolor=\color{white},
+    basicstyle=\fontsize{11}{11.5}\selectfont\ttfamily, % Cỡ chữ y hệt 3 style trên
+    commentstyle=\itshape\color{green!50!black},
+    keywordstyle=[1]\color{blue!80!black},              % Instructions
+    keywordstyle=[2]\color{orange!80!black},            % Directives (.text, .data...)
+    keywordstyle=[3]\color{red!50!black},               % Registers (a0, t0, sp...)
+    stringstyle=\color{mauve},
+    identifierstyle=\color{teal},                       % Labels / Addresses
+    columns=fixed,                                      % Giữ thẳng hàng các cột lệnh và comment
+    basewidth=0.52em,
+    tabsize=4,
+    keepspaces=true,
+    breakatwhitespace=true,
+    breaklines=true,
+    captionpos=b,
+    numbers=left,                                       % Đánh số dòng bên trái
+    stepnumber=1,
+    numberstyle=\tiny\color{codegray},
+    numbersep=9pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    frame=single,                                       % Đóng khung đơn viền đen
+    rulecolor=\color{black},
+    framexleftmargin=5pt,
+    framexrightmargin=5pt,
+    framextopmargin=3pt,
+    framexbottommargin=3pt,
+    literate={ö}{{\"o}}1
+             {ä}{{\"a}}1
+             {ü}{{\"u}}1
+}
+
+\begin{document}
+% Định nghĩa macro vẽ ký hiệu tam giác cho chân Clock
+\def\clktriangle#1#2{
+    \draw (#1, #2) ++(0, 0.15) -- ++(0.2, -0.15) -- ++(-0.2, -0.15);
+}
+\begin{titlepage}
+%\SetWatermarkText{\includegraphics[width = 0.97\paperwidth,
+%height = 0.97\paperheight]{bia.png}}
+%\SetWatermarkAngle{0} 
+%\SetWatermarkText{\includegraphics[scale=1]{hust.png}}
+%\SetWatermarkAngle{0} 
+\begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+     \draw[blue!70!black,line width=4pt] ([xshift=-1.5cm,yshift=-2cm]current page.north east) coordinate (A)--([xshift=1.5cm,yshift=-2cm]current page.north west) coordinate(B)--([xshift=1.5cm,yshift=2cm]current page.south west) coordinate (C)--([xshift=-1.5cm,yshift=2cm]current page.south east) coordinate(D)--cycle;
+
+     \draw ([yshift=0.5cm,xshift=-0.5cm]A)-- ([yshift=0.5cm,xshift=0.5cm]B)--
+     ([yshift=-0.5cm,xshift=0.5cm]B) --([yshift=-0.5cm,xshift=-0.5cm]B)--([yshift=0.5cm,xshift=-0.5cm]C)--([yshift=0.5cm,xshift=0.5cm]C)--([yshift=-0.5cm,xshift=0.5cm]C)-- ([yshift=-0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=-0.5cm]D)--([yshift=0.5cm,xshift=0.5cm]D)--([yshift=-0.5cm,xshift=0.5cm]A)--([yshift=-0.5cm,xshift=-0.5cm]A)--([yshift=0.5cm,xshift=-0.5cm]A);
+
+
+     \draw ([yshift=-0.3cm,xshift=0.3cm]A)-- ([yshift=-0.3cm,xshift=-0.3cm]B)--
+     ([yshift=0.3cm,xshift=-0.3cm]B) --([yshift=0.3cm,xshift=0.3cm]B)--([yshift=-0.3cm,xshift=0.3cm]C)--([yshift=-0.3cm,xshift=-0.3cm]C)--([yshift=0.3cm,xshift=-0.3cm]C)-- ([yshift=0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=0.3cm]D)--([yshift=-0.3cm,xshift=-0.3cm]D)--([yshift=0.3cm,xshift=-0.3cm]A)--([yshift=0.3cm,xshift=0.3cm]A)--([yshift=-0.3cm,xshift=0.3cm]A);
+
+   \end{tikzpicture}
+\begin{center}
+    \vspace{7pt}
+        \textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}
+    
+    \vspace{7pt}
+    \textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA}
+    
+    \vspace{7pt}
+    \textbf{KHOA ĐIỆN - ĐIỆN TỬ}
+\end{center}
+\vspace{10pt}
+\begin{center}
+    \includegraphics[scale=0.3]{2_img/HCMUT.png}
+    \vspace{10pt}
+\end{center}
+
+\begin{center}
+    \fontsize{18pt}{17pt}\selectfont 
+    \textbf{BÁO CÁO MILESTONE 1}
+
+    \textbf{MÔN: Thiết kế hệ thống trên chip}
+\end{center}
+\begin{center}
+    \fontsize{15pt}{17pt}\selectfont 
+    \textbf{\textrm{ĐỀ TÀI: ỨNG DỤNG PHÂN VÙNG PHẦN CỨNG/PHẦN MỀM \\ BỘ TÍNH TOÁN TÍCH CHẬP $3 \times 3$ 2-D.}}
+\end{center}
+
+\begin{center}
+    \vspace{15pt}
+    \textbf{Lớp: L01 - NHÓM: 8}
+    
+    \textbf{GVHD: ThS. Nguyễn Trung Hiếu}
+\end{center}
+
+\vspace{10pt}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{MSSV} & \textbf{Họ và tên} & \textbf{Tỉ lệ phân công} \\ \hline
+2310607 & Quách Tuấn Dương & 100\% \\ \hline
+2310741 & Trịnh Nguyễn Phước Điền & 100\% \\ \hline
+2311267 & Vũ Nhật Huy & 100\% \\ \hline
+\end{tabular}
+\end{table}
+\vfill
+\centerline{\bf Thành phố Hồ Chí Minh, \today}
+
+\vspace{1cm}
+\end{titlepage}
+\newpage
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+\listoftables
+\newpage
+\include{1_chap/chap1}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{1_chap/chap2}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{1_chap/chap3}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{1_chap/chap4}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{1_chap/apendix}
+\end{document}

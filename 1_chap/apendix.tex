@@ -1,0 +1,203 @@
+\section{Mã nguồn hợp ngữ RISC-V.}
+\begin{lstlisting}[style=StyleC, caption={Mã nguồn code C mô tả thứ tự Operation thực hiện (Implementation A)}, label={code:1}]
+#include <stdint.h>
+
+void conv3x3 (const uint8_t *img, const int8_t *ker, 
+                int H, int W, int32_t *out) {        				// (1)
+    for (int r = 0; r < H - 2; r++) {       						// (2),(3),(19)
+        for (int c = 0; c < W - 2; c++) {  						    // (4),(5),(18)
+            int32_t acc = 0;                       					// (6)
+            for (int kr = 0; kr < 3; kr++) {						// (7),(8),(16)
+                for (int kc = 0; kc < 3; kc++) {					// (9),(10),(15)
+                    int32_t pix = img[(r + kr) * W + (c + kc)];     // (11)
+                    int32_t coef = ker[kr * 3 + kc];				// (12)
+                    acc += pix * coef;             					// (13),(14)
+                }
+            }
+            out[r * (W - 2) + c] = acc;             				// (17)
+        }
+    }
+}                                                  					// (20)
+\end{lstlisting}
+
+
+\begin{lstlisting}[style=StyleRISCV, caption={Chỉ thị hợp dịch, khởi tạo và bố trí bộ nhớ (Implementation A)}, label={code:2}]
+_start:
+    lw   s0, 0(x0)         # [PC: 0x000] Nap chieu cao H
+    lw   s2, 4(x0)         # [PC: 0x004] Nap chieu rong W
+    addi s0, s0, -2        # [PC: 0x008] s0 = Hout = H - 2
+    addi s1, s2, -2        # [PC: 0x00C] s1 = Wout = W - 2
+    addi s8, x0, 256       # [PC: 0x010] Dia chi dau anh: 0x100
+    addi s9, x0, 512       # [PC: 0x014] Dia chi dau bo loc: 0x200
+    addi s10, x0, 768      # [PC: 0x018] Dia chi dau ket qua: 0x300
+    addi s11, s8, 0        # [PC: 0x01C] Goc trai cua so dau tien
+    addi s3, x0, 0         # [PC: 0x020] r = 0
+    addi t4, x0, 3         # [PC: 0x024] Hang so 3
+    addi t5, s2, -3        # [PC: 0x028] Buoc bu W - 3
+\end{lstlisting}
+
+\begin{lstlisting}[style=StyleRISCV, caption={Khối lệnh thực hiện thuật toán tích chập $3\times 3$ (Implementation A)}, label={code:3}]
+row_loop:
+    addi s4, x0, 0         # [PC: 0x02C] c = 0 khi bat dau mot hang
+col_loop:
+    addi s7, x0, 0         # [PC: 0x030] Xoa tong cho ket qua moi
+    addi s5, x0, 0         # [PC: 0x034] kr = 0 cho cua so moi
+    addi a2, s11, 0        # [PC: 0x038] Con tro doc pixel = s11
+    addi a3, s9, 0         # [PC: 0x03C] Con tro he so = 0x200
+kr_loop:
+    addi s6, x0, 0         # [PC: 0x040] kc = 0 cho hang bo loc
+kc_loop:
+    lbu  a0, 0(a2)         # [PC: 0x044] Nap pixel, mo rong bang 0
+    lb   a1, 0(a3)         # [PC: 0x048] Nap he so, mo rong dau
+    jal  ra, mul_u8s8      # [PC: 0x04C] a0 = a0 * a1 so nguyen co dau 32-bit
+    add  s7, s7, a0        # [PC: 0x050] tong tich luy += tich
+    addi a2, a2, 1         # [PC: 0x054]
+    addi a3, a3, 1         # [PC: 0x058]
+    addi s6, s6, 1         # [PC: 0x05C]
+    blt  s6, t4, kc_loop   # [PC: 0x060]
+    add  a2, a2, t5        # [PC: 0x064] sau khi +3, nhay sang hang anh tiep theo
+    addi s5, s5, 1         # [PC: 0x068]
+    blt  s5, t4, kr_loop   # [PC: 0x06C]
+    sw   s7, 0(s10)        # [PC: 0x070] luu ket qua 32-bit Y[r,c]
+    addi s10, s10, 4       # [PC: 0x074]
+    addi s11, s11, 1       # [PC: 0x078] chuyen sang cua so cot c tiep theo
+    addi s4, s4, 1         # [PC: 0x07C]
+    blt  s4, s1, col_loop  # [PC: 0x080]
+    addi s11, s11, 2       # [PC: 0x084] hang anh tiep theo: W - (W-2) = 2
+    addi s3, s3, 1         # [PC: 0x088]
+    blt  s3, s0, row_loop  # [PC: 0x08C]
+    lui  t0, 0x40000       # [PC: 0x090] Bang 1 dia chi LED_OUT 0x40000004
+    addi t1, x0, 1         # [PC: 0x094]
+    sw   t1, 4(t0)         # [PC: 0x098] ket thuc thuc thi: LED_OUT (khong phai ket qua PASS)
+    sw   t1, 0x700(x0)     # [PC: 0x09C] co DONE chi dung de kiem thu trong 2-KiB DMEM chua dung
+done:
+    jal  x0, done          # [PC: 0x0A0]
+\end{lstlisting}
+
+\begin{lstlisting}[style=StyleRISCV, caption={Chương trình con nhân số không dấu 8-bit với số có dấu 8-bit (Implementation A)}, label={code:4}]
+mul_u8s8:
+    addi t0, a0, 0         # [PC: 0x0A4] M = pixel dau vao
+    addi t1, a1, 0         # [PC: 0x0A8] N = he so con giu dau
+    addi t2, x0, 0         # [PC: 0x0AC] P = 0
+    addi t3, x0, 0         # [PC: 0x0B0] Co am = 0
+    bge  t1, x0, mul_loop  # [PC: 0x0B4] Neu N >= 0, sang 0x0C0
+    sub  t1, x0, t1        # [PC: 0x0B8] N = -N de lay tri tuyet doi
+    addi t3, x0, 1         # [PC: 0x0BC] Ghi nho he so ban dau am
+mul_loop:
+    beq  t1, x0, mul_done  # [PC: 0x0C0] Neu N = 0, sang 0x0DC
+    andi t6, t1, 1         # [PC: 0x0C4] t6 = bit thap nhat cua N
+    beq  t6, x0, mul_skip  # [PC: 0x0C8] Neu bit = 0, bo qua cong
+    add  t2, t2, t0        # [PC: 0x0CC] P = P + M
+mul_skip:
+    slli t0, t0, 1         # [PC: 0x0D0] M = M << 1
+    srli t1, t1, 1         # [PC: 0x0D4] N = N >> 1, dich logic
+    jal  x0, mul_loop      # [PC: 0x0D8] Quay ve kiem tra tai 0x0C0
+mul_done:
+    beq  t3, x0, mul_return# [PC: 0x0DC] Neu khong am, sang 0x0E4
+    sub  t2, x0, t2        # [PC: 0x0E0] Khoi phuc dau: P = -P
+mul_return:
+    addi a0, t2, 0         # [PC: 0x0E4] Tra tich qua a0
+    jalr x0, 0(ra)         # [PC: 0x0E8] Tro ve PC = ra = 0x050
+\end{lstlisting}
+
+\begin{lstlisting}[style=StyleC, label={code:5}]
+// [1] H, W, img, ker, out: cac du lieu co trong DMEM
+for (int r = 0; r < H - 2; ++r) {  //          [2a] init, [2b] test, [2c] update
+    for (int c = 0; c < W - 2; ++c) { //       [3a], [3b], [3c]
+        int32_t acc = 0;     //                [4]
+        for (int kr = 0; kr < 3; ++kr) { //    [5a], [5b], [5c]
+            for (int kc = 0; kc < 3; ++kc) {    //     [6a], [6b], [6c]
+                uint8_t pix = img[r+kr][c+kc];  //     [7]  LBU
+                int8_t k    = ker[kr][kc];      //     [8]  LB
+                int32_t p  = mul_hw_mmio(pix,k);//     [9a] CALL IP
+                acc = acc + p;                  //     [9b] ADD in CPU
+            }
+        }
+        out[r][c] = acc;                        //     [10] SW result
+    }
+}
+LED_DONE = 1;                                   //     [11] SW 0x40000004
+for (;;) {}  
+\end{lstlisting}
+
+\begin{lstlisting}[style=StyleRISCV, label={code:6}]
+mul_hw_mmio:               # a0 = pixel, a1 = kernel; tra tich trong a0
+  lui   t0, 0x40000        # t0 = 0x4000_0000
+  addi  t0, t0, 256        # t0 = 0x4000_0100 (MUL_A)
+  sw    a0, 0(t0)          # MUL_A = pixel
+  sw    a1, 4(t0)          # MUL_B = kernel
+  addi  t1, zero, 1
+  sw    t1, 8(t0)          # MUL_CTRL.START = 1
+mul_wait_done:
+  lw    t2, 12(t0)         # doc MUL_STATUS
+  andi  t2, t2, 2          # giu bit DONE
+  beq   t2, zero, mul_wait_done
+  lw    a0, 16(t0)         # a0 = MUL_RESULT
+  jalr  zero, 0(ra)        # tro ve chuong trinh chinh
+\end{lstlisting}
+
+\begin{lstlisting}[style=StyleRISCV, caption={Chương trình cho bộ tăng tốc của Implementaion C.}, label={code:7}]
+main:
+    lui   s0, 0x40000           # s0 = 0x4000_0000 (Base dia chi GPIO/LED)
+    addi  s1, s0, 0x200         # s1 = 0x4000_0200 (Base dia chi 3x3 Conv Accelerator)
+    lw    s2, 0x000(x0)         # s2 = H (Doc chieu cao anh tu DMEM[0x000])
+    lw    s3, 0x004(x0)         # s3 = W (Doc chieu rong anh tu DMEM[0x004])
+    sw    s3, 0x08(s1)          # IMG_WIDTH  (0x4000_0208) = W
+    sw    s2, 0x0C(s1)          # IMG_HEIGHT (0x4000_020C) = H
+    addi  s4, x0, 0             # s4 = N_IN = 0
+    addi  t0, x0, 0             # Bien dem i = 0
+mul_in:
+    add   s4, s4, s3            # s4 += W
+    addi  t0, t0, 1             # i++
+    blt   t0, s2, mul_in        # Lap du H lan -> s4 = H * W
+    addi  t1, s2, -2            # t1 = H_out = H - 2
+    addi  t2, s3, -2            # t2 = W_out = W - 2
+    addi  s5, x0, 0             # s5 = N_OUT = 0
+    addi  t0, x0, 0             # Bien dem i = 0
+mul_out:
+    add   s5, s5, t2            # s5 += (W - 2)
+    addi  t0, t0, 1             # i++
+    blt   t0, t1, mul_out       # Lap du (H - 2) lan -> s5 = (H - 2) * (W - 2)
+    addi  t0, x0, 0             # t0 = chi so he so kernel i (0..8)
+    addi  t1, x0, 9             # t1 = 9 phan tu
+    addi  t4, x0, 0x200         # t4 = dia chi nen mang Kernel trong DMEM
+loop_ker:
+    sw    t0, 0x18(s1)          # KER_ADDR (0x4000_0218) = i
+    add   t2, t4, t0            # t2 = 0x200 + i (dia chi byte cua he so thu i)
+    lb    t3, 0(t2)             # Load Byte co dau (sign-extend 8-bit -> 32-bit)
+    sw    t3, 0x1C(s1)          # KER_DATA (0x4000_021C) = he so co dau
+    addi  t0, t0, 1             # i++
+    blt   t0, t1, loop_ker      # Lap cho toi khi nap du 9 he so
+    addi  t0, x0, 0             # t0 = chi so pixel i (0 .. N_IN - 1)
+    addi  t4, x0, 0x100         # t4 = dia chi nen mang Image trong DMEM
+loop_img:
+    sw    t0, 0x10(s1)          # IMG_ADDR (0x4000_0210) = i
+    add   t2, t4, t0            # t2 = 0x100 + i (dia chi byte cua pixel thu i)
+    lbu   t3, 0(t2)             # Load Byte khong dau (zero-extend 8-bit -> 32-bit)
+    sw    t3, 0x14(s1)          # IMG_DATA (0x4000_0214) = gia tri pixel [0..255]
+    addi  t0, t0, 1             # i++
+    blt   t0, s4, loop_img      # Lap cho toi khi nap du H*W pixel
+    addi  t0, x0, 1
+    sw    t0, 0x00(s1)          # CONV_CTRL (0x4000_0200) = 1 -> Phat xung START 1 chu ky
+
+poll_done:
+    lw    t0, 0x04(s1)          # Doc CONV_STATUS (0x4000_0204): bit 0=BUSY, bit 1=DONE
+    andi  t0, t0, 2             # Mat na tach rieng bit 1 (DONE)
+    beq   t0, x0, poll_done     # Neu DONE == 0 thi tiep tuc cho IP tinh xong
+    addi  t0, x0, 0             # t0 = chi so pixel dau ra i (0 .. N_OUT - 1)
+    addi  t4, x0, 0x300         # t4 = dia chi nen luu ket qua trong DMEM
+loop_out:
+    sw    t0, 0x20(s1)          # OUT_ADDR (0x4000_0220) = i
+    lw    t3, 0x24(s1)          # OUT_DATA (0x4000_0224) -> Doc ngay trong 1 chu ky
+    slli  t2, t0, 2             # t2 = i * 4 (moi ket qua dau ra la 1 word 32-bit)
+    add   t2, t4, t2            # t2 = 0x300 + 4*i
+    sw    t3, 0(t2)             # Ghi ket qua vao Data Memory (ghi de 0xdeadbeef)
+    addi  t0, t0, 1             # i++
+    blt   t0, s5, loop_out      # Lap cho toi khi doc du (H-2)*(W-2) ket qua
+    addi  t0, x0, 0x3FF         # Mau 10 bit '1' cho LEDR[9:0]
+    sw    t0, 0x04(s0)          # LED_OUT (0x4000_0004) = 0x0000_03FF
+
+halt:
+    jal   x0, halt              # Vong lap dung vo han tai PC = 0x0CC
+\end{lstlisting}
+
